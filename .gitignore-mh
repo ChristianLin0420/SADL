@@ -1,0 +1,7 @@
+# Included in .git/info/exclude during setup; upstream ignore rules remain intact.
+runs/
+.cache/
+__pycache__/
+*.py[cod]
+._*
+.superpowers/
