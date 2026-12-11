@@ -101,6 +101,16 @@ def render(root,output):
                 recovery_step=r['recovery_step'],**{key:r['test'][key] for key in fields[3:-1]}))
     n=stats['n'];example={r['seed']:r['donor_test'] for r in rows}
     baseline_failed=sum(x['object_r2']<.7 and x['arm_r2']>=.7 for x in example.values())
+    already_readable=sum(x['object_r2']>=.7 and x['arm_r2']>=.7 for x in example.values())
+    phases={(r['cohort'],r['method']):r for r in rows}
+    accounting=dict(candidate_attempts=400,selected_donors=n,matched_continuations=len(rows),
+        backend='physical GPU 1, NVIDIA L20Y; vectorized independent replicas',
+        summed_cohort_phase_seconds={m:sum(r['seconds'] for (c,method),r in phases.items() if method==m) for m in ('svreg','h1_svreg','mh_svreg')},
+        maximum_pytorch_allocated_mib=max((r['peak_memory_mib'] for r in rows),default=0),
+        caveat='Cohort phase times include validation/checkpoint logging; do not sum duplicate per-seed phase times or interpret these as isolated per-seed latency.')
+    if (root/'STATUS.txt').exists():
+        accounting['initial_pipeline_wall_minutes']=(root.joinpath('STATUS.txt').stat().st_mtime-root.joinpath('gpu_receipt.json').stat().st_mtime)/60
+    write_json(output/'compute_accounting.json',accounting)
     fmt=lambda x:'NA' if x is None else f"{x['mean']:.4g} [{x['interval'][0]:.4g}, {x['interval'][1]:.4g}]"
     lines=['# Final synthetic rescue gate','',
         f"Fixed candidate pool: **400** fresh k=4 donors (seeds 40–439). Validation-selected bank: **{n}** donors; **{len(rows)}** matched continuations. "
@@ -133,6 +143,17 @@ def render(root,output):
         f"- PEIRA rescue replication supported: **{stats['peira_rescue_supported']}**.",
         f"- Meaningful MH benefit over H1: **{stats['meaningful_mh_benefit']}**.",
         '- Visual training: **on hold pending review**.','',
+        '## Interpretation for review','',
+        ('The frozen PEIRA rescue replication gate passes.' if stats['peira_rescue_supported'] else 'The frozen PEIRA rescue replication gate does not pass.'),
+        ('The multi-horizon practical-benefit gate passes.' if stats['meaningful_mh_benefit'] else 'The multi-horizon practical-benefit gate does not pass. This study supplies no reason to prefer MH over H1 under this protocol.'),'',
+        f'All {n} donors were selected using validation collapse. Of these, {already_readable} were already readable with arm retention on test before intervention; '
+        f'{baseline_failed} had lost test object readout while retaining arm readout. Final test readability must not be called {n} independent test-collapse rescues. '
+        'The primary analysis retains every validation-selected donor; test-baseline transitions are descriptive.','',
+        'Recovery time has 100-update logging resolution. Equal confirmation times do not establish identical sub-100-update dynamics. '
+        'Continued SVReg can recover some checkpoints, so the observed failure is not uniformly irreversible. '
+        'Higher effective rank and lower arm-only distance correlation describe a representation change; they do not establish uniformly better geometry.','',
+        'If reviewing the next visual milestone, H1+SVReg is the simpler empirical candidate when the rescue gate passes and the MH gate does not. '
+        'Any visual pilot still requires the user’s review; neither a full visual study nor a multi-horizon mechanism claim is authorized by these data alone.','',
         'Failure to meet superiority does not establish general equivalence. Intervals are conditional on validation-selected donors '
         'from this generator and fixed protocol. The minimum sample is an adequacy threshold, not a formal power guarantee. '
         'Bootstrap uses 10,000 paired donor-seed resamples; its nominal coverage is approximate. '

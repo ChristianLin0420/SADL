@@ -1,5 +1,42 @@
 # Execution ledger — MH-PEIRA-SVReg Gates 0–1
 
+## Latest status — final synthetic gate (2026-12-12)
+
+The prior rescue branch was published and verified at bd525dd. The user then
+authorized the larger fixed donor-bank gate. Source frozen at f890cad; full
+protocol/rulings are in FINAL_GATE_PROTOCOL.md and results in
+final_gate_evidence/RESULTS.md. Earlier entries below are historical.
+
+- 400 fresh k=4 donor attempts, seeds 40–439; 68 validation-selected checkpoints
+  frozen before 204 matched SVReg/H1/MH continuations. No candidate expansion,
+  hyperparameter tuning, held-out selection, missing selected cases or failures.
+- Mean final object R²: SVReg .5645, H1 .9939, MH .9939. Test readability with
+  arm retention: 25/68, 68/68, 68/68. Sustained two-log validation recovery:
+  33/68, 68/68, 68/68. Both PEIRA arms confirm at update 200, the earliest
+  possible confirming log at 100-update resolution.
+- H1–SVReg object difference +.4294, paired 95% interval [.3531,.5084].
+  The predeclared rescue-replication gate passes. MH–H1 object difference
+  +3.49e-6, Bonferroni-adjusted interval [-3.07e-8,6.99e-6]; time advantage zero.
+  The predeclared meaningful-MH-benefit gate fails. No equivalence theorem.
+- Six validation-selected donors were already test-readable at intervention;
+  62 also had test readout loss. Keep the primary analysis validation-selected;
+  do not label final test readability as 68 test-collapse rescues.
+- Artifact audit confirms bank hash, method/seed pairing, model/Adam identities,
+  matched sampling/projection streams, complete finite curves and independently
+  recomputed recovery times/statistics. Maximum initial validation probe drift
+  after slicing: 3.94e-7. Final suite: 62 passed; three pre-existing deprecations.
+- All training used physical GPU 1; GPU 0 remained idle in observed checks.
+  Approximately 12.9 minutes initial pipeline wall time. Raw datasets and
+  checkpoints remain under runs/mh_final_gate on the isolated research server.
+- Recommendation for review: the empirical PEIRA rescue claim is strengthened;
+  H1 is the simpler candidate for a later conditional visual pilot. Do not prefer
+  MH on these data or claim a verified strict-saddle mechanism. Visual training
+  remains on hold. No new stationarity/frequency/visual runs were added.
+- Fresh review findings (one Critical, three Important) were fixed with observed
+  failing regressions followed by the green full suite. No deferred Minor items.
+  Reviewer set-asides on execution and yield were checked against receipts and
+  artifacts; actual bootstrap coverage remains approximate, not certified.
+
 ## Current status — post-collapse extension (2026-12-11)
 
 The original branch was published and verified at 7af34e2; historical pending

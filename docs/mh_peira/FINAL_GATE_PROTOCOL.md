@@ -107,3 +107,24 @@ All three treatments use the same new shapes and restored streams.
   and actual interval coverage. Execution receipts and artifact checks will judge
   assignment/yield/efficacy; bootstrap coverage remains explicitly approximate.
 - No stationarity or visual experiments are included in this gate.
+
+### Completed evidence
+
+- Frozen training source: f890cadf75d80a1e8d43a082b50fd6bac4cb1c4d.
+  All 400 donor attempts completed; the validation-only bank contains 68 donors
+  and was frozen before all 204 matched continuations. No pool expansion/tuning.
+- The final artifact audit verifies the complete bank, parent and selected state
+  identities, method/seed labels, Adam steps, matched final sampling streams,
+  baseline scores and recovery times recomputed from complete finite curves.
+  Initial validation probe differences after slicing were below 4e-7.
+- Both PEIRA arms end with all 68 test-readable representations and all 68
+  validation recoveries; continued SVReg has 25 final test-readable cases and
+  33 two-log validation recoveries. Six selected donors were already readable
+  on test at intervention, so the primary bank is validation-selected, not
+  selected on held-out test failure.
+- The predeclared rescue-replication gate passes. The predeclared meaningful-MH
+  benefit gate fails: MH–H1 object delta is approximately 3.49e-6, with adjusted
+  interval [-3.07e-8,6.99e-6], and logged confirmation-time advantage is zero.
+- Training was confined to physical GPU 1 and it is idle after completion.
+  Final remote suite: 62 passed, three pre-existing NumPy test deprecations.
+  No new theory claim, visual downloads or visual training. Return for review.

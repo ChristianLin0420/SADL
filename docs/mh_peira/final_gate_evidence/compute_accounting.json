@@ -1,0 +1,14 @@
+{
+  "candidate_attempts": 400,
+  "selected_donors": 68,
+  "matched_continuations": 204,
+  "backend": "physical GPU 1, NVIDIA L20Y; vectorized independent replicas",
+  "summed_cohort_phase_seconds": {
+    "svreg": 99.0334350746125,
+    "h1_svreg": 164.56670709792525,
+    "mh_svreg": 310.9381655836478
+  },
+  "maximum_pytorch_allocated_mib": 87.33203125,
+  "caveat": "Cohort phase times include validation/checkpoint logging; do not sum duplicate per-seed phase times or interpret these as isolated per-seed latency.",
+  "initial_pipeline_wall_minutes": 12.8948606689771
+}
