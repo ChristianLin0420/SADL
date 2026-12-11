@@ -18,7 +18,7 @@ Frozen before new training, 2026-12-11. Parent evidence: 7af34e2.
   horizons H1=(1), MH=(1,2,4,8); reset PEIRA EMA/schedule at intervention.
 - Primary outcome: final held-out object R² and paired differences, MH–SVReg
   and MH–H1, with 10,000 paired seed bootstrap resamples and 95% intervals.
-  Secondary: test recovery with arm retention (both R²>=.7), validation recovery
+  Secondary: final test readability with arm retention (both R²>=.7), validation recovery
   sustained over two logs, time to that event (nonrecoveries censored at 2,000),
   effective rank and trajectory jaggedness. No test-based selection or tuning.
 - No confirmatory superiority claim with fewer than five eligible seeds per k.
@@ -49,3 +49,51 @@ validation-qualified donors; this retains a fixed replica/RNG contract, at modes
 extra compute cost. Unselected runs cannot establish post-collapse rescue.
 
 No visual downloads/training. Review results before any visual phase.
+
+## Verification and review ledger
+
+- Training source frozen at a626a6b after the remote suite passed 53/53.
+- Initial four feature tests observed RED (missing APIs) → GREEN. An interrupted
+  endpoint checkpoint exposed a missing test-evaluation resume path, RED → GREEN.
+- Fresh whole-extension review found no Critical findings and three Important
+  findings: incomplete donor-state identity, missing stationarity data identity,
+  and ambiguous test recovery labeling. Three regressions observed RED → GREEN;
+  direct cache-rejection coverage was added, and the full remote suite is 53/53.
+- Every continuation contract now fingerprints consumed donor model, Adam state,
+  sampling/projection RNG and eligibility. Stationarity freezes consumed-array
+  hashes before accepting cached result files. Test endpoint means readability;
+  validation transition defines recovery. No deferred Minor findings.
+- Ruling: evaluate independent stationarity candidates in four concurrent
+  processes, all masked to physical GPU 1, to use the otherwise idle accelerator.
+  Identical seeds, windows, directions, FP64 objectives and iteration budgets
+  are retained. Completed sequential candidates are reused after contract checks;
+  the in-flight interrupted candidate is recomputed. Cost: higher peak memory.
+- The reviewer declined to judge actual GPU assignment, eligible counts,
+  convergence and empirical outcomes. These require direct artifact verification
+  and are reported separately; a passing source review supplies no result evidence.
+- Ruling: the final 40 stationarity analyses run on the remote CPU. A timing-only
+  check took 6.94 seconds on CPU versus minutes for GPU small-matrix L-BFGS.
+  All 40 are recomputed with CPU-generated fixed directions and identical seed
+  labels, window sampling, precision, objectives and budgets. CPU and CUDA RNG
+  draws differ: partial GPU candidates are kept in raw runs/stationarity but
+  excluded from final inference. This is a computation-backend change, not a
+  result-based choice of windows or solver tolerances. Cost: discarded GPU
+  compute and a different reproducible projection sample. Final outputs use
+  runs/mh_rescue/stationarity_cpu; all rescue training remains on physical GPU 1.
+
+## Reproduction
+
+On the existing isolated research server:
+
+```bash
+cd /root/workspaces/agent2_mh_peira_svreg/repo_sadl
+export CUDA_VISIBLE_DEVICES=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export PYTHONPATH="$PWD/src:$PWD"
+/root/envs/mh_peira_svreg/bin/python -m pytest -q
+bash tools/reproduce_rescue.sh
+```
+
+All runs verify frozen source/data/configuration identities. The launcher creates
+stationarity metadata once and runs four disjoint workers on the remote CPU.
+It computes the 40 predeclared CPU-backend candidates. Full checkpoints and data remain under runs/mh_rescue;
+the committed review package contains numerical endpoints, curves and diagnostics.

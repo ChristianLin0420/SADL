@@ -1,5 +1,37 @@
 # Execution ledger — MH-PEIRA-SVReg Gates 0–1
 
+## Current status — post-collapse extension (2026-12-11)
+
+The original branch was published and verified at 7af34e2; historical pending
+publication entries below are superseded. The user then authorized the rescue
+and stationarity extension. See RESCUE_PROTOCOL.md and rescue_evidence/RESULTS.md.
+
+- Training source frozen at a626a6b, after fresh review and 53 passing tests.
+  All three Important review findings fixed with observed RED→GREEN regressions;
+  donor continuation and changed-data cache rejection verified directly.
+- Completed 40 fresh donor attempts and 120 matched continuations. Validation
+  selected only seeds 24 and 28 at k=4; no k=6 donors qualified. Both also had
+  object test R² below .7 before intervention. No test-based selection/tuning.
+- Both H1+SVReg and MH+SVReg recovered the two donors, final mean object R²=.9929,
+  with sustained validation recovery confirmed at 200 updates. Continued SVReg
+  ended at .3266. Arm readout remained high. MH–H1 mean Δ=1.48e-6; no distinct
+  multi-horizon advantage. n=2 is below the predeclared minimum for superiority.
+- Forty full-parameter FP64 stationarity analyses completed on the remote CPU,
+  with partial GPU analyses excluded. Eight PEIRA-only points passed full-gradient
+  norm <1e-6; no predictive joint/SVReg candidate did, and no object-direction
+  strict saddle was established. Solver nonconvergence is an explicit limitation.
+- GPU 1 assignment was verified for all rescue training. No visual data or runs.
+  Complete data/checkpoints remain under runs/mh_rescue; review evidence is committed.
+- Reproduction command completed successfully with frozen cache contracts.
+  Final tests: 53 passed, three pre-existing test-only NumPy deprecations.
+- Recommendation: keep visual training on hold. These two checkpoint rescues
+  support a narrow empirical claim, not a general recovery or saddle theorem.
+
+Rulings and their costs (frozen hyperparameters, all-donor controls, parallelism,
+and CPU stationarity backend) are recorded in RESCUE_PROTOCOL.md. No deferred
+Minor findings remain. Reviewer set-asides were checked against execution logs,
+GPU UUID receipts, per-seed endpoints and full-gradient convergence records.
+
 Approved plan: current chat, 2026-12-11. Source: proposal.md supplied by user.
 
 1. Fork: pending authenticated GitHub access. Connector has no fork endpoint;

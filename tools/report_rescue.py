@@ -15,13 +15,13 @@ def report(root, output):
     read=lambda p:json.loads(p.read_text())
     rows=read(root/'rescue_results.json'); donors=read(root/'donors.json')
     stats=read(root/'rescue_statistics.json')
-    stationary=read(root/'stationarity'/'stationarity_results.json')
+    stationary=read(root/'stationarity_cpu'/'stationarity_results.json')
     assert len(rows)==120 and len(donors)==40 and len(stationary)==40
     paths=['rescue_results.json','donors.json','rescue_statistics.json','frozen_protocol.json','gpu_receipt.json','RESCUE_COMPLETE.json']
     for name in paths:
         (output/name).write_bytes((root/name).read_bytes())
-    for name in ['stationarity_results.json','frozen_protocol.json','STATIONARITY_COMPLETE.json','gpu_receipt.json']:
-        (output/('stationarity_'+name)).write_bytes((root/'stationarity'/name).read_bytes())
+    for name in ['stationarity_results.json','frozen_protocol.json','STATIONARITY_COMPLETE.json']:
+        (output/('stationarity_'+name)).write_bytes((root/'stationarity_cpu'/name).read_bytes())
     with (output/'rescue_per_seed.csv').open('w',newline='') as file:
         fields=['seed','k','method','eligible','donor_test_object_r2','object_r2','arm_r2','effective_rank','jaggedness','recovery_step']
         writer=csv.DictWriter(file,fieldnames=fields);writer.writeheader()
@@ -54,16 +54,28 @@ def report(root, output):
     for p in stats['paired']:
         d=p['object_r2_delta']
         if d:
-            lines.append(f"- k={p['k']}, {p['contrast']}: Δ={d['mean']:+.4f}, 95% paired bootstrap [{d['ci95'][0]:+.4f}, {d['ci95'][1]:+.4f}], n={d['n']}.")
+            lines.append(f"- k={p['k']}, {p['contrast']}: Δ={d['mean']:+.4g}, 95% paired bootstrap [{d['ci95'][0]:+.4g}, {d['ci95'][1]:+.4g}], n={d['n']}.")
+    lines+=['','### Individual eligible checkpoints','',
+        '| Seed | k | Donor test object R² | Continued SVReg | H1 + SVReg | MH + SVReg |',
+        '|---:|---:|---:|---:|---:|---:|']
+    for donor in [d for d in donors if d['eligible']]:
+        endpoint={r['method']:r['test']['object_r2'] for r in rows if r['seed']==donor['seed'] and r['k']==donor['k']}
+        lines.append(f"| {donor['seed']} | {donor['k']} | {donor['test']['object_r2']:.4f} | {endpoint['svreg']:.4f} | {endpoint['h1_svreg']:.4f} | {endpoint['mh_svreg']:.4f} |")
     lines+=['','Intervals use 10,000 paired seed resamples and are unadjusted for multiple comparisons; small eligible samples limit inference.','',
         '## Full-parameter stationarity','',
-        'Forty deterministic float64 analyses: seeds 20–24 × k=4/6 × four objectives. Each starts at an arm-constrained candidate and then relaxes '
+        'Forty deterministic float64 analyses on the remote CPU: seeds 20–24 × k=4/6 × four objectives. Partial GPU analyses are excluded; CPU-generated fixed projection directions use the same seeds but differ from GPU RNG draws. Each starts at an arm-constrained candidate and then relaxes '
         'all encoder and predictor parameters with up to 1,000 full-batch L-BFGS iterations. Stationarity threshold: full gradient norm <1e-6.','',
         '| Objective | Candidates | Constrained stationary | Relaxed stationary | Relaxed stationary with object R²<.7 | Verified object-direction saddles |',
         '|---|---:|---:|---:|---:|---:|']
     for objective in ['svreg','h1_joint','mh_joint','peira_only']:
         group=[r for r in stationary if r['objective']==objective]
         lines.append(f"| {objective} | {len(group)} | {sum(r['constrained']['stationary'] for r in group)} | {sum(r['full']['stationary'] for r in group)} | {sum(r['full']['stationary'] and r['full']['validation_object_r2']<.7 for r in group)} | {sum(r['full']['strict_saddle_evidence'] for r in group)} |")
+    lines+=['','| Objective | Relaxed full-gradient norm range | Relaxed validation object R² range |',
+            '|---|---|---|']
+    for objective in ['svreg','h1_joint','mh_joint','peira_only']:
+        group=[r for r in stationary if r['objective']==objective]
+        g=[r['full']['gradient_norm'] for r in group];v=[r['full']['validation_object_r2'] for r in group]
+        lines.append(f'| {objective} | {min(g):.3g}–{max(g):.3g} | {min(v):.4f}–{max(v):.4f} |')
     lines+=['','Exact object-subspace Hessians include differentiable solve derivatives; one-sided and symmetric finite perturbations are recorded at 1e-2, 1e-3 and 1e-4. '
         'A negative restricted eigenvalue at a nonstationary point is not saddle evidence. Positive object curvature does not certify a full local minimum. '
         'L-BFGS follows descent and is not an exhaustive stationary-point search. Fixed projections and current moments differ from stochastic EMA training.','',
@@ -72,12 +84,13 @@ def report(root, output):
         'The evidence here is finite-sample synthetic evidence, not a general landscape theorem.','']
     (output/'RESULTS.md').write_text('\n'.join(lines))
     plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False})
-    fig,axes=plt.subplots(1,2,figsize=(12,4.6))
+    fig,axes=plt.subplots(1,2,figsize=(12,4.6),sharey=True)
     for ax,k in zip(axes,(4,6)):
         chosen=[d for d in donors if d['k']==k and d['eligible']]
         indices=[i for i,d in enumerate([d for d in donors if d['k']==k]) if d['eligible']]
         for method,color in [('svreg','#787E85'),('h1_svreg','#20242A'),('mh_svreg','#3A6183')]:
             curves=read(root/f'k{k}'/method/'validation_curves.json')
+            (output/f'k{k}_{method}_validation_curves.json').write_text(json.dumps(curves,indent=2)+'\n')
             if not indices:
                 continue
             x=[r['step'] for r in curves[0]]
@@ -87,7 +100,16 @@ def report(root, output):
             ax.plot(x,mean,color=color,label=method,lw=1.8 if method=='mh_svreg' else 1.4)
         ax.axhline(.7,color='#8A9096',ls='--',lw=.9,label='Recovery threshold 0.7')
         ax.set(title=f'k={k}, eligible n={len(chosen)}/20',xlabel='Updates after intervention',ylabel='Validation object R²')
-        ax.grid(alpha=.2);ax.legend(fontsize=8)
+        ax.set_xlim(0,2000)
+        if not indices:
+            ax.text(.5,.4,'No eligible checkpoints\nNo rescue estimate',transform=ax.transAxes,ha='center',color='#5F656B')
+        ax.grid(alpha=.2)
+        if indices:
+            ax.text(1980,.96,'H1 ≈ MH',ha='right',va='top',color='#3A6183')
+            ax.text(1980,mean[-1]-.08,'MH',ha='right',va='top',color='#3A6183',fontsize=8)
+            baseline_curve=read(root/f'k{k}'/'svreg'/'validation_curves.json')
+            baseline_mean=np.mean([baseline_curve[i][-1]['object_r2'] for i in indices])
+            ax.text(1980,baseline_mean-.03,'SVReg',ha='right',va='top',color='#787E85')
     fig.text(.5,.015,'Fresh seeds 20–39 · validation-selected donors · mean ±1 SD · physical GPU 1 (L20Y) · batch 64 · log interval 100',ha='center',fontsize=8,color='#5F656B')
     fig.tight_layout(rect=(0,.06,1,1));fig.savefig(output/'rescue_curves.png',dpi=180);fig.savefig(output/'rescue_curves.svg');plt.close(fig)
 

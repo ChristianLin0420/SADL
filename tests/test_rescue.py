@@ -3,6 +3,7 @@ import importlib
 
 import numpy as np
 import torch
+import pytest
 
 
 def api():
@@ -66,6 +67,15 @@ def test_phase_recovers_interruption_after_last_validation(tmp_path):
     assert resumed['test'] == original['test']
     assert resumed['curves'] == original['curves']
     assert resumed['final_model_hash'] == original['final_model_hash']
+    branch = tmp_path/'intervention'
+    api().phase([data],[123],4,'h1_svreg',config,branch,donor=original,device='cpu')
+    for field in ('sampling','optimizer','eligible'):
+        changed=copy.deepcopy(original)
+        if field=='sampling': changed[field]=torch.Generator().manual_seed(99).get_state()
+        elif field=='eligible': changed[field]=[not changed[field][0]]
+        else: next(iter(changed[field]['state'].values()))['exp_avg'].add_(1)
+        with pytest.raises(ValueError,match='changed rescue contract'):
+            api().phase([data],[123],4,'h1_svreg',config,branch,donor=changed,device='cpu')
 
 
 def test_donor_identity_covers_optimizer_rng_and_eligibility():
@@ -80,7 +90,7 @@ def test_donor_identity_covers_optimizer_rng_and_eligibility():
         assert api().donor_identity(changed) != original
 
 
-def test_stationarity_identity_covers_training_and_probe_data():
+def test_stationarity_identity_covers_training_and_probe_data(tmp_path,monkeypatch):
     from experiments.linear_dynamics.env import generate, observation_mixing, DynamicsConfig
     from experiments.linear_dynamics.run_stationarity import data_identity
     data = {name:generate(123+i,2,20,mixing=observation_mixing(123),config=DynamicsConfig(burnin=2))
@@ -89,6 +99,13 @@ def test_stationarity_identity_covers_training_and_probe_data():
     for split,key in (('train','observations'),('probe_fit','states')):
         changed=copy.deepcopy(data);changed[split][key].flat[0]+=1
         assert data_identity([changed]) != original
+    import experiments.linear_dynamics.run_stationarity as m
+    monkeypatch.setattr(m,'verify_gpu1',lambda:dict(physical_gpu=1))
+    monkeypatch.setattr(m,'cached_splits',lambda root,seed:data)
+    m.run(tmp_path,tmp_path,seeds=[123],dimensions=())
+    data['probe_fit']['states'].flat[0]+=1
+    with pytest.raises(ValueError,match='stationarity contract changed'):
+        m.run(tmp_path,tmp_path,seeds=[123],dimensions=())
 
 
 def test_endpoint_readability_is_not_labeled_test_recovery():
