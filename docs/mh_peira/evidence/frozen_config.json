@@ -1,0 +1,78 @@
+{
+  "pilot_seeds": [
+    1000,
+    1001
+  ],
+  "main_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "pilot_steps": 1000,
+  "main_steps": 2000,
+  "configurations": {
+    "sg": {
+      "steps": 2000,
+      "batch_size": 64,
+      "lr": 0.01,
+      "svreg_weight": 1.0,
+      "alpha": 1.0,
+      "log_every": 250
+    },
+    "svreg": {
+      "steps": 2000,
+      "batch_size": 64,
+      "lr": 0.01,
+      "svreg_weight": 1.0,
+      "alpha": 1.0,
+      "log_every": 250
+    },
+    "slow_svreg": {
+      "steps": 2000,
+      "batch_size": 64,
+      "lr": 0.003,
+      "svreg_weight": 1.0,
+      "alpha": 1.0,
+      "log_every": 250
+    },
+    "peira": {
+      "steps": 2000,
+      "batch_size": 64,
+      "lr": 0.003,
+      "svreg_weight": 1.0,
+      "alpha": 0.1,
+      "log_every": 250
+    },
+    "mh_peira_svreg": {
+      "steps": 2000,
+      "batch_size": 64,
+      "lr": 0.003,
+      "svreg_weight": 1.0,
+      "alpha": 0.1,
+      "log_every": 250
+    }
+  },
+  "selection": "maximum mean validation min(arm_R2,object_R2); ties lower lr, SVReg weight, alpha",
+  "windows": 17,
+  "predictor": "two-layer tanh MLP, hidden=32",
+  "note": "all final test statistics use last checkpoint",
+  "source_digest": "9ae48801863ff298438c879ed8d3e137809f64c2137c6e881cd24af54789a1ea",
+  "pilot_table_sha256": "94c4c96fdb60eca540af2e2fa01d60bf2861754988eb1a4f53a3e83ecccefa29"
+}

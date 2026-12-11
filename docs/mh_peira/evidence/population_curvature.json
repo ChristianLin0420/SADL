@@ -1,0 +1,50 @@
+[
+  {
+    "setting": "independent_population_one_coordinate",
+    "objective": "svreg",
+    "parameters": [
+      0.9964129084933615,
+      0.0,
+      0.92,
+      0.3859090600540884
+    ],
+    "gradient_norm": 4.7167131311809385e-15,
+    "object_hessian_min": 0.024000000000004768,
+    "finite_even_difference": 1.2000252709500753e-08,
+    "perturbation": 0.001,
+    "strict_saddle_evidence": false,
+    "caveat": "constructed independent-mode control; not contact dynamics or nonlinear predictor"
+  },
+  {
+    "setting": "independent_population_one_coordinate",
+    "objective": "peira_only",
+    "parameters": [
+      0.6186475542599461,
+      0.0,
+      0.92,
+      0.23960116748207208
+    ],
+    "gradient_norm": 6.502786309425801e-09,
+    "object_hessian_min": -0.5372096194985213,
+    "finite_even_difference": -2.686039579091748e-07,
+    "perturbation": 0.001,
+    "strict_saddle_evidence": true,
+    "caveat": "constructed independent-mode control; not contact dynamics or nonlinear predictor"
+  },
+  {
+    "setting": "independent_population_one_coordinate",
+    "objective": "joint",
+    "parameters": [
+      0.9252474301819564,
+      0.0,
+      0.92,
+      0.3583467888215927
+    ],
+    "gradient_norm": 1.4154304395219697e-09,
+    "object_hessian_min": -0.2325592541222012,
+    "finite_even_difference": -1.16279144701803e-07,
+    "perturbation": 0.001,
+    "strict_saddle_evidence": true,
+    "caveat": "constructed independent-mode control; not contact dynamics or nonlinear predictor"
+  }
+]

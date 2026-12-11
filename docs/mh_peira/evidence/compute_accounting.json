@@ -1,0 +1,7 @@
+{
+  "training_cohorts": 94,
+  "parameter_replicas": 908,
+  "cohort_wall_seconds_sum": 672.1144086737186,
+  "peak_torch_allocated_mib": 133.345703125,
+  "note": "Cohort wall sum excludes data generation, setup, and separate curvature analysis; PyTorch allocation excludes CUDA driver context."
+}

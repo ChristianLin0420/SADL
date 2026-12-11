@@ -84,3 +84,66 @@ each using the final artifacts; no reviewer opinion substitutes for those checks
 - Exact gradients and Hessians use current moments; EMA training is approximate.
 - Benchmark train/validation/test episodes and pilot/evaluation seeds are disjoint.
 - Methods share data, initial encoder and predictor where method permits.
+
+## Completed Gates 0–1 (2026-12-11)
+
+- All 45 tests passed again after full SADL requirements installation; 3 NumPy
+  interoperability deprecations in test-only Tensor/NumPy matrix multiplication.
+  `pip check`: no broken requirements. All research, stable_pretraining,
+  stable_worldmodel and h5py imports passed. PEIRA upstream: 2 passed, 2 skipped
+  (optional references), compile warnings recorded in the full test log.
+- Pilot: 22 settings × 2 seeds = 44 parameter replicas, 1,000 updates each.
+  Frozen settings and source digest are recorded in evidence/frozen_config.json.
+- Main: 400/400 runs, seeds 0–19, 2,000 updates, no failed runs.
+- Matched initialization sensitivity: 80/80 runs, preserving signal rank and
+  removing the distractor confound. Affected main runs retain their original labels.
+- Frequency: 384/384 runs (8 seeds × 8 frequencies × 6 methods), no failures.
+- Curvature: 3 independent-population controls + 120 contact candidates using
+  the same tanh prediction path; exact FP64 Hessians and full gradient checks.
+- k=3 fallback was not triggered because arm-selective persistent content loss
+  occurred in k=4/6 baseline runs. No visual datasets downloaded or training run.
+- GPU execution remained on physical GPU 1; initial and post-study device queries
+  are in workspace setup/. GPU 0 remained at 1 MiB in the observed queries.
+- All code/review tests and matrix runs execute remotely. Local workspace is a
+  review mirror; root PROGRESS.md and runs/ link to this notebook and run tree.
+
+### Results and interpretation
+
+| Biased initialization | SVReg object R² | MH object R² | Paired difference, 95% bootstrap |
+|---|---:|---:|---|
+| k=4, 20 seeds | 0.783 | 0.994 | +0.212 [0.094, 0.347] |
+| k=6, 20 seeds | 0.892 | 0.994 | +0.103 [0.031, 0.190] |
+
+Object retention rose from 65%/85% to 100%/100%. Single-horizon PEIRA and Slow
+SVReg also reached about 0.994, so multi-horizon superiority is not established.
+Frequency preservation met the predeclared criterion. Matched-initialization
+contrasts had intervals touching zero; none of 40 joint contact candidates
+passed full-gradient stationarity. The constructed population control has the
+expected positive SVReg and negative PEIRA/joint object curvature. These control
+results do not establish the full contact hypothesis. Recommendation: NO-GO for
+that full hypothesis; return evidence for review before visual training.
+
+### Final review disposition
+
+- Precision, independent replica projections, first acquisition vs recovery,
+  complete consumed-data fingerprints, embedded checkpoint contracts, matched
+  initialization sensitivity, correct curvature architecture, and scientific
+  decision criteria addressed. Regression checks: 7 RED failures → GREEN and
+  3 decision-logic RED failures → GREEN. Final suite 45/45.
+- Cache interruption concern regraded Important and fixed with atomic replacement
+  and deterministic regeneration; its regression is included above.
+- Set-aside empirical/runtime/environment/GPU checks now verified directly.
+  Fork publication is the remaining external-access blocker.
+- No deferred Minor findings remain from the code review.
+- Presentation-only finalizer adds readable endpoint labels and distinguishes
+  supported object readout improvement from unconfirmed initialization causality.
+  No score, threshold, confidence interval or training-source digest changed.
+
+### Remaining GitHub step
+
+Branch: codex/mh-peira-svreg. Fork ChristianLin0420/SADL still returns 404.
+GitHub connector has no fork action; remote gh and isolated browser are signed out;
+no matching GitHub HTTPS credential is available locally. No credentials copied.
+The prepared branch and evidence are committed locally on the research server;
+fork creation and publication require the user's GitHub sign-in. Preserve this
+branch and all run artifacts while awaiting that step.

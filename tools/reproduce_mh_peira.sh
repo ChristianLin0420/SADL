@@ -10,3 +10,4 @@ python -m experiments.linear_dynamics.run_lockin_benchmark --output runs/mh_peir
 python -m experiments.linear_dynamics.run_freq_sweep --output runs/mh_peira
 python -m experiments.linear_dynamics.run_curvature --output runs/mh_peira
 python -m experiments.linear_dynamics.report --output runs/mh_peira
+python tools/finalize_mh_evidence.py --root runs/mh_peira
