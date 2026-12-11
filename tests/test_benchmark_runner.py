@@ -4,6 +4,7 @@ import json
 
 import numpy as np
 import pytest
+import torch
 
 
 def runner_api():
@@ -28,6 +29,16 @@ def test_small_run_produces_records_and_resumes_without_overwriting(tmp_path):
     before = (tmp_path / "metrics.jsonl").read_bytes()
     second = r.train_group(datasets, [100, 101], "mh_peira_svreg", 4, "biased", config, tmp_path, device="cpu")
     assert first == second and (tmp_path / "metrics.jsonl").read_bytes() == before
+    changed = datasets[0]["train"]["actions"][0, 0, 0]
+    datasets[0]["train"]["actions"][0, 0, 0] += 1
+    with pytest.raises(ValueError, match="contract"):
+        r.train_group(datasets, [100, 101], "mh_peira_svreg", 4, "biased", config, tmp_path, device="cpu")
+    datasets[0]["train"]["actions"][0, 0, 0] = changed
+    label = datasets[0]["test"]["states"][0, 0, 2]
+    datasets[0]["test"]["states"][0, 0, 2] += 1
+    with pytest.raises(ValueError, match="contract"):
+        r.train_group(datasets, [100, 101], "mh_peira_svreg", 4, "biased", config, tmp_path, device="cpu")
+    datasets[0]["test"]["states"][0, 0, 2] = label
     with pytest.raises(ValueError, match="contract"):
         r.train_group(datasets, [100, 101], "mh_peira_svreg", 4, "biased", dict(config, steps=6), tmp_path, device="cpu")
 
@@ -51,4 +62,37 @@ def test_recovery_requires_a_prior_loss_of_object_information():
     assert state["recovery_step"] is None
     r.track_recovery(state, .2, 250)
     r.track_recovery(state, .8, 500)
-    assert state == {"first_loss_step": 250, "recovery_step": 500}
+    assert state["first_loss_step"] == 250 and state["recovery_step"] == 500
+
+
+def test_first_acquisition_is_not_recovery():
+    r = runner_api()
+    state = {"first_loss_step": None, "recovery_step": None}
+    r.track_recovery(state, .2, 0)
+    r.track_recovery(state, .9, 250)
+    assert state["recovery_step"] is None
+    assert state["acquisition_step"] == 250
+
+
+def test_checkpoint_embedded_contract_is_verified(tmp_path):
+    r = runner_api()
+    from experiments.linear_dynamics.env import generate
+    train = generate(1, 2, 30)
+    data = [{name: generate(1 + i, 2, 30, mixing=train["mixing"]) for i, name in enumerate(("train", "validation", "probe_fit", "test"))}]
+    config = dict(steps=2, batch_size=2, lr=.003, svreg_weight=1., alpha=1., log_every=2)
+    r.train_group(data, [1], "mh_peira_svreg", 4, "biased", config, tmp_path, device="cpu")
+    checkpoint = torch.load(tmp_path / "last.pt", weights_only=False)
+    checkpoint["contract"]["method"] = "sg"
+    torch.save(checkpoint, tmp_path / "last.pt")
+    (tmp_path / "results.json").unlink()
+    with pytest.raises(ValueError, match="checkpoint.*contract"):
+        r.train_group(data, [1], "mh_peira_svreg", 4, "biased", config, tmp_path, device="cpu")
+
+
+def test_interrupted_data_cache_is_regenerated_atomically(tmp_path):
+    from experiments.linear_dynamics.run_lockin_benchmark import cached_splits
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/seed7.pkl").write_bytes(b"truncated")
+    first = cached_splits(tmp_path, 7)
+    second = cached_splits(tmp_path, 7)
+    np.testing.assert_array_equal(first["test"]["observations"], second["test"]["observations"])

@@ -1,6 +1,7 @@
 """Pilot selection followed by the predeclared 400-run matrix on GPU 1."""
 import argparse
 import itertools
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -11,7 +12,7 @@ import torch
 
 from mh_peira_svreg.gpu_isolation import verify_gpu1
 from .env import make_splits
-from .runner import METHODS, summarize, train_group, write_json
+from .runner import METHODS, source_digest, summarize, train_group, write_json
 
 
 def cached_splits(root, seed):
@@ -19,11 +20,16 @@ def cached_splits(root, seed):
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / f"seed{seed}.pkl"
     if path.exists():
-        with path.open("rb") as file:
-            return pickle.load(file)
+        try:
+            with path.open("rb") as file:
+                return pickle.load(file)
+        except (EOFError, pickle.UnpicklingError):
+            path.replace(path.with_suffix(f".corrupt.{time.time_ns()}"))
     data = make_splits(seed)
-    with path.open("wb") as file:
+    temporary = path.with_suffix(".tmp")
+    with temporary.open("wb") as file:
         pickle.dump(data, file, protocol=5)
+    temporary.replace(path)
     write_json(directory / f"seed{seed}_audit.json", dict(calibration=data["calibration"], config=data["config"],
         splits={k: dict(source_seed=data[k]["source_seed"], episodes=len(data[k]["states"]), contact_rate=float(data[k]["contacts"].mean()), state_variance=data[k]["states"].var(axis=(0, 1)).tolist()) for k in ("train", "validation", "probe_fit", "test")}))
     return data
@@ -38,6 +44,8 @@ def run(root, pilot_steps=1000, main_steps=2000):
         selected = json.loads(frozen.read_text())
         if selected["main_steps"] != main_steps or selected["pilot_steps"] != pilot_steps:
             raise ValueError("frozen budgets differ; use a new output directory")
+        if selected["source_digest"] != source_digest() or selected["pilot_table_sha256"] != hashlib.sha256((root / "pilot_table.json").read_bytes()).hexdigest():
+            raise ValueError("frozen pilot provenance differs; use a new output directory")
     else:
         pilot_seeds = [1000, 1001]
         datasets = [cached_splits(root, s) for s in pilot_seeds]
@@ -61,6 +69,7 @@ def run(root, pilot_steps=1000, main_steps=2000):
         selected = dict(pilot_seeds=pilot_seeds, main_seeds=list(range(20)), pilot_steps=pilot_steps, main_steps=main_steps,
                         configurations=choices, selection="maximum mean validation min(arm_R2,object_R2); ties lower lr, SVReg weight, alpha",
                         windows=17, predictor="two-layer tanh MLP, hidden=32", note="all final test statistics use last checkpoint")
+        selected.update(source_digest=source_digest(), pilot_table_sha256=hashlib.sha256((root / "pilot_table.json").read_bytes()).hexdigest())
         write_json(frozen, selected)
         print("FROZEN CONFIGURATION", json.dumps(selected), flush=True)
     seeds = list(range(20))
@@ -75,8 +84,13 @@ def run(root, pilot_steps=1000, main_steps=2000):
         write_json(root / "core_summary.json", summarize(rows))
         print(f"main {len(rows)}/400 k={k} init={init} method={method}: objR2={sum(r['object_r2'] for r in result)/20:.4f} elapsed={time.perf_counter()-start:.1f}s", flush=True)
     summary = summarize(rows)
-    controls = [r for r in summary["groups"] if r["method"] == "svreg" and r["initialization"] == "biased"]
-    if all(r["retention_rate"] >= .95 for r in controls):
+    matched = []
+    for k, method in itertools.product((4, 6), ("svreg", "mh_peira_svreg")):
+        matched.extend(train_group(datasets, seeds, method, k, "matched_standard", selected["configurations"][method], root / "matched_initialization" / f"k{k}" / method))
+        write_json(root / "matched_initialization_results.json", matched)
+        print(f"matched initialization {len(matched)}/80", flush=True)
+    controls = [r for r in rows if r["method"] == "svreg" and r["initialization"] == "biased"]
+    if not any(r["arm_selective_persistent_loss"] for r in controls):
         diagnostic = []
         for init, method in itertools.product(("standard", "biased"), METHODS):
             diagnostic.extend(train_group(datasets, seeds, method, 3, init, selected["configurations"][method], root / "diagnostic_k3" / init / method))

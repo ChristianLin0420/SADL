@@ -48,6 +48,28 @@ def test_aux_gradient_exactness():
     torch.testing.assert_close(g1, g2, atol=1e-4, rtol=1e-4)
 
 
+def test_outer_autocast_does_not_change_exact_or_auxiliary_gradients():
+    m = api()
+    z = sample().float().requires_grad_()
+    expected = torch.autograd.grad(reference(z), z)[0]
+    with torch.autocast("cpu", dtype=torch.bfloat16):
+        direct = m.direct_mh_peira_energy(z)
+        auxiliary = m.MHPEIRALoss(4)(z)["loss"]
+    torch.testing.assert_close(torch.autograd.grad(direct, z)[0], expected, atol=1e-6, rtol=1e-5)
+    torch.testing.assert_close(torch.autograd.grad(auxiliary, z)[0], expected, atol=1e-6, rtol=1e-5)
+
+
+def test_replica_svreg_directions_are_independent_and_reproducible():
+    m = api()
+    z = sample().float()[None].repeat(2, 1, 1, 1)
+    z[..., 0] *= 2
+    regularizer = m.SVRegLoss(num_projections=8)
+    a = regularizer(z, generator=torch.Generator().manual_seed(5))
+    b = regularizer(z, generator=torch.Generator().manual_seed(5))
+    torch.testing.assert_close(a, b)
+    assert a[0] != a[1]
+
+
 def test_independent_replicas_do_not_mix_moments_or_gradients():
     m = api()
     z = torch.stack([sample(), sample() * 2]).requires_grad_()

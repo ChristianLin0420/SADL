@@ -81,11 +81,12 @@ def initial_encoder(seed, latent_dim, mixing, initialization):
     if initialization == "standard":
         w = torch.randn(latent_dim, 32, generator=g)
         return w / w.norm()
-    if initialization != "biased":
-        raise ValueError("initialization must be standard or biased")
+    if initialization not in ("biased", "matched_standard"):
+        raise ValueError("initialization must be standard, biased, or matched_standard")
     coeff = torch.zeros(latent_dim, 8)
     a, o = torch.randn(latent_dim, 2, generator=g), torch.randn(latent_dim, 2, generator=g)
-    coeff[:, :2], coeff[:, 2:4] = a / a.norm() * np.sqrt(.99), o / o.norm() * np.sqrt(.01)
+    arm_share = .99 if initialization == "biased" else .5
+    coeff[:, :2], coeff[:, 2:4] = a / a.norm() * np.sqrt(arm_share), o / o.norm() * np.sqrt(1 - arm_share)
     return coeff @ torch.as_tensor(mixing).T
 
 

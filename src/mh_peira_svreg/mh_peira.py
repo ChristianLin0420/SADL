@@ -60,10 +60,11 @@ def _inverse(n, reg):
 
 
 def energy_from_moments(sigma, noise, reg):
-    q, jitter = _inverse(noise, reg)
-    p = sigma @ q
-    trace_p = p.diagonal(dim1=-2, dim2=-1).sum(-1)
-    energy = -.5 * trace_p + .5 * reg * noise.diagonal(dim1=-2, dim2=-1).sum(-1)
+    with torch.autocast(device_type=sigma.device.type, enabled=False):
+        q, jitter = _inverse(noise, reg)
+        p = sigma @ q
+        trace_p = p.diagonal(dim1=-2, dim2=-1).sum(-1)
+        energy = -.5 * trace_p + .5 * reg * noise.diagonal(dim1=-2, dim2=-1).sum(-1)
     return {"energy": energy, "trace_P": trace_p, "mode_scores": p.diagonal(dim1=-2, dim2=-1), "jitter": energy.new_tensor(jitter)}
 
 
@@ -103,6 +104,10 @@ class MHPEIRALoss(nn.Module):
         self.register_buffer("regs", torch.tensor(regs, dtype=torch.float64))
 
     def forward(self, z, *, update_ema=None):
+        with torch.autocast(device_type=z.device.type, enabled=False):
+            return self._forward_full_precision(z, update_ema=update_ema)
+
+    def _forward_full_precision(self, z, *, update_ema=None):
         _validate(z, self.horizons)
         ndim = 3 if self.replicas is None else 4
         if z.ndim != ndim or z.shape[-1] != self.latent_dim or (ndim == 4 and len(z) != self.replicas):

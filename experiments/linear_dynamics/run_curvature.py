@@ -9,7 +9,7 @@ from scipy.optimize import minimize_scalar
 import torch
 
 from mh_peira_svreg import SVRegLoss, direct_mh_peira_energy, energy_from_moments
-from .runner import write_json
+from .runner import EnsembleWorldModel, write_json
 
 
 def population_curvature(objective):
@@ -53,54 +53,58 @@ def population_curvature(objective):
 
 
 def contact_curvature(dataset, seed, k, objective, config):
-    observations = torch.as_tensor(dataset["train"]["observations"][:16, :17], dtype=torch.float64)
-    actions = torch.as_tensor(dataset["train"]["actions"][:16, :16], dtype=torch.float64)
+    # Predeclared random windows, shared by objectives and latent dimensions.
+    rng = np.random.default_rng(seed + 82000)
+    episodes = rng.integers(len(dataset["train"]["observations"]), size=64)
+    times = rng.integers(dataset["train"]["observations"].shape[1] - 16, size=64)
+    observations = torch.as_tensor(np.stack([dataset["train"]["observations"][e, t:t+17] for e, t in zip(episodes, times)]), dtype=torch.float64)
+    actions = torch.as_tensor(np.stack([dataset["train"]["actions"][e, t:t+16] for e, t in zip(episodes, times)]), dtype=torch.float64)
     mixing = torch.as_tensor(dataset["train"]["mixing"], dtype=torch.float64)
     generator = torch.Generator().manual_seed(seed + 80000)
     arm = torch.nn.Parameter(torch.randn(k, 2, generator=generator, dtype=torch.float64) * .3)
-    a = torch.nn.Parameter(torch.eye(k, dtype=torch.float64) * .92)
-    b = torch.nn.Parameter(torch.zeros(k, 2, dtype=torch.float64))
-    directions = torch.randn(k, 128, generator=generator, dtype=torch.float64)
+    model = EnsembleWorldModel([dataset], [seed], k, "biased").double()
+    predictor_parameters = [p for name, p in model.named_parameters() if name != "encoder"]
+    directions = torch.randn(k, 64, generator=generator, dtype=torch.float64)
     directions /= directions.norm(dim=0)
     svreg = SVRegLoss(eps=1e-8)
 
-    def loss(w, predictor, action_weight):
+    def loss(w):
         z = observations @ w.T
-        prediction = (z[:, :-1] @ predictor.T + actions @ action_weight.T - z[:, 1:]).square().mean()
+        prediction = (model.predict(z[None], actions[None])[0] - z[:, 1:]).square().mean()
         energy = direct_mh_peira_energy(z)
         if objective == "peira_only":
             return energy
         floor = config["svreg_weight"] * svreg(z, directions=directions)
         return prediction + floor + (config["alpha"] * energy if objective == "joint" else 0)
 
-    optimizer = torch.optim.LBFGS([arm, a, b], max_iter=200, tolerance_grad=1e-9, tolerance_change=1e-12, line_search_fn="strong_wolfe")
+    optimizer = torch.optim.LBFGS([arm, *predictor_parameters], max_iter=200, tolerance_grad=1e-9, tolerance_change=1e-12, line_search_fn="strong_wolfe")
 
     def closure():
         optimizer.zero_grad()
-        value = loss(arm @ mixing[:, :2].T, a, b)
+        value = loss(arm @ mixing[:, :2].T)
         value.backward()
         return value
 
     optimizer.step(closure)
     w = (arm @ mixing[:, :2].T).detach().requires_grad_()
-    ap, bp = a.detach().requires_grad_(), b.detach().requires_grad_()
-    gradients = torch.autograd.grad(loss(w, ap, bp), (w, ap, bp), allow_unused=True)
+    gradients = torch.autograd.grad(loss(w), (w, *predictor_parameters), allow_unused=True)
     norm = float(sum(g.square().sum() for g in gradients if g is not None).sqrt())
     base = w.detach()
 
     def restricted(delta):
-        return loss(base + delta.reshape(k, 2) @ mixing[:, 2:4].T, ap.detach(), bp.detach())
+        return loss(base + delta.reshape(k, 2) @ mixing[:, 2:4].T)
 
     origin = torch.zeros(k * 2, dtype=torch.float64)
     hessian = torch.autograd.functional.hessian(restricted, origin)
     eigenvalues, eigenvectors = torch.linalg.eigh((hessian + hessian.T) * .5)
     eps, direction = 1e-3, eigenvectors[:, 0]
     delta = float((restricted(origin + eps * direction) + restricted(origin - eps * direction)) * .5 - restricted(origin))
-    return dict(setting="finite_contact_linear_predictor", seed=seed, latent_dim=k, objective=objective,
+    return dict(setting="finite_contact_tanh_mlp_predictor", seed=seed, latent_dim=k, objective=objective,
                 gradient_norm=norm, stationary=norm < 1e-6, eigenvalues=eigenvalues.tolist(), object_hessian_min=float(eigenvalues[0]),
                 finite_even_difference=delta, perturbation=eps,
                 strict_saddle_evidence=norm < 1e-6 and float(eigenvalues[0]) < -1e-6 and delta < 0,
-                caveat="arm-constrained fit; full encoder/predictor gradient checked; not the trained nonlinear predictor")
+                projection_count=64, windows=64, window_sampling_seed=seed+82000,
+                caveat="benchmark prediction architecture; arm-constrained candidate, exact current-moment loss; finite-sample stationarity is required")
 
 
 def main():

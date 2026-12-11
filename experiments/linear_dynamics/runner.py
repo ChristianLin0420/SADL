@@ -50,10 +50,24 @@ def source_digest():
 
 def track_recovery(state, score, step):
     """Readable at initialization is not recovery from a content collapse."""
-    if score < .7 and state["first_loss_step"] is None:
+    was_readable = state.get("ever_readable", False)
+    if score < .7 and was_readable and state["first_loss_step"] is None:
         state["first_loss_step"] = step
-    if score >= .7 and state["first_loss_step"] is not None and state["recovery_step"] is None:
+    if score >= .7 and not was_readable:
+        state["acquisition_step"] = step
+        state["ever_readable"] = True
+    if score >= .7 and was_readable and state["first_loss_step"] is not None and state["recovery_step"] is None:
         state["recovery_step"] = step
+
+
+def dataset_digest(dataset):
+    digest = hashlib.sha256()
+    for split in ("train", "validation", "probe_fit", "test"):
+        for key in ("observations", "actions", "states", "mixing", "contacts"):
+            array = np.ascontiguousarray(dataset[split][key])
+            digest.update(f"{split}/{key}/{array.dtype}/{array.shape}".encode())
+            digest.update(array.tobytes())
+    return digest.hexdigest()
 
 
 class EnsembleWorldModel(nn.Module):
@@ -123,7 +137,7 @@ def train_group(datasets, seeds, method, latent_dim, initialization, config, out
     output.mkdir(parents=True, exist_ok=True)
     contract = clean(dict(method=method, seeds=seeds, latent_dim=latent_dim, initialization=initialization,
                           config=config, source_digest=source_digest(), data=[dict(source_seed=d["train"]["source_seed"], radius=d["train"].get("radius"), shape=d["train"]["observations"].shape,
-                          observations_sha256=hashlib.sha256(d["train"]["observations"].tobytes()).hexdigest()) for d in datasets]))
+                          all_consumed_arrays_sha256=dataset_digest(d)) for d in datasets]))
     contract_path = output / "contract.json"
     if contract_path.exists() and json.loads(contract_path.read_text()) != contract:
         raise ValueError(f"existing run contract differs: {output}")
@@ -146,6 +160,8 @@ def train_group(datasets, seeds, method, latent_dim, initialization, config, out
         den = mapped.square().sum().item()
         initial.append(dict(initial_arm_share=mapped[:, :2].square().sum().item() / den,
                             initial_object_share=mapped[:, 2:4].square().sum().item() / den if m.shape[1] >= 4 else None,
+                            initial_distractor_share=mapped[:, 4:].square().sum().item() / den if m.shape[1] >= 8 else 0.,
+                            initial_signal_rank=int(torch.linalg.matrix_rank(mapped[:, :4])),
                             initial_encoder_sha256=hashlib.sha256(w.numpy().tobytes()).hexdigest()))
     sampling = torch.Generator(device=device).manual_seed(900000 + seeds[0])
     projection = torch.Generator(device=device).manual_seed(950000 + seeds[0])
@@ -153,9 +169,12 @@ def train_group(datasets, seeds, method, latent_dim, initialization, config, out
     offset = torch.arange(17, device=device)[None, None]
     best, start, elapsed_before, train_seconds = -float("inf"), 0, 0., 0.
     recovery = [{"first_loss_step": None, "recovery_step": None} for _ in seeds]
+    recent = [[] for _ in seeds]
     checkpoint_path = output / "last.pt"
     if checkpoint_path.exists():
         checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
+        if checkpoint.get("contract") != contract:
+            raise ValueError("checkpoint contract differs from run contract")
         model.load_state_dict(checkpoint["model"])
         optimizer.load_state_dict(checkpoint["optimizer"])
         peira.load_state_dict(checkpoint["peira"])
@@ -163,6 +182,7 @@ def train_group(datasets, seeds, method, latent_dim, initialization, config, out
         projection.set_state(checkpoint["projection"].cpu())
         start, best, elapsed_before = checkpoint["step"], checkpoint["best"], checkpoint["elapsed"]
         recovery, train_seconds = checkpoint["recovery"], checkpoint["train_seconds"]
+        recent, initial = checkpoint["recent"], checkpoint["initial"]
     started = time.perf_counter()
     if str(device).startswith("cuda"):
         torch.cuda.reset_peak_memory_stats()
@@ -172,7 +192,10 @@ def train_group(datasets, seeds, method, latent_dim, initialization, config, out
         validation, testing = evaluate(model, datasets, "validation"), evaluate(model, datasets, "test")
         values = []
         for i, (seed, val, test) in enumerate(zip(seeds, validation, testing)):
+            if step == 0:
+                initial[i].update(initial_object_r2=test["object_r2"], initial_arm_r2=test["arm_r2"])
             track_recovery(recovery[i], test["object_r2"], step)
+            recent[i] = (recent[i] + [test])[-2:]
             values.append(clean(dict(seed=seed, method=method, latent_dim=latent_dim, initialization=initialization, step=step,
                                     validation=val, **test, **initial[i], loss=float(losses[i]) if losses is not None else None)))
         with (output / "metrics.jsonl").open("a") as file:
@@ -184,7 +207,7 @@ def train_group(datasets, seeds, method, latent_dim, initialization, config, out
         elapsed = elapsed_before + time.perf_counter() - started
         state = dict(model=model.state_dict(), optimizer=optimizer.state_dict(), peira=peira.state_dict(),
                      sampling=sampling.get_state(), projection=projection.get_state(), step=step, best=best,
-                     elapsed=elapsed, train_seconds=train_seconds, recovery=recovery, contract=contract)
+                     elapsed=elapsed, train_seconds=train_seconds, recovery=recovery, contract=contract, recent=recent, initial=initial)
         temporary = output / "last.tmp"
         torch.save(state, temporary)
         temporary.replace(checkpoint_path)
@@ -228,7 +251,8 @@ def train_group(datasets, seeds, method, latent_dim, initialization, config, out
         values, state = snapshot(start, losses)
     torch.save(state, output / "epoch1.pt")
     elapsed = elapsed_before + time.perf_counter() - started
-    results = [clean(dict(row, status="complete", **recovery[i], elapsed_seconds=elapsed,
+    results = [clean(dict(row, status="complete", **recovery[i],
+                          arm_selective_persistent_loss=len(recent[i]) == 2 and all(r["object_r2"] < .7 and r["arm_r2"] >= .7 for r in recent[i]), elapsed_seconds=elapsed,
                           training_step_ms=train_seconds * 1000 / max(config["steps"], 1),
                           peak_memory_mib=torch.cuda.max_memory_allocated() / 2**20 if str(device).startswith("cuda") else 0.,
                           final_encoder_sha256=hashlib.sha256(model.encoder[i].detach().cpu().numpy().tobytes()).hexdigest())) for i, row in enumerate(values)]
@@ -260,3 +284,10 @@ def summarize(rows):
                 boot = delta[rng.integers(len(delta), size=(10000, len(delta)))].mean(1)
                 pairs.append(dict(latent_dim=k, initialization=init, seeds=common, n=len(common), mean=float(delta.mean()), ci95=np.quantile(boot, [.025, .975]).tolist()))
     return clean(dict(groups=groups, paired_object_improvement=pairs, failures=failures))
+
+
+def bootstrap_interval(values):
+    values = np.asarray(values, dtype=float)
+    rng = np.random.default_rng(24680)
+    boot = values[rng.integers(len(values), size=(10000, len(values)))].mean(1)
+    return dict(n=len(values), mean=float(values.mean()), ci95=np.quantile(boot, [.025, .975]).tolist())

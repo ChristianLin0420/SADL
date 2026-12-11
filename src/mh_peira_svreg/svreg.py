@@ -16,8 +16,8 @@ class SVRegLoss(nn.Module):
         with torch.autocast(device_type=z.device.type, enabled=False):
             z = z if z.dtype == torch.float64 else z.float()
             if directions is None:
-                directions = torch.randn(z.shape[-1], self.num_projections, dtype=z.dtype, device=z.device, generator=generator)
-                directions = directions / directions.norm(dim=0, keepdim=True).clamp_min(self.eps)
+                directions = torch.randn(*z.shape[:-3], z.shape[-1], self.num_projections, dtype=z.dtype, device=z.device, generator=generator)
+                directions = directions / directions.norm(dim=-2, keepdim=True).clamp_min(self.eps)
             else:
                 directions = directions.to(z)
             flat = z.reshape(*z.shape[:-3], -1, z.shape[-1])

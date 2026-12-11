@@ -55,6 +55,16 @@ def test_biased_initialization_has_measured_99_1_subspace_energy():
     assert projections[:, 2:4].square().sum() / projections.square().sum() == pytest.approx(.01, abs=1e-6)
 
 
+def test_matched_initialization_changes_incumbency_without_distractor_or_rank_change():
+    e = env_api()
+    mixing = e.generate(3, 2, 20)["mixing"]
+    biased = e.initial_encoder(8, 4, mixing, "biased") @ mixing
+    matched = e.initial_encoder(8, 4, mixing, "matched_standard") @ mixing
+    assert matched[:, :2].square().sum() / matched.square().sum() == pytest.approx(.5, abs=1e-6)
+    assert matched[:, 4:].norm() < 1e-6
+    assert torch.linalg.matrix_rank(matched[:, :4]) == torch.linalg.matrix_rank(biased[:, :4]) == 4
+
+
 def test_heldout_probes_detect_signal_and_ignore_constant_latent():
     p = probes_api()
     rng = np.random.default_rng(20)
