@@ -75,6 +75,8 @@ The bootstrap intervals describe this synthetic protocol and are not adjusted fo
 
 Object-readout improvement versus SVReg is supported for the biased k=4/6 conditions. This is separate from evidence that a rank-matched initialization caused incumbent lock-in; both matched-control intervals touch zero. Single-horizon PEIRA and Slow SVReg also reach about 0.994 object R², so these runs do not establish a distinct multi-horizon advantage.
 
+The biased MH runs begin with readable object information and retain it. This study measures retention/prevention from biased starts; it does not demonstrate rescue after switching from a separately verified collapsed checkpoint.
+
 Trajectory jaggedness below is measured on held-out stochastic rollouts, not scripted smooth visual routes. It is descriptive and must not be equated with the visual paper's scripted-route score.
 
 | k | Init | Method | Jaggedness mean | Arm distance ρ mean | Effective rank mean |
