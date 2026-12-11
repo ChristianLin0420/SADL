@@ -122,7 +122,7 @@ def phase(datasets, seeds, k, method, config, output, donor=None, device='cuda:0
         temporary = output / 'last.tmp'; torch.save(saved, temporary); temporary.replace(path)
         return saved
 
-    if start == 0:
+    if start == 0 and all(not curve for curve in curves):
         snapshot(0)
     for step in range(start, config['steps']):
         episode = torch.randint(observations.shape[1], (len(seeds), config['batch_size'], 1), device=device, generator=sampling)
