@@ -18,7 +18,7 @@ def main():
     gpu()
     bank = Bank(final=True)
     _, train, y = bank.probes["train"]
-    _, test, v = bank.probes["test"]
+    eps, test, v = bank.probes["test"]
     agent = scenes()["agent"][0].reshape(24, 41, 224, 224, 3)
     a = bank.actions[
         torch.as_tensor(starts(bank)[:, None] + np.arange(40), device="cuda")
@@ -60,7 +60,7 @@ def main():
             )
             scale = fit.std(0).clip(1e-8)
             t = (fit - fit.mean(0)) / scale
-            target = y[:, :2]
+            target = y[:, :4]
             for reg in [0.001, 1.0, 100.0]:
                 w = (
                     np.linalg.solve(
@@ -69,10 +69,16 @@ def main():
                     / scale[:, None]
                 )
                 vhat = (x - fit.mean(0)) @ w + target.mean(0)
-                score = 1 - ((vhat - v[:, :2]) ** 2).sum(0) / (
-                    (v[:, :2] - v[:, :2].mean(0)) ** 2
+                score = 1 - ((vhat - v[:, :4]) ** 2).sum(0) / (
+                    (v[:, :4] - v[:, :4].mean(0)) ** 2
                 ).sum(0)
-                err = norm((pred - x[6::8]) @ w - moves)
+                err = norm((pred - x[6::8]) @ w[:, :2] - moves)
+                residual = (vhat[:, 2:4] - v[:, 2:4]).reshape(-1, 8, 2) ** 2
+                per_clip = residual.sum((1, 2))
+                worst = per_clip.argmax()
+                keep = np.arange(len(eps)) != worst
+                yy = v[:, 2:4].reshape(-1, 8, 2)[keep].reshape(-1, 2)
+                leave = 1 - residual[keep].sum((0, 1)) / ((yy - yy.mean(0)) ** 2).sum(0)
                 rows.append(
                     dict(
                         method=method,
@@ -80,7 +86,11 @@ def main():
                         ridge=reg,
                         Z_flat=constant[0],
                         H_flat=constant[1],
-                        agent=score.mean(),
+                        agent=score[:2].mean(),
+                        block=score[2:].mean(),
+                        worst_episode=int(eps[worst]),
+                        worst_share=per_clip.max() / per_clip.sum(),
+                        block_leave_worst=leave.mean(),
                         hold=norm(moves).mean(),
                         mean_error=err.mean(),
                         median_error=np.median(err),

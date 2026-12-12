@@ -212,6 +212,7 @@ def collate(original_only=False):
         artifacts = [
             "design.json",
             "test_cuda.log",
+            "robustness.csv",
             "early/finals.json",
             "stress/parents.json",
             "stress/finals.json",

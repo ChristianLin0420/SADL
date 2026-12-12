@@ -111,7 +111,7 @@ def main():
                 site + "_" + k,
                 label + "  /  " + ["encoder", "projector"][j] + " R²",
             )
-            ax[i, j + 1].set_ylim((0.57, 1) if not i else (0.89, 0.97))
+            ax[i, j + 1].set_ylim(min(0.57, ax[i, j + 1].get_ylim()[0]), 1.01)
     finish(
         f,
         "timing",
