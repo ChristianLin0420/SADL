@@ -36,7 +36,13 @@ def layout(title, subtitle, cols=3, rows=2, height=7.9):
 def finish(f, name, footer):
     f.text(0.036, 0.032, footer, fontsize=9, color="#434A51", linespacing=1.4)
     for ext in ["png", "svg"]:
-        f.savefig(OUT / f"{name}.{ext}", dpi=180)
+        path = OUT / f"{name}.{ext}"
+        f.savefig(path, dpi=180, metadata={"Date": None} if ext == "svg" else None)
+        if ext == "svg":
+            path.write_text(
+                "\n".join(line.rstrip() for line in path.read_text().splitlines())
+                + "\n"
+            )
     plt.close(f)
 
 
