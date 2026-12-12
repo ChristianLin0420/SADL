@@ -1,3 +1,9 @@
+## Gate 2A · PushT · 12 December 2026
+
+Training complete. Evaluation retrieval interrupted. See [the PushT review](pusht_evidence/RESULTS.md) for the exact scope, observed validation scores, available test endpoints and outstanding files. All three SVReg parents retained the block at intervention. The three-seed primary B minus A test gain cannot exceed +.0211 even at a perfect remaining B score, below the proposed +.05 threshold. The pusher-only route has undefined jaggedness in seed 3074 for both A and B. Do not progress to Cube.
+
+The remote source freeze is c03854c and the remote reporting amendment is 75b33d2. Report-only changes record zero-length routes without imputation. The reporting source SHA-256 matches the tested remote revision. The supplemental planner script uses a single five-step block before replanning. It was queued after the original evaluation. SSH became unavailable before complete CEM and test results could be copied. Check the original output directory before any further execution.
+
 # Execution ledger — MH-PEIRA-SVReg Gates 0–1
 
 ## Latest status — final synthetic gate (2026-12-12)

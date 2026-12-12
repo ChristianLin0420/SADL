@@ -13,9 +13,37 @@ from mh_peira_svreg.gpu_isolation import verify_gpu1
 from .data import Bank, ROOT
 from .design import SEEDS, classify, digest, paired, read, recovery
 from .plan import evaluate
-from .probe import probe, route_metrics, routes
+from .probe import features, probe, route_metrics, routes
 
 ARMS = ("parent", "A", "B", "C")
+
+
+def measure_routes(model, scripted):
+    """A constant on distinct inputs has zero sensitivity and undefined jaggedness."""
+    metrics = {}
+    for name, (images, states) in scripted.items():
+        if len({hashlib.sha256(frame.tobytes()).digest() for frame in images}) != len(
+            states
+        ):
+            raise ValueError("duplicate rendered poses")
+        try:
+            metrics.update(route_metrics(model, {name: (images, states)}))
+        except ValueError as err:
+            if str(err) != "degenerate route":
+                raise
+            z, h = features(model, images)
+            if not np.isfinite(z).all() or not np.all(z == z[0]):
+                raise
+            metrics.update(
+                {
+                    name + "_jag": None,
+                    name + "_length": 0.0,
+                    name + "_steps": [0.0] * (len(images) - 1),
+                    name + "_chord": 0.0,
+                    name + "_constant_encoder": bool(np.all(h == h[0])),
+                }
+            )
+    return metrics
 
 
 def bootstrap_block(raw, treatment):
@@ -76,6 +104,16 @@ def compare(rows, cem, raw, treatment):
         "block_jag",
     ):
         baseline, treated = metric("A", key), metric(treatment, key)
+        if key.endswith("_jag") and not np.isfinite([baseline, treated]).all():
+            result[key] = dict(
+                delta=None,
+                relative=None,
+                by_seed=[
+                    float(y - x) if np.isfinite([x, y]).all() else None
+                    for x, y in zip(baseline, treated)
+                ],
+            )
+            continue
         result[key] = dict(
             delta=float((treated - baseline).mean()),
             by_seed=(treated - baseline).tolist(),
@@ -95,8 +133,10 @@ def screens(b):
         conditional=b["incremental"]["delta"] > 0,
         agent=b["agent"]["delta"] >= -0.02,
         planning=b["planning"]["mean"] >= -0.05,
-        block_route=b["block_jag"]["relative"] <= 0.10,
-        agent_route=b["agent_jag"]["relative"] <= 0.10,
+        block_route=b["block_jag"]["relative"] is not None
+        and b["block_jag"]["relative"] <= 0.10,
+        agent_route=b["agent_jag"]["relative"] is not None
+        and b["agent_jag"]["relative"] <= 0.10,
     )
 
 
@@ -104,7 +144,14 @@ def audit():
     from .run import source
 
     frozen = read(ROOT / "freeze.json")
-    if frozen["source"] != source() or frozen["manifest"] != digest(ROOT / "data.json"):
+    expected = frozen["source"].copy()
+    if frozen["code"] == "c03854c863643e9f78ae6a8babc3febd8054d8ac":
+        fix = read("docs/mh_peira/GATE2A_REPORT_FIX.json")
+        filename = "experiments/pusht/report.py"
+        if expected[filename] != fix["original"]:
+            raise ValueError("unexpected original reporting code")
+        expected[filename] = fix["corrected"]
+    if expected != source() or frozen["manifest"] != digest(ROOT / "data.json"):
         raise ValueError("changed code or data contract")
     parents, finals = read(ROOT / "parents.json"), read(ROOT / "finals.json")
     if set(finals) != {f"{s}_{a}" for s in SEEDS for a in "ABC"}:
@@ -208,7 +255,7 @@ def report():
             )
             model.cuda().eval()
             row, raw[key] = probe(model, bank, True)
-            row.update(route_metrics(model, scripted))
+            row.update(measure_routes(model, scripted))
             curves[key] = read(path / "curve.json")
             row.update(seed=s, arm=a, status=classify(curves[f"{s}_parent"]))
             if a in ("A", "B") and row["status"] == "selective_loss":
