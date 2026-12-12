@@ -167,7 +167,12 @@ def test_constant_route_undefined_and_fails_screen(monkeypatch):
     assert r["agent_length"] == 0 and r["agent_jag"] is None
     with pytest.raises(ValueError, match="duplicate"):
         report.measure_routes(None, {"agent": (np.zeros_like(x), state)})
-    ok = dict(block=dict(delta=.1, by_seed=[.1] * 3), incremental=dict(delta=.1),
-              agent=dict(delta=0.), planning=dict(mean=.1), block_jag=dict(relative=0.),
-              agent_jag=dict(relative=None))
+    ok = dict(
+        block=dict(delta=0.1, by_seed=[0.1] * 3),
+        incremental=dict(delta=0.1),
+        agent=dict(delta=0.0),
+        planning=dict(mean=0.1),
+        block_jag=dict(relative=0.0),
+        agent_jag=dict(relative=None),
+    )
     assert not report.screens(ok)["agent_route"]
