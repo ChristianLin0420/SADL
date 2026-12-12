@@ -1,6 +1,7 @@
 """Collate the three fixed seeds. Never pool them as independent tasks."""
 
 import argparse
+import os
 from pathlib import Path
 import shutil
 
@@ -10,7 +11,7 @@ from scipy.stats import spearmanr
 from .train import OUT, ROOT, SEEDS, read, freeze, digest
 from experiments.pusht.design import validate_rows, paired, recovery
 
-DEST = Path("docs/mh_peira/pusht_evidence")
+DEST = Path(os.environ.get("PUSHT_EVIDENCE_DIR", "docs/mh_peira/pusht_evidence"))
 METHODS = {
     "A": "original",
     "B": "original",
@@ -209,6 +210,33 @@ def collate(original_only=False):
         contrasts[treatment + "-" + control] = pairs
     freeze(dest / "paired.json", contrasts)
     if not original_only:
+        shutil.copyfile(ROOT / "environment.txt", dest / "environment.txt")
+        planner_receipts = {}
+        for prefix, src in [
+            ("original25", ROOT / "review/planning.json"),
+            ("original5", ROOT / "review/primitive5.json"),
+            ("early5", OUT / "early/primitive5.json"),
+        ]:
+            for key, record in read(src).items():
+                planner_receipts[prefix + "/" + key] = {
+                    k: v for k, v in record.items() if k != "rows"
+                }
+        freeze(dest / "planner_receipts.json", planner_receipts)
+        archive = []
+        for key, row in read(ROOT / "review/metrics.json").items():
+            end = read(ROOT / key / "curve.json")[-1]
+            archive.append(
+                dict(
+                    seed=row["seed"],
+                    path=row["arm"],
+                    validation_block_r2=end["block"],
+                    validation_pusher_r2=end["agent"],
+                    phase_seconds=read(ROOT / key / "complete.json")["seconds"],
+                    test_block_r2_observed=row["block"],
+                    test_pusher_r2_observed=row["agent"],
+                )
+            )
+        pd.DataFrame(archive).to_csv(dest / "observed_endpoints.csv", index=False)
         artifacts = [
             "design.json",
             "test_cuda.log",

@@ -60,7 +60,7 @@ def main():
             )
             scale = fit.std(0).clip(1e-8)
             t = (fit - fit.mean(0)) / scale
-            target = y[:, :4]
+            target = y
             for reg in [0.001, 1.0, 100.0]:
                 w = (
                     np.linalg.solve(
@@ -69,9 +69,7 @@ def main():
                     / scale[:, None]
                 )
                 vhat = (x - fit.mean(0)) @ w + target.mean(0)
-                score = 1 - ((vhat - v[:, :4]) ** 2).sum(0) / (
-                    (v[:, :4] - v[:, :4].mean(0)) ** 2
-                ).sum(0)
+                score = 1 - ((vhat - v) ** 2).sum(0) / ((v - v.mean(0)) ** 2).sum(0)
                 err = norm((pred - x[6::8]) @ w[:, :2] - moves)
                 residual = (vhat[:, 2:4] - v[:, 2:4]).reshape(-1, 8, 2) ** 2
                 per_clip = residual.sum((1, 2))
@@ -87,7 +85,8 @@ def main():
                         Z_flat=constant[0],
                         H_flat=constant[1],
                         agent=score[:2].mean(),
-                        block=score[2:].mean(),
+                        block=score[2:4].mean(),
+                        orientation=score[4:].mean(),
                         worst_episode=int(eps[worst]),
                         worst_share=per_clip.max() / per_clip.sum(),
                         block_leave_worst=leave.mean(),

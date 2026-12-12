@@ -248,6 +248,127 @@ def main():
         + "\nCurves show validation means. Dashed lines mark the halfway switch, the 0.70 eligibility convention or 50% chance. Simulator pairing uses 128 forks.",
     )
 
+    f, ax = layout(
+        "When does the block become hard to read?",
+        "Four-coordinate stress test. Each column follows one training seed. The matched branches share every update through halfway.",
+    )
+    for j, seed in enumerate(seeds):
+        for i, k in enumerate(["block", "agent"]):
+            a = ax[i, j]
+            panel(a, f"{seed}   /   {'Block' if i == 0 else 'Pusher'} validation R²")
+            a.axvline(50, c="#A7B2B9", ls="--", lw=1)
+            a.axhline(0.7, c="#A7B2B9", ls="--", lw=1)
+            for m, label, col, ls in zip(
+                arms, labels, [ink, light, slate], ["-", ":", "--"]
+            ):
+                sub = v[(v.method == m) & (v.seed == seed) & (v.pct >= 5)]
+                a.plot(sub.pct, sub[k], label=label, c=col, ls=ls, lw=2.2)
+            a.set_ylim(
+                min(0.45, v.loc[(v.method.isin(arms)) & (v.pct >= 5), k].min() - 0.03),
+                1.02,
+            )
+            a.set_xticks([5, 25, 50, 75, 100], ["5%", "25%", "50%", "75%", "100%"])
+            if i == 1:
+                a.set_xlabel("Updates completed")
+    handles, labels2 = ax[0, 0].get_legend_handles_labels()
+    f.legend(
+        handles,
+        labels2,
+        loc="upper right",
+        bbox_to_anchor=(0.98, 0.99),
+        frameon=False,
+        ncol=3,
+    )
+    finish(
+        f,
+        "competition",
+        "PushT  ·  512 validation clips per checkpoint  ·  NVIDIA L20Y  ·  equal training budget\nVertical guide marks the intervention. Horizontal guide marks the 0.70 convention. This exploratory analysis examines loss after the intervention.",
+    )
+    f, ax = layout(
+        "What does negative H1 energy track?",
+        "Each trace follows one model from 50% to 100% of training. Open circles mark the midpoint. Solid points mark the endpoint.",
+        3,
+        1,
+        5.9,
+    )
+    for a, k, title in zip(
+        ax[0],
+        ["rank", "agent", "block"],
+        ["Effective rank (log scale)", "Pusher R²", "Block R²"],
+    ):
+        panel(a, title)
+        for m, label, col, ls in zip(order, names, colors, ["-", ":", "--", "-"]):
+            for seed in seeds:
+                d = v[(v.method == m) & (v.seed == seed) & (v.pct >= 50)]
+                x, y = -d.energy.to_numpy(), d[k].to_numpy()
+                a.plot(
+                    x,
+                    y,
+                    color=col,
+                    alpha=0.75,
+                    ls=ls,
+                    lw=1.3,
+                    label=label if seed == seeds[0] else None,
+                )
+                a.scatter(x[0], y[0], s=24, facecolor=bg, edgecolor=col)
+                a.scatter(x[-1], y[-1], s=24, color=col)
+        a.set_xlabel("Negative energy (symmetric log scale)")
+        a.set_xscale("symlog", linthresh=10)
+        if k == "rank":
+            a.set_yscale("log")
+            a.set_yticks([3, 5, 10, 20, 40], ["3", "5", "10", "20", "40"])
+    f.legend(
+        *ax[0, 0].get_legend_handles_labels(),
+        loc="upper right",
+        bbox_to_anchor=(0.98, 0.99),
+        frameon=False,
+        ncol=4,
+    )
+    f.subplots_adjust(bottom=0.22)
+    finish(
+        f,
+        "energy",
+        "PushT  ·  projected features  ·  3 training seeds per schedule  ·  512 validation clips at each of 11 checkpoints  ·  NVIDIA L20Y\nEnergy is recomputed with current moments and ridge 0.1. Overlapping points and shared training history preclude independent-sample inference.",
+    )
+
+    f, ax = layout(
+        "How much does the linear probe change the result?",
+        "Early H1, seed 3074. The same frozen predictions are decoded at three ridge strengths. The first setting was fixed before training.",
+        3,
+        1,
+        5.8,
+    )
+    rd = pd.read_csv(ROOT / "robustness.csv")
+    d = rd[(rd.method == "E") & (rd.seed == 3074)].sort_values("ridge")
+    for a, k, title in zip(
+        ax[0],
+        ["block", "orientation", "worst_share"],
+        ["Block position R²", "Orientation R²", "Worst episode share of block SSE"],
+    ):
+        panel(a, title)
+        a.plot(range(3), d[k], marker="o", color=slate, lw=2)
+        a.set_xticks(range(3), ["0.001", "1", "100"])
+        a.set_xlabel("Ridge coefficient")
+        a.margins(x=0.16, y=0.25)
+        for j, y in enumerate(d[k]):
+            a.annotate(
+                f"{y:.3f}",
+                (j, y),
+                xytext=(0, 8),
+                textcoords="offset points",
+                ha="center",
+            )
+        if k == "worst_share":
+            a.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+        if k == "orientation":
+            a.axhline(0, color=grey, lw=0.9, ls="--")
+    f.subplots_adjust(bottom=0.24)
+    finish(
+        f,
+        "ridge",
+        "PushT  ·  one selected failure case  ·  1,024 training and 512 held-out clips  ·  all episodes retained  ·  NVIDIA L20Y\nSSE is the sum of squared errors in block coordinates. Orientation averages sine and cosine R². This sensitivity analysis does not select a new probe.",
+    )
+
 
 if __name__ == "__main__":
     main()
