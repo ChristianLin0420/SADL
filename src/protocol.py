@@ -84,3 +84,15 @@ if __name__ == '__main__':
         args.write.write_text(text)
     else:
         print(text)
+
+
+def pilot_cell(seed, batch):
+    """Single-rank intervention, without the release regularizers."""
+    if batch not in (64, 128, 256):
+        raise ValueError('unsupported pilot batch')
+    c = dict(COMMON, tasks=['pusht'], objective='lewm', seed=seed,
+             execution='pilot', global_batch=batch, micro_batch=batch, world_size=1,
+             train_fraction=.8, downstream='transformer_mlp', epoch='train_windows_once',
+             sigreg_weight=0., sadl_weight=0.)
+    validate(c)
+    return c

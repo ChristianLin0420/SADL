@@ -104,6 +104,12 @@ def _trace_module():
 
 @hydra.main(version_base=None, config_path=None, config_name="pusht")
 def run(cfg: DictConfig):
+    receipt = None
+    if SPEC.get('pilot'):
+        from mh_peira_svreg.gpu_isolation import verify_gpu1
+        receipt = verify_gpu1()
+        if os.environ.get('MUJOCO_EGL_DEVICE_ID') != '1':
+            raise ValueError('render device has been remapped')
     assert cfg.plan_config.horizon * cfg.plan_config.action_block <= cfg.eval.eval_budget, \
         "Planning horizon must be smaller than or equal to eval_budget"
 
@@ -268,6 +274,11 @@ def run(cfg: DictConfig):
     records = policy.episode_records() if hasattr(policy, "episode_records") else []
     for r in records:
         r["success"] = successes[r["env"]] if r["env"] < len(successes) else None
+        if SPEC.get('pilot'):
+            env = world.envs.envs[r['env']].unwrapped
+            state, target = env._get_obs(), env.goal_state
+            r['xy_error'] = float(np.linalg.norm(state[2:4] - target[2:4]))
+            r['angle_error'] = float(abs(np.angle(np.exp(1j*(state[4]-target[4])))))
     solver_cfg = OmegaConf.to_container(cfg.solver, resolve=True) if "solver" in cfg else {}
     solver_cfg.pop("model", None)
     roots = [HERE] + [p for p in SPEC.get("source_roots", [])]
@@ -304,6 +315,7 @@ def run(cfg: DictConfig):
         "numerics_start": numerics_start,
         "numerics_end": numerics_end,
         "process": val.process_snapshot(),
+        "gpu_receipt": receipt,
         "imported_sources": val.imported_sources(roots),
         "trace_hooks": trace is not None,
         "eval_spec": SPEC,

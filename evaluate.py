@@ -47,6 +47,10 @@ def run_seed(a, seed, work):
     intact = a.planner != 'cem'
     spec = dict(history=dict(n_blocks=1, block_size=5) if intact else None, no_history_placeholder='nan',
                 action_scaler=None, source_roots=[str(MODEL)])
+    if a.pilot_manifest:
+        if a.task != 'pusht' or intact or a.gpu != '1' or os.environ.get('CUDA_VISIBLE_DEVICES') != '1':
+            raise ValueError('Expected PushT CEM on physical GPU 1')
+        spec.update(action_scaler='utils:RawZeroActionProcessor', pilot=True)
     (work / 'spec.json').write_text(json.dumps(spec))
     env = {k: v for k, v in os.environ.items() if not k.startswith(('INVERSE_', 'INTACT_'))}
     env.update(CUDA_VISIBLE_DEVICES=str(a.gpu), MUJOCO_EGL_DEVICE_ID=str(a.gpu), MUJOCO_GL='egl',
@@ -61,6 +65,10 @@ def run_seed(a, seed, work):
                'plan_config.receding_horizon=5', f'eval.num_eval={a.episodes}', f'seed={seed}',
                f'cache_dir={cache}', f'output.filename={work / "evaluation.txt"}', '++eval.save_video=false',
                f'hydra.run.dir={work / "hydra"}']
+    if a.pilot_manifest:
+        env.update(PYTHONPATH=os.pathsep.join([str(MODEL), str(ROOT / 'src')]))
+        command.extend([f'eval.episode_manifest={a.pilot_manifest.resolve()}',
+                        f'eval.episode_split={a.split}'])
     with open(work / 'evaluation.log', 'w') as log:
         code = subprocess.run(command, cwd=MODEL, env=env, stdout=log, stderr=subprocess.STDOUT).returncode
     sidecar = work / 'evaluation.txt.json'
@@ -68,6 +76,8 @@ def run_seed(a, seed, work):
         raise SystemExit(f'evaluation failed (seed {seed}); see {work / "evaluation.log"}')
     side = json.loads(sidecar.read_text())
     episodes = side.get('episodes') or []
+    if a.pilot_manifest and (len(episodes) != a.episodes or not side['solver_trace']['get_cost_calls']):
+        raise ValueError('Incomplete PushT evaluation')
     successes = sum(bool(e.get('success')) for e in episodes)
     trace = side.get('solver_trace') or {}
     if planner == 'direct' and (trace.get('get_cost_calls') or trace.get('candidate_sequences')):
@@ -86,6 +96,8 @@ def main():
     p.add_argument('--seeds', type=int, nargs='+', default=[0, 1, 42])
     p.add_argument('--episodes', type=int, default=100)
     p.add_argument('--gpu', default='0')
+    p.add_argument('--pilot-manifest', type=Path)
+    p.add_argument('--split', choices=['train', 'test'], default='test')
     p.add_argument('--output', type=Path, help='result JSON (default: <checkpoint>/eval_<planner>.json)')
     a = p.parse_args()
     out = (a.output or a.checkpoint / f'eval_{a.planner}.json').resolve()

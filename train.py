@@ -16,6 +16,14 @@ ROOT = Path(__file__).resolve().parent
 
 
 def main():
+    if sys.argv[1:2] == ['--pusht-pilot']:
+        if os.environ.get('CUDA_VISIBLE_DEVICES') != '1':
+            raise SystemExit('Pilot requires physical GPU 1')
+        env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT/'src'), str(ROOT)]),
+                   INTACT_SKIP_UNUSED_PATCH_MEAN='1', WANDB_MODE='disabled', CUBLAS_WORKSPACE_CONFIG=':4096:8',
+                   OMP_NUM_THREADS='2', OPENBLAS_NUM_THREADS='1')
+        sys.exit(subprocess.call([sys.executable, '-u', '-m', 'experiments.pusht.run',
+                                  *sys.argv[2:]], cwd=ROOT, env=env))
     parser = argparse.ArgumentParser()
     parser.add_argument('--cell', required=True)
     parser.add_argument('--gpus', required=True, help='four comma-separated GPU indices')
