@@ -153,3 +153,26 @@ def test_pilot_real_model_fork(tmp_path, monkeypatch):
     torch.testing.assert_close(a.logs[0]["loss"], b.logs[0]["loss"])
     for k, v in a.model.state_dict().items():
         torch.testing.assert_close(v, b.model.state_dict()[k], rtol=1e-4, atol=1e-5)
+
+
+def test_constant_route_undefined_and_fails_screen(monkeypatch):
+    from experiments.pusht import report
+
+    x = np.arange(101, dtype=np.uint8)[:, None]
+    state = np.arange(101)
+    static = np.ones((101, 3))
+    monkeypatch.setattr(report, "features", lambda m, x: (static, static))
+    monkeypatch.setattr("experiments.pusht.probe.features", report.features)
+    r = report.measure_routes(None, {"agent": (x, state)})
+    assert r["agent_length"] == 0 and r["agent_jag"] is None
+    with pytest.raises(ValueError, match="duplicate"):
+        report.measure_routes(None, {"agent": (np.zeros_like(x), state)})
+    ok = dict(
+        block=dict(delta=0.1, by_seed=[0.1] * 3),
+        incremental=dict(delta=0.1),
+        agent=dict(delta=0.0),
+        planning=dict(mean=0.1),
+        block_jag=dict(relative=0.0),
+        agent_jag=dict(relative=None),
+    )
+    assert not report.screens(ok)["agent_route"]
