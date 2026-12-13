@@ -303,8 +303,8 @@ def main():
         "measurements",
         "plans",
     ):
-        shutil.copyfile(OUT / (name + ".json"), DEST)
-    shutil.copyfile(OUT / "tests.log", DEST)
+        shutil.copy(OUT / (name + ".json"), DEST)
+    shutil.copy(OUT / "tests.log", DEST)
     print(
         means[
             [

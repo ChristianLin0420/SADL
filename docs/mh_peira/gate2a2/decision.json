@@ -1,0 +1,18 @@
+{
+  "assignment": true,
+  "contrasts": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "S": true
+  },
+  "guards": {
+    "block_error": true,
+    "block_position": true,
+    "orientation": true,
+    "planning": true
+  },
+  "primary": true,
+  "screen": true,
+  "timing": true
+}

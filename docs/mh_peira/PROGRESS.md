@@ -1,3 +1,7 @@
+## Gate 2A.2 · PushT replication · 14 December 2026
+
+The [ten-seed replication](gate2a2/RESULTS.md) passed its paired pusher-motion and timing screen. Early H1 reduced normalized translation error by .455 versus SVReg and .467 versus shuffled early H1. Planning success rose from 19 to 62 of 500 trials. The block-motion mean passed its guardrail, but eight seed pairs deteriorated. The five midpoint pusher-loss cases did not recover with late H1 or continued SVReg. No selective block-loss parent qualified. Hold Cube for review. See the [reproduction guide](gate2a2/REPRODUCE.md) and [decision](gate2a2/decision.json).
+
 ## Gate 2A · PushT · 12 December 2026
 
 **Hold Cube pending review.** The recovered pilot and six follow-up steps are complete. See the [review](pusht_evidence/RESULTS.md), [figures and data](pusht_evidence/) and [reproduction guide](pusht_evidence/REPRODUCE.md). The original midpoint block gain was −0.00023 R². All six full-width and narrow parents retained block information at the switch. A reversed pusher-loss case did not recover with late H1. Starting H1 early avoided exact pusher insensitivity in that seed. Early-only H1 reached 25/150 five-step planning successes versus 5/150 with SVReg, with substantial seed variation. Continuous H1 increased block jaggedness and produced a broad content failure under a four-coordinate bottleneck. The synthetic rescue finding has no confirmed visual replication yet.

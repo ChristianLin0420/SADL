@@ -202,7 +202,11 @@ def main():
             a.axhline(0.7, c="#85898C", ls=":", lw=0.8)
             a.axvline(50, c="#85898C", ls="--", lw=0.9)
             a.set_xticks([5, 50, 100], ["5%", "50%", "100%"])
-            a.set_ylim(min(0, v.loc[v.pct > 0, k].min() - 0.01), 1.01)
+            a.set_ylim(-0.09, 1.04)
+            a.set_yticks([0, 0.25, 0.5, 0.75, 1])
+            if arm in ("A", "B"):
+                a.scatter([25], [-0.05], marker="v", color=rust, zorder=3)
+                a.text(32, 0.10, "−11.5", color=rust, fontsize=8)
             if j == 0:
                 a.set_ylabel(["Pusher R²", "Block R²"][i])
             if i == 1:
@@ -210,7 +214,7 @@ def main():
     finish(
         f,
         "curves",
-        "512 validation clips. The vertical guide marks the halfway switch. The dotted guide marks the 0.70 readability convention. Probe ridge .001 throughout training.",
+        "512 validation clips. Dotted line at R² = .70. Triangles mark off-scale readings at 25% in shared seed 4100. Vertical guide at midpoint. Ridge .001.",
     )
     f, ax = layout(
         "Can the model distinguish different pusher positions?",
@@ -289,6 +293,58 @@ def main():
         f,
         "ridge",
         "Dotted lines mark the validation choices. Results at the other coefficients are sensitivity analyses only.",
+    )
+
+    f, ax = layout(
+        "What improved within the same training seed?",
+        "Early H1 relative to SVReg. Blue bars favor early H1. Brown bars favor SVReg. Each row follows one seed across all three outcomes.",
+        1,
+    )
+    for a, k, title, unit, scale in zip(
+        ax,
+        ["Z_agent_error", "Z_block_error", "success"],
+        ["Pusher translation", "Block translation", "CEM success"],
+        [
+            "Reduction in normalized error",
+            "Reduction in normalized error",
+            "Gain in percentage points",
+        ],
+        [1, 1, 100],
+    ):
+        d = effects[(effects.control == "A") & (effects.metric == k)].sort_values(
+            "seed"
+        )
+        xs = np.r_[d.gain.values, d.gain.mean()] * scale
+        ys = list(range(10)) + [11]
+        a.barh(
+            ys,
+            xs,
+            color=[blue if v >= 0 else rust for v in xs[:-1]] + [ink],
+            height=0.57,
+        )
+        a.axvline(0, c=ink, lw=0.8)
+        a.set_yticks(ys, [*d.seed, "Mean"])
+        a.set_title(title, loc="left", weight="bold", pad=10)
+        a.tick_params(length=0, pad=6)
+        a.set_xlabel(unit)
+        a.invert_yaxis()
+        lo, hi = min(0, xs.min()), max(0, xs.max())
+        a.set_xlim(lo - 0.22 * (hi - lo), hi + 0.25 * (hi - lo))
+        for y, xval in zip(ys, xs):
+            lab = f"{xval:+.3f}" if scale == 1 else f"{xval:+.1f}"
+            a.annotate(
+                lab,
+                (xval, y),
+                xytext=(4 if xval >= 0 else -4, 0),
+                textcoords="offset points",
+                ha="left" if xval >= 0 else "right",
+                va="center",
+                fontsize=8.5,
+            )
+    finish(
+        f,
+        "tradeoffs",
+        "24 new routes per factor and 50 shared CEM tasks per seed. Block error worsened in eight seeds despite the positive mean gain.",
     )
 
 
