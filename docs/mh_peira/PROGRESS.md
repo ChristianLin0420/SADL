@@ -1,3 +1,9 @@
+## Gate 2A.4 · Final PushT decision · 16 December 2026
+
+**Close PushT and hold Cube.** In 40 matched runs early H1 eliminated observed validation pusher-loss events (4/10 to 0/10), but independent motion improved in only five pairs. The mean pusher gain was .089 [−.119, .303]. Block protection passed with substantial seed variability. The matched lag-one advantage over lag two was .175 [.006, .322] on 26.95% shared support. All 2,000 CEM outcomes were verified. Early H1 solved 41/500 versus 25/500, with a crossed gain interval of −1.6 to +8.0 percentage points. Block position error fell 10.64 px. No selective block loss was observed. The evidence supports a limited prevention claim and does not demonstrate visual post-collapse rescue or multi-horizon superiority.
+
+[Final review](gate2a4/review.html) · [Analysis](gate2a4/RESULTS.md) · [Frozen decision](gate2a4/decision.json) · [CEM audit](gate2a4/cem_audit.csv) · [Reproduction](gate2a4/REPRODUCE.md)
+
 ## Gate 2A.3 · PushT locality and taper · 15 December 2026
 
 The [completed study](gate2a3/RESULTS.md) covered 60 models and 3,000 verified CEM trials. Early H1 improved pusher motion over both SVReg and within-clip shuffling in 10/10 pairs. It solved 87/500 trials versus 23/500 with SVReg. The worst leave-one-out block-motion deterioration was .05106 against a .05 limit. The taper did not meet the required improvement. Hold Cube for review. [Figures and analysis](gate2a3/review.html) · [Trial audit](gate2a3/cem_audit.csv) · [Reproduction](gate2a3/REPRODUCE.md)

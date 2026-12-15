@@ -1,0 +1,11 @@
+{
+  "chosen": {
+    "H_agent": 0.001,
+    "H_block": 0.001,
+    "H_orientation": 1.0,
+    "Z_agent": 0.001,
+    "Z_block": 0.001,
+    "Z_orientation": 100.0
+  },
+  "source": "6dc172432b31b1e60f6350887f593e3d4e211803669b7d256f90a714abc3035c"
+}
