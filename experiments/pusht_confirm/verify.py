@@ -50,6 +50,9 @@ def main():
             == plan[key]["gpu"]["physical_gpu"]
             == owner(int(key[:4]))
         )
+        assert finals[key]["initial"] == finals[key[:4] + "_A"]["initial"]
+        assert finals[key]["initial"]["device"] == owner(int(key[:4]))
+        assert train[key]["gpu"]["cuda_uuid"] == plan[key]["gpu"]["cuda_uuid"]
         assert train[key]["checkpoint"] == finals[key]["sha"]
         assert finals[key]["order"] == finals[key[:4] + "_A"]["order"]
         assert plan[key]["config"]["receding_horizon"] == 1

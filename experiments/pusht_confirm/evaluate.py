@@ -66,6 +66,7 @@ def main():
         for k in [
             "evaluate",
             "scores",
+            "locked",
             "device",
             "dispatch",
             "parallel",
