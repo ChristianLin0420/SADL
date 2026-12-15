@@ -51,6 +51,8 @@ def main():
             == owner(int(key[:4]))
         )
         assert finals[key]["initial"] == finals[key[:4] + "_A"]["initial"]
+        assert finals[key]["first"] == finals[key[:4] + "_A"]["first"]
+        assert all(np.isfinite(val) for val in finals[key]["first"].values())
         assert finals[key]["initial"]["device"] == owner(int(key[:4]))
         assert train[key]["gpu"]["cuda_uuid"] == plan[key]["gpu"]["cuda_uuid"]
         assert train[key]["checkpoint"] == finals[key]["sha"]
