@@ -1,0 +1,11 @@
+{
+  "gpu": {
+    "container_pid": 1593745,
+    "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+    "physical_gpu": 1,
+    "process_listing": "3636086, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+  },
+  "old": "b151e471bb42ee2ffbb8affbc4769922455fd54067b2e819ae3fa7ec4232a65a",
+  "validation": "d3379d056e4f07c752ae7aeb5d790646b2992011da4d8afbf4450b3463810243",
+  "verified": 50
+}

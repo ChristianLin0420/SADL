@@ -1,0 +1,31 @@
+{
+  "flags": [
+    {
+      "arm": "D",
+      "drop": 0.17759964466162842,
+      "seed": 4101,
+      "site": "H",
+      "target": "orientation"
+    }
+  ],
+  "guards": {
+    "D": {
+      "assignment": true,
+      "block": true,
+      "orientation": true,
+      "planning": true,
+      "position": true
+    },
+    "E": {
+      "assignment": true,
+      "block": false,
+      "orientation": true,
+      "planning": true,
+      "position": true
+    }
+  },
+  "locality": true,
+  "over_A": true,
+  "over_W": true,
+  "taper": false
+}

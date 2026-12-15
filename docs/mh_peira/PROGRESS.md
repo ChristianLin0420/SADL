@@ -1,3 +1,7 @@
+## Gate 2A.3 · PushT locality and taper · 15 December 2026
+
+The [completed study](gate2a3/RESULTS.md) covered 60 models and 3,000 verified CEM trials. Early H1 improved pusher motion over both SVReg and within-clip shuffling in 10/10 pairs. It solved 87/500 trials versus 23/500 with SVReg. The worst leave-one-out block-motion deterioration was .05106 against a .05 limit. The taper did not meet the required improvement. Hold Cube for review. [Figures and analysis](gate2a3/review.html) · [Trial audit](gate2a3/cem_audit.csv) · [Reproduction](gate2a3/REPRODUCE.md)
+
 ## Gate 2A.2 · PushT replication · 14 December 2026
 
 The [ten-seed replication](gate2a2/RESULTS.md) passed its paired pusher-motion and timing screen. Early H1 reduced normalized translation error by .455 versus SVReg and .467 versus shuffled early H1. Planning success rose from 19 to 62 of 500 trials. The block-motion mean passed its guardrail, but eight seed pairs deteriorated. The five midpoint pusher-loss cases did not recover with late H1 or continued SVReg. No selective block-loss parent qualified. Hold Cube for review. See the [reproduction guide](gate2a2/REPRODUCE.md) and [decision](gate2a2/decision.json).
