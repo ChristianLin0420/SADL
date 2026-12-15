@@ -4,6 +4,7 @@ from pathlib import Path
 import hashlib
 import json
 import numpy as np
+from .device import owner
 import pandas as pd
 
 ROOT = Path("docs/mh_peira/gate2a4")
@@ -45,7 +46,9 @@ def main():
     finals = read("finals")
     for key in keys:
         assert (
-            train[key]["gpu"]["physical_gpu"] == plan[key]["gpu"]["physical_gpu"] == 1
+            train[key]["gpu"]["physical_gpu"]
+            == plan[key]["gpu"]["physical_gpu"]
+            == owner(int(key[:4]))
         )
         assert train[key]["checkpoint"] == finals[key]["sha"]
         assert finals[key]["order"] == finals[key[:4] + "_A"]["order"]
@@ -86,7 +89,7 @@ def main():
     audit = table("cem_audit")
     assert (
         (audit.episodes == 50).all()
-        and (audit.gpu == 1).all()
+        and (audit.gpu == audit.seed.map(owner)).all()
         and (audit.solves == 10).all()
     )
     assert (audit.candidates == audit.calls * 300).all()

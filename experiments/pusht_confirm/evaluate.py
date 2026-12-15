@@ -34,7 +34,16 @@ def add_test(bank, part):
 
 
 def main():
+    from .dispatch import dispatch
+    from .device import owner
+
     gpu()
+    finals = {}
+    for device in [0, 1]:
+        records = read(OUT / f"gpu{device}.json")
+        assert set(records) == {k for k in KEYS if owner(int(k[:4])) == device}
+        finals.update(records)
+    freeze(OUT / "finals.json", finals)
     config = read(OUT / "freeze.json")
     assert sources() == config["sources"]
     for k in ["partition", "ridges"]:
@@ -57,6 +66,11 @@ def main():
         for k in [
             "evaluate",
             "scores",
+            "device",
+            "dispatch",
+            "parallel",
+            "planner",
+            "protocol",
             "resume",
             "balance",
             "robustness",
@@ -106,9 +120,7 @@ def main():
             )
             del bank
             torch.cuda.empty_cache()
-        for key in KEYS:
-            base.planning(key)
-        freeze(OUT / "plans.json", {k: digest(OUT / k / "planning.json") for k in KEYS})
+    dispatch()
 
 
 if __name__ == "__main__":

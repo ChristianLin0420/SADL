@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import numpy as np
+from .device import owner
 import pandas as pd
 from experiments.pusht.design import digest, read
 
@@ -45,7 +46,9 @@ def audit():
         raw = read(side)
         p = read(d / "planning.json")
         assert p["config"] == expected and all(raw[k] == v for k, v in expected.items())
-        assert p["gpu"] == raw["gpu_receipt"] and p["gpu"]["physical_gpu"] == 1
+        assert p["gpu"] == raw["gpu_receipt"] and p["gpu"]["physical_gpu"] == owner(
+            int(key[:4])
+        )
         assert (
             digest(d / "cem_seed42/cache/checkpoints" / raw["policy"]) == r["weights"]
         )

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import shutil
 import numpy as np
+from .device import owner
 import pandas as pd
 import torch
 from experiments.pusht.design import validate_rows
@@ -34,7 +35,10 @@ def training():
         r = receipts[key] = read(d / "complete.json")
         f = finals[key]
         assert digest(d / "last.pt") == r["checkpoint"] == f["sha"]
-        assert r["gpu"]["physical_gpu"] == 1 and digest(d / "curve.json") == f["curve"]
+        assert (
+            r["gpu"]["physical_gpu"] == owner(int(key[:4]))
+            and digest(d / "curve.json") == f["curve"]
+        )
         assert digest(d / "exports/pusht/weights_epoch_1.pt") == f["weights"]
         trace = read(d / "curve.json")
         assert [v["pct"] for v in trace] == list(range(0, 101, 5))
@@ -120,7 +124,7 @@ def collect():
         m, p = read(d / "metrics.json"), read(d / "planning.json")
         validate_rows(p["rows"], part["planning"])
         assert (
-            p["gpu"]["physical_gpu"] == 1
+            p["gpu"]["physical_gpu"] == owner(int(key[:4]))
             and p["config"]["receding_horizon"] == 1
             and len(p["rows"]) == 50
         )

@@ -87,3 +87,14 @@ def test_constant_site_keeps_primary(monkeypatch):
             assert result["scores"][s + "_" + k + "_error"] == 1
             assert result["scores"][s + "_" + k + "_flat"] == 24
             assert result["scores"][s + "_" + k + "_spread"] is None
+
+
+def test_paired_gpu_assignment(monkeypatch):
+    from experiments.pusht_confirm.device import owner, verify
+    import pytest
+
+    assert [owner(i) for i in range(4200, 4210)] == [1] * 5 + [0] * 5
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "0,1")
+    for d in (0, 1):
+        with pytest.raises(RuntimeError):
+            verify(d)
