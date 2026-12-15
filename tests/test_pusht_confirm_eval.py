@@ -41,3 +41,49 @@ def test_fresh_clip_starts():
         lengths=np.full(148, 50),
     )
     np.testing.assert_array_equal(starts(b), np.arange(148) * 50 + 5)
+
+
+def test_undefined_correlation():
+    from experiments.pusht_confirm.resume import comparable
+    from experiments.pusht_confirm.scores import correlation
+    import pytest
+
+    assert comparable([dict(agent_rho=np.nan, block_rho=0.2)]) == comparable(
+        [dict(agent_rho=float("nan"), block_rho=0.2)]
+    )
+    with pytest.raises(ValueError):
+        comparable([dict(agent_rho=np.nan, block_rho=0.2, agent=np.nan)])
+    assert correlation(np.ones(12), np.arange(12)) is None
+
+
+def test_constant_site_keeps_primary(monkeypatch):
+    from experiments.pusht_confirm import scores
+
+    y = np.random.default_rng(8).normal(size=(16, 6))
+    b = SimpleNamespace(probes={"train": (None, y, y), "test": (None, y, y)})
+    grid = {
+        k: (np.zeros((24 * 41, 2)), np.tile(np.arange(41)[None, :, None], (24, 1, 6)))
+        for k in ["agent", "block"]
+    }
+    monkeypatch.setattr(
+        scores.m,
+        "features",
+        lambda net, x: np.repeat(np.zeros((2, len(x), 1)), 192, axis=2),
+    )
+    monkeypatch.setattr(
+        scores.m,
+        "actions",
+        lambda *a: dict(
+            action={k: [0.0] for k in ["response", "latent_error", "latent_hold"]},
+            fork={k: [0.0] for k in ["differential_sq", "null_sq", "image_effect"]},
+        ),
+    )
+    monkeypatch.setattr(scores, "extra", lambda *a: {})
+    result = scores.score(
+        None, b, grid, None, {s + "_" + k: 0.001 for s in "ZH" for k in scores.GROUPS}
+    )
+    for s in "ZH":
+        for k in ("agent", "block"):
+            assert result["scores"][s + "_" + k + "_error"] == 1
+            assert result["scores"][s + "_" + k + "_flat"] == 24
+            assert result["scores"][s + "_" + k + "_spread"] is None

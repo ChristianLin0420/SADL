@@ -8,7 +8,7 @@ import numpy as np
 from experiments.pusht.run import Bank, gpu
 from experiments.pusht_extension import stimuli
 from experiments.pusht_replication import evaluate as base
-from experiments.pusht_locality.evaluate import measure
+from .scores import score as measure
 from .design import OUT, KEYS, read, digest, freeze, grid as scenes, sources
 
 
@@ -54,7 +54,15 @@ def main():
             assert digest(OUT / key / f) == r[k]
     files = [
         Path(__file__).with_name(k + ".py")
-        for k in ["evaluate", "balance", "robustness", "analysis", "rules"]
+        for k in [
+            "evaluate",
+            "scores",
+            "resume",
+            "balance",
+            "robustness",
+            "analysis",
+            "rules",
+        ]
     ]
     files.extend(
         Path("experiments/pusht_locality/" + k + ".py")

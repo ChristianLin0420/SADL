@@ -141,9 +141,13 @@ def collect():
             for k, vals in data.items():
                 if "episode" not in k:
                     metric = name + "_" + k
-                    row[metric] = np.mean(vals)
+                    row[metric] = np.mean(np.asarray(vals, float))
                     tasks.setdefault((arm, metric), []).append(vals)
-        row["fork_rmse"] = np.sqrt(row["fork_differential_sq"] / row["fork_null_sq"])
+        row["fork_rmse"] = (
+            np.sqrt(row["fork_differential_sq"] / row["fork_null_sq"])
+            if row["fork_null_sq"] > 0
+            else np.nan
+        )
         for k in ("success", "xy_error", "angle_error"):
             vals = [v[k] for v in p["rows"]]
             row[k] = np.mean(vals)
@@ -157,9 +161,20 @@ def collect():
 
 def contrast(t, tasks):
     estimates, paired, conditional = [], [], []
+    omitted = []
     for c in CONTRASTS:
         for m in METRICS:
             values = delta(t, c, m)
+            if not np.isfinite(values).all():
+                assert "_rho_" in m or m == "fork_rmse"
+                omitted.append(
+                    dict(
+                        contrast=c,
+                        metric=m,
+                        undefined=values.index[~np.isfinite(values)].tolist(),
+                    )
+                )
+                continue
             estimates.append(dict(contrast=c, metric=m, **summarize(values.values)))
             paired.extend(
                 dict(
@@ -176,6 +191,7 @@ def contrast(t, tasks):
                 conditional.append(
                     dict(contrast=c, metric=m, **episode_interval(direction(m) * diff))
                 )
+    save("undefined", omitted)
     csv("comparisons", estimates)
     csv("paired_seeds", paired)
     csv("conditional", conditional)
