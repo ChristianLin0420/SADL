@@ -1,3 +1,9 @@
+## Cross-environment review · Steps 1–3 · 17 December 2026
+
+The [retrospective review](cross_study/review.html) separates synthetic recovery from limited pusher prevention in PushT and delayed height acquisition in Cube. Late H1 improved both independent Cube motions in seven of twelve pairs. Ten gained residual height readout while losing joint-distance fidelity. Its incremental height RMSE reduction over SVReg after timing and arm controls averaged 0.183 mm. Negative H1 energy did not consistently rank planning gains. We recommend limiting claims to measured accessibility and tradeoffs. No new training, spectral inference or temporal reassignment was performed.
+
+[Analysis](cross_study/RESULTS.md) · [Audit and reproduction](cross_study/METHODS.md) · [Proposed paper outline](cross_study/OUTLINE.md) · [Endpoint associations](cross_study/correlations.csv)
+
 ## Cube · Final bounded study · 16 December 2026
 
 **Close Cube.** Early H1 improved first-half projected height R² by .139 [.073, .202] in 11/12 paired seeds. All baseline seeds failed to sustain projected height, so post-loss rescue is untested. A common lift schedule explains .969 of height variance. Early H1 reduced residual readout. Late H1 improved it, free-object readout and both controlled displacement tests. Distance geometry deteriorated. The 2,400 verified CEM trials give inconclusive evidence of planning benefit.
