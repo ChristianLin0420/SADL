@@ -1,3 +1,9 @@
+## Cube · Final bounded study · 16 December 2026
+
+**Close Cube.** Early H1 improved first-half projected height R² by .139 [.073, .202] in 11/12 paired seeds. All baseline seeds failed to sustain projected height, so post-loss rescue is untested. A common lift schedule explains .969 of height variance. Early H1 reduced residual readout. Late H1 improved it, free-object readout and both controlled displacement tests. Distance geometry deteriorated. The 2,400 verified CEM trials give inconclusive evidence of planning benefit.
+
+[Review](cube/review.html) · [Results](cube/RESULTS.md) · [Protocol](cube/Protocol.md) · [Reproduction](cube/REPRODUCE.md) · [Trial audit](cube/audit.json)
+
 ## Gate 2A.4 · Final PushT decision · 16 December 2026
 
 **Close PushT and hold Cube.** In 40 matched runs early H1 eliminated observed validation pusher-loss events (4/10 to 0/10), but independent motion improved in only five pairs. The mean pusher gain was .089 [−.119, .303]. Block protection passed with substantial seed variability. The matched lag-one advantage over lag two was .175 [.006, .322] on 26.95% shared support. All 2,000 CEM outcomes were verified. Early H1 solved 41/500 versus 25/500, with a crossed gain interval of −1.6 to +8.0 percentage points. Block position error fell 10.64 px. No selective block loss was observed. The evidence supports a limited prevention claim and does not demonstrate visual post-collapse rescue or multi-horizon superiority.

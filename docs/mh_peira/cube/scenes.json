@@ -1,0 +1,12 @@
+[
+  {
+    "factor": "cube",
+    "min_visible": 186,
+    "sha": "8c8ebad439ed7ac2811ecd6b4db75e8938ef1cdb99bf11ee0d9ae2070c6b486d"
+  },
+  {
+    "factor": "arm",
+    "min_visible": 203,
+    "sha": "1d344725aa65f20023da5d4960145c0c4ef2fd52a68ae61db2b64c1eacf67a05"
+  }
+]
