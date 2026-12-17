@@ -1,0 +1,20 @@
+joint SV 0.1 arm,obj,joint [0.9901 0.5808 0.25  ] 13.3
+joint H1 0.1 arm,obj,joint [0.9968 0.9945 1.    ] 13.59
+joint CPA 0.1 arm,obj,joint [0.9968 0.9945 1.    ] 20.27
+joint HistoryShuffle 0.1 arm,obj,joint [0.9968 0.9945 1.    ] 13.96
+joint Slow 0.1 arm,obj,joint [0.9968 0.9945 1.    ] 9.6
+joint MH 0.1 arm,obj,joint [0.9968 0.9945 1.    ] 11.53
+joint Time 0.1 arm,obj,joint [0.9968 0.9945 1.    ] 9.62
+joint Both 0.1 arm,obj,joint [0.9968 0.9945 1.    ] 13.31
+joint PairShuffle 0.1 arm,obj,joint [0.9939 0.7243 0.5   ] 8.66
+sha256 joint a4c9420cc5aab644dd0f7518a7e114965a26f2ff7a2102186fdedb16871b8616
+limited SV 0.1 arm,obj,joint [ 0.9258 -0.1707  0.    ] 7.66
+limited H1 0.1 arm,obj,joint [ 0.8859 -0.134   0.    ] 9.0
+limited CPA 0.1 arm,obj,joint [0.2204 0.6883 0.    ] 12.84
+limited HistoryShuffle 0.1 arm,obj,joint [ 0.8887 -0.136   0.    ] 10.92
+sha256 limited 463ad817aebbf6aac87d29865817636841e09efd064101d144d1163abd4c1128
+medium SV 0.1 arm,obj,joint [0.985  0.7107 0.55  ] 5.2
+medium H1 0.1 arm,obj,joint [0.9968 0.9975 1.    ] 6.03
+medium CPA 0.1 arm,obj,joint [0.9968 0.9975 1.    ] 9.53
+medium HistoryShuffle 0.1 arm,obj,joint [0.9968 0.9975 1.    ] 9.05
+sha256 medium 5db773b43277fe710d94bde0ff10b95d314fea4b7c60ce10fbe4ea8b195d5f4d

@@ -1,0 +1,218 @@
+[
+  {
+    "task": 0,
+    "direction": "lift",
+    "best_cm": 7.037306306350646,
+    "observed": 17.50768559863994,
+    "observed_choice": 113,
+    "predicted": 19.564478121865594,
+    "predicted_choice": 66
+  },
+  {
+    "task": 1,
+    "direction": "lift",
+    "best_cm": 3.1427587850361904,
+    "observed": 9.355858356851499,
+    "observed_choice": 27,
+    "predicted": 9.355858356851499,
+    "predicted_choice": 5
+  },
+  {
+    "task": 2,
+    "direction": "lift",
+    "best_cm": 7.144628458477629,
+    "observed": 13.200495976497816,
+    "observed_choice": 37,
+    "predicted": 13.200495976497816,
+    "predicted_choice": 37
+  },
+  {
+    "task": 3,
+    "direction": "lift",
+    "best_cm": 5.080235136205453,
+    "observed": 15.098446592701645,
+    "observed_choice": 5,
+    "predicted": 15.09597130762668,
+    "predicted_choice": 45
+  },
+  {
+    "task": 4,
+    "direction": "lift",
+    "best_cm": 5.057347109841012,
+    "observed": 16.276068157289355,
+    "observed_choice": 117,
+    "predicted": 16.276068157289355,
+    "predicted_choice": 117
+  },
+  {
+    "task": 5,
+    "direction": "lift",
+    "best_cm": 0.6393196607088197,
+    "observed": 0.0,
+    "observed_choice": 111,
+    "predicted": 2.3213407606504775,
+    "predicted_choice": 121
+  },
+  {
+    "task": 6,
+    "direction": "lift",
+    "best_cm": 1.9585007817273532,
+    "observed": 0.0,
+    "observed_choice": 96,
+    "predicted": 6.026446154851973,
+    "predicted_choice": 33
+  },
+  {
+    "task": 7,
+    "direction": "lift",
+    "best_cm": 7.754548141493486,
+    "observed": 0.0,
+    "observed_choice": 105,
+    "predicted": 0.0,
+    "predicted_choice": 105
+  },
+  {
+    "task": 8,
+    "direction": "lift",
+    "best_cm": 6.991355693180977,
+    "observed": 11.491272904797707,
+    "observed_choice": 106,
+    "predicted": 11.480212068217025,
+    "predicted_choice": 13
+  },
+  {
+    "task": 9,
+    "direction": "lift",
+    "best_cm": 3.277798649251409,
+    "observed": 12.374498038626104,
+    "observed_choice": 41,
+    "predicted": 12.374498038626104,
+    "predicted_choice": 41
+  },
+  {
+    "task": 10,
+    "direction": "lift",
+    "best_cm": 5.6894355944842125,
+    "observed": 0.0,
+    "observed_choice": 92,
+    "predicted": 0.0,
+    "predicted_choice": 69
+  },
+  {
+    "task": 11,
+    "direction": "lift",
+    "best_cm": 1.4271294508482015,
+    "observed": 2.7531453594332103,
+    "observed_choice": 56,
+    "predicted": 0.0,
+    "predicted_choice": 113
+  },
+  {
+    "task": 12,
+    "direction": "lower",
+    "best_cm": 0.5260612969130831,
+    "observed": 9.02731593012033,
+    "observed_choice": 108,
+    "predicted": 9.02731593012033,
+    "predicted_choice": 108
+  },
+  {
+    "task": 13,
+    "direction": "lower",
+    "best_cm": 9.664805281903664,
+    "observed": 10.569171442326578,
+    "observed_choice": 81,
+    "predicted": 2.0481143929236634,
+    "predicted_choice": 82
+  },
+  {
+    "task": 14,
+    "direction": "lower",
+    "best_cm": 0.43346123054744695,
+    "observed": 1.688481172076685,
+    "observed_choice": 98,
+    "predicted": 2.3932091964716684,
+    "predicted_choice": 24
+  },
+  {
+    "task": 15,
+    "direction": "lower",
+    "best_cm": 0.22090872272155643,
+    "observed": 5.250186002286366,
+    "observed_choice": 5,
+    "predicted": 1.0741317513699897,
+    "predicted_choice": 115
+  },
+  {
+    "task": 16,
+    "direction": "lower",
+    "best_cm": 7.575026153625479,
+    "observed": 0.0,
+    "observed_choice": 64,
+    "predicted": 19.77993309872841,
+    "predicted_choice": 74
+  },
+  {
+    "task": 17,
+    "direction": "lower",
+    "best_cm": 6.263755814509583,
+    "observed": 1.6179628420516172,
+    "observed_choice": 88,
+    "predicted": 7.28093635156403,
+    "predicted_choice": 67
+  },
+  {
+    "task": 18,
+    "direction": "lower",
+    "best_cm": 0.24202019238726757,
+    "observed": 0.3845188315688094,
+    "observed_choice": 123,
+    "predicted": 0.3845188315688094,
+    "predicted_choice": 123
+  },
+  {
+    "task": 19,
+    "direction": "lower",
+    "best_cm": 0.8905200149424832,
+    "observed": 8.134347056690858,
+    "observed_choice": 49,
+    "predicted": 2.057257353607025,
+    "predicted_choice": 23
+  },
+  {
+    "task": 20,
+    "direction": "lower",
+    "best_cm": 0.24512334255292492,
+    "observed": 12.840768403243619,
+    "observed_choice": 0,
+    "predicted": 5.3755161862445275,
+    "predicted_choice": 54
+  },
+  {
+    "task": 21,
+    "direction": "lower",
+    "best_cm": 2.2242326790608526,
+    "observed": 4.033453256463357,
+    "observed_choice": 6,
+    "predicted": 2.908087078911027,
+    "predicted_choice": 39
+  },
+  {
+    "task": 22,
+    "direction": "lower",
+    "best_cm": 0.4088289392987603,
+    "observed": 3.2314581909308235,
+    "observed_choice": 1,
+    "predicted": 3.589855908922742,
+    "predicted_choice": 6
+  },
+  {
+    "task": 23,
+    "direction": "lower",
+    "best_cm": 2.0243711937909086,
+    "observed": 0.0,
+    "observed_choice": 79,
+    "predicted": 14.786798128971807,
+    "predicted_choice": 72
+  }
+]

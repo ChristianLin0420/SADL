@@ -1,0 +1,20 @@
+scarce SV 0.1 arm,obj,joint [0.9895 0.3069 0.    ] 13.06
+scarce H1 0.1 arm,obj,joint [0.9798 0.3373 0.    ] 14.01
+scarce CPA 0.1 arm,obj,joint [0.5071 0.9584 0.    ] 20.95
+scarce HistoryShuffle 0.1 arm,obj,joint [0.9815 0.3404 0.    ] 14.57
+scarce Slow 0.1 arm,obj,joint [0.9221 0.3614 0.    ] 10.09
+scarce MH 0.1 arm,obj,joint [0.8942 0.4479 0.1   ] 12.36
+scarce Time 0.1 arm,obj,joint [0.9806 0.3393 0.    ] 9.51
+scarce Both 0.1 arm,obj,joint [0.5518 0.9092 0.1   ] 13.36
+scarce PairShuffle 0.1 arm,obj,joint [0.9868 0.3435 0.    ] 9.32
+sha256 scarce d514d155e6b4a659e07a234e25cab3e47fcbfc8098c1c830215415eaeca3053e
+easy SV 0.1 arm,obj,joint [0.9956 0.9406 0.9   ] 9.36
+easy H1 0.1 arm,obj,joint [0.9966 0.9943 1.    ] 11.06
+easy CPA 0.1 arm,obj,joint [0.9967 0.9943 1.    ] 14.84
+easy HistoryShuffle 0.1 arm,obj,joint [0.9966 0.9943 1.    ] 10.6
+sha256 easy 7f4dd206c46b87aa2490bf4fa9e4fc0d29edaefdf6e6eb6a795b9315ba5b6600
+scalar SV 0.1 arm,obj,joint [ 0.4755 -0.2417  0.    ] 4.94
+scalar H1 0.1 arm,obj,joint [ 0.4716 -0.2369  0.    ] 5.84
+scalar CPA 0.1 arm,obj,joint [ 0.2906 -0.0332  0.    ] 8.59
+scalar HistoryShuffle 0.1 arm,obj,joint [ 0.4716 -0.2372  0.    ] 7.83
+sha256 scalar 94421624d848fc04cfc13961644ba9882e6cf22d1e4d41d0c763f1f29a092198

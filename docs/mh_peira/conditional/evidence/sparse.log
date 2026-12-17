@@ -1,0 +1,15 @@
+rare SV 0.1 arm,obj,joint [0.9956 0.1599 0.    ] 13.17
+rare H1 0.1 arm,obj,joint [0.9968 0.9766 1.    ] 13.75
+rare CPA 0.1 arm,obj,joint [0.9968 0.9766 1.    ] 20.5
+rare HistoryShuffle 0.1 arm,obj,joint [0.9968 0.9766 1.    ] 14.08
+sha256 rare f0bf4a6bed12aca2ec30074cc967991a7b49422ddc9b50d2367ef664c2d90ff8
+frequent SV 0.1 arm,obj,joint [0.9094 0.9247 0.8   ] 9.62
+frequent H1 0.1 arm,obj,joint [0.9969 0.9987 1.    ] 8.43
+frequent CPA 0.1 arm,obj,joint [0.9968 0.9987 1.    ] 12.95
+frequent HistoryShuffle 0.1 arm,obj,joint [0.9968 0.9987 1.    ] 12.06
+sha256 frequent fec0be723034c7c308e10c21d17b4b979d9918ce2f0e08b923f7170dd01fc514
+short SV 0.1 arm,obj,joint [0.9965 0.1907 0.    ] 6.94
+short H1 0.1 arm,obj,joint [0.9968 0.9152 0.95  ] 8.68
+short CPA 0.1 arm,obj,joint [0.9968 0.9389 1.    ] 13.09
+short HistoryShuffle 0.1 arm,obj,joint [0.9968 0.915  0.95  ] 12.62
+sha256 short 0fea133187d160985bdcb3231c2119d5edd4cbce2702832e5aa3befbdf863683
