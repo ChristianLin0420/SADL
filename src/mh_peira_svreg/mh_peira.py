@@ -107,7 +107,7 @@ class MHPEIRALoss(nn.Module):
         with torch.autocast(device_type=z.device.type, enabled=False):
             return self._forward_full_precision(z, update_ema=update_ema)
 
-    def _forward_full_precision(self, z, *, update_ema=None):
+    def _forward_full_precision(self, z, *, update_ema=None, moments_fn=second_moments):
         _validate(z, self.horizons)
         ndim = 3 if self.replicas is None else 4
         if z.ndim != ndim or z.shape[-1] != self.latent_dim or (ndim == 4 and len(z) != self.replicas):
@@ -122,7 +122,7 @@ class MHPEIRALoss(nn.Module):
         aux, energy = z.new_zeros(z.shape[:-3]), z.new_zeros(z.shape[:-3])
         moments = []
         for i, (h, weight, ridge) in enumerate(zip(self.horizons, self.weights.tolist(), self.regs.tolist())):
-            s, n = second_moments(z, h)
+            s, n = moments_fn(z, h)
             with torch.no_grad():
                 if update:
                     es = s.detach().to(self.sigma.dtype) if step == 0 else self.sigma[i].lerp(s.detach().to(self.sigma.dtype), eta)
