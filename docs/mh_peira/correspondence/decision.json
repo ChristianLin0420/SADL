@@ -1,0 +1,18 @@
+{
+  "primary": {
+    "mean": 0.0021026435489666004,
+    "median": 0.001244954631065498,
+    "positive": 8,
+    "lower": -0.0005142520414349826,
+    "upper": 0.004743833915830801
+  },
+  "checks": {
+    "interval": false,
+    "signs": true,
+    "useful": true,
+    "cube": false,
+    "gripper": true,
+    "arm_motion": true
+  },
+  "passed": false
+}
