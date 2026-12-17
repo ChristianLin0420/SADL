@@ -1,0 +1,12 @@
+scarce 8 rank [0 0 8]
+scarce H1_0.0 arm obj joint err [0.9786 0.3392 0.     0.0152] 3.05
+scarce CPA_0.0 arm obj joint err [0.5558 0.9171 0.     0.7919] 4.0
+scarce KeepCPA_0.01 arm obj joint err [0.9722 0.3489 0.     0.0135] 5.54
+scarce KeepH1_0.01 arm obj joint err [0.9851 0.3326 0.     0.0075] 4.59
+scarce KeepShuffle_0.01 arm obj joint err [0.9855 0.3323 0.     0.0075] 5.73
+scarce KeepCPA_0.03 arm obj joint err [0.953  0.3737 0.     0.0338] 5.56
+scarce KeepH1_0.03 arm obj joint err [0.9808 0.3368 0.     0.0128] 4.61
+scarce KeepShuffle_0.03 arm obj joint err [0.9816 0.3368 0.     0.0126] 5.62
+scarce KeepCPA_0.07 arm obj joint err [0.9206 0.4137 0.     0.0712] 5.66
+scarce KeepH1_0.07 arm obj joint err [0.9786 0.3392 0.     0.0152] 4.58
+scarce KeepShuffle_0.07 arm obj joint err [0.9797 0.3391 0.     0.0147] 5.51

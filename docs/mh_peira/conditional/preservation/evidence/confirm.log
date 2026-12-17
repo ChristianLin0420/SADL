@@ -1,0 +1,48 @@
+scarce 40 rank [ 0  0 40]
+scarce H1 arm obj joint err [0.9619 0.3259 0.025  0.0185] 3.05
+scarce CPA arm obj joint err [0.5293 0.9177 0.     0.8964] 3.97
+scarce KeepH1 arm obj joint err [0.9661 0.3205 0.025  0.0138] 4.65
+scarce KeepCPA arm obj joint err [0.9384 0.372  0.05   0.0354] 5.58
+scarce KeepShuffle arm obj joint err [0.9666 0.319  0.025  0.0132] 5.63
+scarce SV arm obj joint err [0.9797 0.3044 0.025  0.0088] 1.55
+scarce Random arm obj joint err [0.6989 0.6565 0.075  0.0334] 5.55
+scarce All arm obj joint err [0.938  0.3443 0.05   0.0347] 5.57
+scarce Slow arm obj joint err [0.804  0.5109 0.025  0.3224] 1.78
+scarce MH arm obj joint err [0.8635 0.4362 0.075  0.15  ] 6.44
+scarce Shuffle arm obj joint err [0.9627 0.3239 0.025  0.0175] 3.92
+scarce ExtraH1 arm obj joint err [0.9587 0.327  0.025  0.0295] 5.39
+archive 68 rank [ 0  0 68]
+archive H1 arm obj joint err [0.9967 0.9939 1.     0.0013] 4.17
+archive CPA arm obj joint err [0.9967 0.9939 1.     0.0014] 5.47
+archive KeepH1 arm obj joint err [0.9967 0.9939 1.     0.0013] 6.22
+archive KeepCPA arm obj joint err [0.9967 0.9939 1.     0.0014] 7.82
+archive KeepShuffle arm obj joint err [0.9967 0.9939 1.     0.0013] 7.84
+archive SV arm obj joint err [0.9957 0.5054 0.3088 0.0015] 2.07
+fresh 40 rank [ 0  0 40]
+fresh H1 arm obj joint err [0.9967 0.9941 1.     0.0012] 4.14
+fresh CPA arm obj joint err [0.9967 0.9941 1.     0.0012] 5.58
+fresh KeepH1 arm obj joint err [0.9967 0.9941 1.     0.0012] 6.36
+fresh KeepCPA arm obj joint err [0.9967 0.9941 1.     0.0012] 7.76
+fresh KeepShuffle arm obj joint err [0.9967 0.9941 1.     0.0012] 7.69
+fresh SV arm obj joint err [0.9956 0.5243 0.325  0.0015] 2.05
+joint 40 rank [ 0  0 40]
+joint H1 arm obj joint err [9.967e-01 9.949e-01 1.000e+00 2.000e-04] 2.96
+joint CPA arm obj joint err [9.967e-01 9.949e-01 1.000e+00 2.000e-04] 3.86
+joint KeepH1 arm obj joint err [9.967e-01 9.949e-01 1.000e+00 2.000e-04] 4.7
+joint KeepCPA arm obj joint err [9.967e-01 9.949e-01 1.000e+00 2.000e-04] 5.6
+joint KeepShuffle arm obj joint err [9.967e-01 9.949e-01 1.000e+00 2.000e-04] 5.54
+joint SV arm obj joint err [9.967e-01 9.949e-01 1.000e+00 2.000e-04] 1.52
+easy 40 rank [ 0  0 40]
+easy H1 arm obj joint err [9.965e-01 9.948e-01 1.000e+00 8.000e-04] 2.95
+easy CPA arm obj joint err [9.965e-01 9.948e-01 1.000e+00 6.000e-04] 3.89
+easy KeepH1 arm obj joint err [9.965e-01 9.948e-01 1.000e+00 8.000e-04] 4.65
+easy KeepCPA arm obj joint err [9.965e-01 9.948e-01 1.000e+00 6.000e-04] 5.7
+easy KeepShuffle arm obj joint err [9.965e-01 9.948e-01 1.000e+00 8.000e-04] 5.59
+easy SV arm obj joint err [9.966e-01 9.948e-01 1.000e+00 6.000e-04] 1.57
+background 40 rank [ 0  0 40]
+background H1 arm obj joint err [ 0.861  -0.1212  0.      0.062 ] 2.94
+background CPA arm obj joint err [-0.102  -0.0356  0.      1.1332] 3.87
+background KeepH1 arm obj joint err [ 0.8776 -0.1303  0.      0.0321] 4.69
+background KeepCPA arm obj joint err [ 0.7705 -0.1394  0.      0.0484] 5.57
+background KeepShuffle arm obj joint err [ 0.8808 -0.1299  0.      0.0321] 5.56
+background SV arm obj joint err [ 0.9438 -0.1505  0.      0.0726] 1.5
