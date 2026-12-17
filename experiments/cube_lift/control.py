@@ -258,10 +258,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("phase", choices=["val", "test"])
     ap.add_argument("--keys", nargs="+", required=True)
-    ap.add_argument("--modes", nargs="+", default=["base", "matched", "random"])
+    ap.add_argument("--modes", nargs="+", choices=["base", "matched", "random"])
     ap.add_argument("--pilot", action="store_true")
     ap.add_argument("--replay-fallback", action="store_true")
     args = ap.parse_args()
+    if args.modes is None:
+        args.modes = ["base", "matched", "random"] if args.phase == "val" else ["base", "matched"]
     if args.phase == "test":
         assert read(ROOT / "development_decision.json")["advance"]
         assert set(args.modes) <= {"base", "matched"}
