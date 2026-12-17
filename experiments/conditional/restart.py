@@ -27,7 +27,7 @@ from mh_peira_svreg.residual_projection import action_history
 from mh_peira_svreg.residual_peira import ResidualH1
 
 
-def restore(root):
+def restore(root, expected=68):
     cfg = json.loads((root / "frozen_protocol.json").read_text())
     donors, entries = [], []
     for group in cohorts(cfg):
@@ -52,7 +52,7 @@ def restore(root):
         verify_selected_data(part, datasets)
         parts.append(part)
         data.extend(datasets)
-    assert seeds == bank["eligible_seeds"] and len(seeds) == 68
+    assert seeds == bank["eligible_seeds"] and (expected is None or len(seeds) == expected)
     model = {k: torch.cat([p["model"][k] for p in parts]) for k in parts[0]["model"]}
     opt = copy.deepcopy(parts[0]["optimizer"])
     for idx, state in opt["state"].items():
