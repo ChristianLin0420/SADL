@@ -1,0 +1,109 @@
+group,direction,metric,contrast,mean,lo,hi,n,seeds,goals
+CEM,all,success,A_modified,0.2578125,0.1588541667,0.3645833333,384,12,32
+CEM,all,success,A_ordinary,0.2552083333,0.1510416667,0.3723958333,384,12,32
+CEM,all,success,L_modified,0.3177083333,0.2135416667,0.4296875,384,12,32
+CEM,all,success,L_ordinary,0.3046875,0.1875,0.4270833333,384,12,32
+CEM,all,success,L modified - L ordinary,0.01302083333,-0.0703125,0.1041666667,384,12,32
+CEM,all,success,A modified - A ordinary,0.002604166667,-0.078125,0.08333333333,384,12,32
+CEM,all,success,L - A ordinary,0.04947916667,-0.046875,0.1458333333,384,12,32
+CEM,all,success,L - A modified,0.05989583333,-0.0390625,0.1614583333,384,12,32
+CEM,all,success,Difference of score effects,0.01041666667,-0.109375,0.1328125,384,12,32
+CEM,all,terminal_cm,A_modified,12.01938691,9.464445868,14.77410032,384,12,32
+CEM,all,terminal_cm,A_ordinary,12.12810929,9.524000156,14.91398369,384,12,32
+CEM,all,terminal_cm,L_modified,10.88395708,8.556547564,13.39871059,384,12,32
+CEM,all,terminal_cm,L_ordinary,11.52317564,9.163558663,14.08587296,384,12,32
+CEM,all,terminal_cm,L modified - L ordinary,-0.6392185632,-1.771432683,0.349205462,384,12,32
+CEM,all,terminal_cm,A modified - A ordinary,-0.1087223819,-1.152043598,0.9645339903,384,12,32
+CEM,all,terminal_cm,L - A ordinary,-0.6049336525,-1.855700054,0.7085921542,384,12,32
+CEM,all,terminal_cm,L - A modified,-1.135429834,-2.429974786,0.01576102892,384,12,32
+CEM,all,terminal_cm,Difference of score effects,-0.5304961813,-2.193535249,0.9401245394,384,12,32
+CEM,all,vertical_cm,A_modified,9.965018075,7.254038325,12.87182835,384,12,32
+CEM,all,vertical_cm,A_ordinary,9.868904116,7.098461907,12.71467294,384,12,32
+CEM,all,vertical_cm,L_modified,8.822746433,6.263682642,11.49494548,384,12,32
+CEM,all,vertical_cm,L_ordinary,9.555464061,6.964932059,12.24904762,384,12,32
+CEM,all,vertical_cm,L modified - L ordinary,-0.7327176277,-1.969044138,0.4450252543,384,12,32
+CEM,all,vertical_cm,A modified - A ordinary,0.09611395914,-1.097720599,1.312115558,384,12,32
+CEM,all,vertical_cm,L - A ordinary,-0.3134400552,-1.604585861,0.985431593,384,12,32
+CEM,all,vertical_cm,L - A modified,-1.142271642,-2.473012069,0.064009461,384,12,32
+CEM,all,vertical_cm,Difference of score effects,-0.8288315868,-2.582278326,0.8714743942,384,12,32
+CEM,all,steps,A_modified,43.890625,40.8202474,46.515625,384,12,32
+CEM,all,steps,A_ordinary,43.78645833,40.47128906,46.61204427,384,12,32
+CEM,all,steps,L_modified,42.4609375,39.33053385,45.20052083,384,12,32
+CEM,all,steps,L_ordinary,43.25,40.1640625,46.02089844,384,12,32
+CEM,all,steps,L modified - L ordinary,-0.7890625,-3.310091146,1.422070312,384,12,32
+CEM,all,steps,A modified - A ordinary,0.1041666667,-2.104296875,2.346484375,384,12,32
+CEM,all,steps,L - A ordinary,-0.5364583333,-3.252604167,2.286458333,384,12,32
+CEM,all,steps,L - A modified,-1.4296875,-4.302083333,1.539192708,384,12,32
+CEM,all,steps,Difference of score effects,-0.8932291667,-4.286458333,2.239648437,384,12,32
+CEM,lift,success,A_modified,0.06770833333,0.01041666667,0.1510416667,192,12,16
+CEM,lift,success,A_ordinary,0.03645833333,0,0.09895833333,192,12,16
+CEM,lift,success,L_modified,0.1666666667,0.05729166667,0.296875,192,12,16
+CEM,lift,success,L_ordinary,0.09895833333,0.02604166667,0.1979166667,192,12,16
+CEM,lift,success,L modified - L ordinary,0.06770833333,-0.02083333333,0.1666666667,192,12,16
+CEM,lift,success,A modified - A ordinary,0.03125,-0.03645833333,0.109375,192,12,16
+CEM,lift,success,L - A ordinary,0.0625,-0.01041666667,0.15625,192,12,16
+CEM,lift,success,L - A modified,0.09895833333,0,0.2135416667,192,12,16
+CEM,lift,success,Difference of score effects,0.03645833333,-0.06770833333,0.140625,192,12,16
+CEM,lift,terminal_cm,A_modified,17.55765021,14.31276312,21.04178846,192,12,16
+CEM,lift,terminal_cm,A_ordinary,17.8926638,14.73868164,21.36103731,192,12,16
+CEM,lift,terminal_cm,L_modified,15.54667299,12.30990047,19.11527863,192,12,16
+CEM,lift,terminal_cm,L_ordinary,16.46599783,13.34487884,19.89057054,192,12,16
+CEM,lift,terminal_cm,L modified - L ordinary,-0.9193248385,-2.591673387,0.6404679986,192,12,16
+CEM,lift,terminal_cm,A modified - A ordinary,-0.3350135932,-1.642296388,0.9107065265,192,12,16
+CEM,lift,terminal_cm,L - A ordinary,-1.426665967,-3.17790625,0.1054301465,192,12,16
+CEM,lift,terminal_cm,L - A modified,-2.010977212,-4.101801005,-0.2281911232,192,12,16
+CEM,lift,terminal_cm,Difference of score effects,-0.5843112452,-2.602493057,1.400491566,192,12,16
+CEM,lift,vertical_cm,A_modified,16.55564376,13.62496776,19.53094361,192,12,16
+CEM,lift,vertical_cm,A_ordinary,16.68705814,13.947114,19.54819376,192,12,16
+CEM,lift,vertical_cm,L_modified,14.61767453,11.68828847,17.69960745,192,12,16
+CEM,lift,vertical_cm,L_ordinary,15.62441465,12.74286799,18.51523635,192,12,16
+CEM,lift,vertical_cm,L modified - L ordinary,-1.006740121,-2.70543041,0.5761061604,192,12,16
+CEM,lift,vertical_cm,A modified - A ordinary,-0.1314143726,-1.524948869,1.236902925,192,12,16
+CEM,lift,vertical_cm,L - A ordinary,-1.062643486,-2.730877769,0.4846333371,192,12,16
+CEM,lift,vertical_cm,L - A modified,-1.937969234,-4.092887801,-0.1079940351,192,12,16
+CEM,lift,vertical_cm,Difference of score effects,-0.8753257481,-2.992781561,1.191905176,192,12,16
+CEM,lift,steps,A_modified,49.10416667,47.88528646,49.88541667,192,12,16
+CEM,lift,steps,A_ordinary,49.51041667,48.5,50,192,12,16
+CEM,lift,steps,L_modified,47.31770833,45.09375,49.11458333,192,12,16
+CEM,lift,steps,L_ordinary,48.56770833,46.97382813,49.66666667,192,12,16
+CEM,lift,steps,L modified - L ordinary,-1.25,-3.057291667,0.2188802083,192,12,16
+CEM,lift,steps,A modified - A ordinary,-0.40625,-1.536458333,0.546875,192,12,16
+CEM,lift,steps,L - A ordinary,-0.9427083333,-2.312630208,0.05208333333,192,12,16
+CEM,lift,steps,L - A modified,-1.786458333,-3.770963542,-0.2239583333,192,12,16
+CEM,lift,steps,Difference of score effects,-0.84375,-2.797005208,0.9270833333,192,12,16
+CEM,lower,success,A_modified,0.4479166667,0.3177083333,0.5833333333,192,12,16
+CEM,lower,success,A_ordinary,0.4739583333,0.3229166667,0.625,192,12,16
+CEM,lower,success,L_modified,0.46875,0.3177083333,0.6145833333,192,12,16
+CEM,lower,success,L_ordinary,0.5104166667,0.34375,0.6822916667,192,12,16
+CEM,lower,success,L modified - L ordinary,-0.04166666667,-0.1927083333,0.1197916667,192,12,16
+CEM,lower,success,A modified - A ordinary,-0.02604166667,-0.1666666667,0.109375,192,12,16
+CEM,lower,success,L - A ordinary,0.03645833333,-0.1354166667,0.2135416667,192,12,16
+CEM,lower,success,L - A modified,0.02083333333,-0.1666666667,0.1927083333,192,12,16
+CEM,lower,success,Difference of score effects,-0.015625,-0.2395833333,0.203125,192,12,16
+CEM,lower,terminal_cm,A_modified,6.481123616,5.18405975,8.092936246,192,12,16
+CEM,lower,terminal_cm,A_ordinary,6.363554786,5.01820363,8.021969222,192,12,16
+CEM,lower,terminal_cm,L_modified,6.22124116,5.047865044,7.680123993,192,12,16
+CEM,lower,terminal_cm,L_ordinary,6.580353448,5.20601308,8.062258827,192,12,16
+CEM,lower,terminal_cm,L modified - L ordinary,-0.3591122879,-1.733520773,0.9209617571,192,12,16
+CEM,lower,terminal_cm,A modified - A ordinary,0.1175688294,-1.413226694,1.688274639,192,12,16
+CEM,lower,terminal_cm,L - A ordinary,0.2167986617,-1.614362148,2.063775385,192,12,16
+CEM,lower,terminal_cm,L - A modified,-0.2598824557,-1.813411214,1.22842861,192,12,16
+CEM,lower,terminal_cm,Difference of score effects,-0.4766811174,-2.92694381,1.68173065,192,12,16
+CEM,lower,vertical_cm,A_modified,3.374392387,2.064717703,5.010616438,192,12,16
+CEM,lower,vertical_cm,A_ordinary,3.050750096,1.867910158,4.488743053,192,12,16
+CEM,lower,vertical_cm,L_modified,3.027818337,1.706220683,4.682792698,192,12,16
+CEM,lower,vertical_cm,L_ordinary,3.486513471,2.141504782,5.017788073,192,12,16
+CEM,lower,vertical_cm,L modified - L ordinary,-0.4586951347,-2.088966979,1.344717339,192,12,16
+CEM,lower,vertical_cm,A modified - A ordinary,0.3236422909,-1.298147281,2.057142318,192,12,16
+CEM,lower,vertical_cm,L - A ordinary,0.4357633754,-1.565395484,2.324720845,192,12,16
+CEM,lower,vertical_cm,L - A modified,-0.3465740501,-1.985250697,1.249684011,192,12,16
+CEM,lower,vertical_cm,Difference of score effects,-0.7823374255,-3.343068001,1.77802807,192,12,16
+CEM,lower,steps,A_modified,38.67708333,34.23945313,42.66158854,192,12,16
+CEM,lower,steps,A_ordinary,38.0625,33.40611979,42.47395833,192,12,16
+CEM,lower,steps,L_modified,37.60416667,33.00507813,41.89075521,192,12,16
+CEM,lower,steps,L_ordinary,37.93229167,33.52591146,42.21367187,192,12,16
+CEM,lower,steps,L modified - L ordinary,-0.328125,-5.344010417,4.026041667,192,12,16
+CEM,lower,steps,A modified - A ordinary,0.6145833333,-3.578125,4.838802083,192,12,16
+CEM,lower,steps,L - A ordinary,-0.1302083333,-5.276041667,5.307552083,192,12,16
+CEM,lower,steps,L - A modified,-1.072916667,-6.557421875,4.55234375,192,12,16
+CEM,lower,steps,Difference of score effects,-0.9427083333,-7.395833333,5.099088542,192,12,16

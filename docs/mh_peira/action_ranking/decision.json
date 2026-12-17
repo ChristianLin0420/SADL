@@ -1,0 +1,19 @@
+{
+  "primary": {
+    "group": "CEM",
+    "direction": "all",
+    "metric": "success",
+    "contrast": "L modified - L ordinary",
+    "mean": 0.013020833333333334,
+    "lo": -0.0703125,
+    "hi": 0.10416666666666667,
+    "n": 384,
+    "seeds": 12,
+    "goals": 32
+  },
+  "passed": false,
+  "choice": "blend",
+  "n_trials": 1536,
+  "candidates": 17259520,
+  "gpu": 0
+}
