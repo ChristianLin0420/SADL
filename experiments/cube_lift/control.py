@@ -281,7 +281,9 @@ def main():
         model = Frozen(key, design["checkpoints"][key])
         for mode in args.modes:
             if args.replay_fallback:
-                trial(model, sim, rows, initial, router, library, "matched", phase + "_fallback", gpu, False, False)
+                path = ROOT / f"{phase}_fallback_{key}_matched" / "trial.npz"
+                if not path.exists():
+                    trial(model, sim, rows, initial, router, library, "matched", phase + "_fallback", gpu, False, False)
                 break
             done = ROOT / f"{phase}_{key}_{mode}" / ("pilot.npz" if args.pilot else "trial.npz")
             if not done.exists():
