@@ -267,6 +267,11 @@ def main():
     if args.phase == "test":
         assert read(ROOT / "development_decision.json")["advance"]
         assert set(args.modes) <= {"base", "matched"}
+    if args.replay_fallback and all(
+        (ROOT / f"{args.phase}_fallback_{key}_matched" / "trial.npz").exists() for key in args.keys
+    ):
+        print("Independent fallback trials already recorded.", flush=True)
+        return
     torch.use_deterministic_algorithms(True)
     gpu = verify(0)
     gpu["egl_cuda_ordinal"] = verify_egl()

@@ -106,6 +106,14 @@ def main():
     print("Coverage tasks", len(jobs), flush=True)
     with (ROOT / f"coverage_{args.phase}.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        from .analyze import coverage_labels, read_routing
+
+        goals = {r["id"]: r for r in spec["cases"]}
+        routing, _ = read_routing(ROOT, args.phase, goals)
+        _, status = coverage_labels(ROOT, args.phase, goals, routing)
+        if not args.slots and set(args.modes) == {"base", "matched"} and status["measured"] == status["possible"]:
+            print("All terminal labels already recorded.", flush=True)
+            return
         with ProcessPoolExecutor(max_workers=args.workers, initializer=replay.init) as pool:
             for i, (task, seconds) in enumerate(pool.map(one_goal, jobs), 1):
                 print("Coverage reviewed", i, "task", task, "worker seconds", seconds, flush=True)
