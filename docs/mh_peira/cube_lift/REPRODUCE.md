@@ -19,7 +19,24 @@ python -m experiments.cube_lift.coverage val --workers 8
 python -m experiments.cube_lift.analyze val --decide
 ```
 
-For closed-loop evaluation after a passing development decision, pass the frozen A, L and C checkpoints to `control test`. The confirmation command checks the decision before opening any goals. The original worker split, fallback replay and subsequent analysis are in [queue.sh](../../../experiments/cube_lift/queue.sh). Full simulation of the saved banks uses `python -m experiments.cube_lift.replay val --workers 8` and supports audit subsets by seed, mode, direction, step and goal slot. The coverage checker answers whether any of the 1,280 scored trajectories hit at action 25. It may stop once it has a physical witness. On a miss it must check the whole bank. The full physics audit includes the final elite mean and simulates each unique command for all 25 steps.
+The confirmation command checks the development decision before opening any goals. Run the three frozen representations with the following commands. The original workload ran two workers split by parity of the checkpoint seed. [Queue](../../../experiments/cube_lift/queue.sh)
+
+```bash
+for method in L A C; do
+    python -m experiments.cube_lift.control test --keys {4300..4311}_"$method" --modes base matched
+done
+python -m experiments.cube_lift.control test --keys 4300_L --replay-fallback
+python -m experiments.cube_lift.verify_fallback test 4300_L
+python -m experiments.cube_lift.repeat_baseline
+python -m experiments.cube_lift.witnesses test
+python -m experiments.cube_lift.coverage test --workers 8
+python -m experiments.cube_lift.replay test --workers 2 --seeds 4300 4305 4311 --step 0 --direction lift --slots 0 20 40 60 80 100 120 140
+python -m experiments.cube_lift.analyze test
+python -m experiments.cube_lift.figures test
+python -m experiments.cube_lift.report
+```
+
+The coverage checker answers whether any of the 1,280 scored trajectories hit at action 25. It may stop once it has a physical witness. A miss requires checking the whole bank. In development the complete trajectory replay used seed 4300, all three policies and lift slots 0, 5, 10, 15, 20, 25, 30, 35, 40 and 45. In confirmation the command above uses the fixed seed and slot subset. The full-trajectory audit includes the returned mean and replays each unique command through action 25. Terminal coverage used the entire planned 48-goal development and 40-goal confirmation audit populations, across all 12 checkpoints.
 
 ```bash
 python -m experiments.cube_lift.cross_score --step 0
