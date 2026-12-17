@@ -29,7 +29,10 @@ def read(path):
 
 def save(fig, name):
     for fmt in ("pdf", "svg", "png"):
-        fig.savefig(PAPER / "figures" / f"{name}.{fmt}", dpi=240, bbox_inches="tight", pad_inches=.13)
+        path = PAPER / "figures" / f"{name}.{fmt}"
+        fig.savefig(path, dpi=240, bbox_inches="tight", pad_inches=.13)
+        if fmt == "svg":
+            path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
     plt.close(fig)
 
 
