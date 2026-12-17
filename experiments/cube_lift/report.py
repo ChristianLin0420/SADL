@@ -90,6 +90,31 @@ def phase_report(root, phase, summary):
                       f"bounded by {100*exact['minimum_gain']:+.1f} to {100*exact['maximum_gain']:+.1f} points "
                       f"over all possible completions."])
     lines.extend(["", table_of_replays(root, phase), ""])
+    trial_file = root / "analysis" / f"{phase}_trials.csv"
+    if trial_file.is_file():
+        trials = pd.read_csv(trial_file)
+        trial_wall = trials.drop_duplicates(["seed", "arm", "mode"])["file_seconds"].sum()
+        executed = trials[trials.reused == 0]
+        lines.extend([
+            f"The table summarizes {len(trials):,} policy-trial rows. The simulator independently executed "
+            f"{len(executed):,} main-trial rows and reused {len(trials)-len(executed):,} coupled fallbacks. "
+            f"The executed trials logged {int(executed.scores.sum()):,} live-task candidate scores. CUDA batches "
+            f"also included fixed padding. The main workers took a summed {trial_wall/60:.1f} minutes, with "
+            f"overlap between workers. The independent fallback audit is recorded separately.",
+            "",
+        ])
+        if phase == "test":
+            routed = trials[(trials.arm == "L") & (trials.direction == "lift") & (trials.routed == 1)]
+            n = routed.groupby("mode").size()
+            hits = routed.groupby("mode").success.sum()
+            if n.get("base", 0) and n.get("matched", 0):
+                lines.extend([
+                    f"Among routed late-H1 lifts, the descriptive success counts were "
+                    f"{int(hits['base'])}/{int(n['base'])} for standard CEM and "
+                    f"{int(hits['matched'])}/{int(n['matched'])} for matched snippets. The primary estimate above "
+                    f"includes every lift goal.",
+                    "",
+                ])
     if summary["matched_vs_random"]:
         lines.extend(["| Matched minus random for late H1 | Δ [95% interval] |", "|---|---:|"])
         for r in summary["matched_vs_random"]:
