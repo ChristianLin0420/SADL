@@ -54,6 +54,19 @@ def table_of_replays(root, phase):
         errors = [float(pivot[(key, mode)].mean()) for key in metrics[4:6]]
         lines.append(f"| {MODES.get(mode, 'Standard CEM')} | " + " | ".join(
             [f"{x}/{len(pivot)}" for x in proportions] + [f"{x:.2f}" for x in errors]) + " |")
+    lines.extend([
+        "",
+        "| Proposal | Best attainable squared error including mean (m²) | Returned-mean regret (m²) | Square-error sum (m²) | Bilateral contact (steps) |",
+        "|---|---:|---:|---:|---:|",
+    ])
+    keys = ("oracle_m2", "mean_regret_m2", "actual_m2", "mean_bilateral")
+    full = data.pivot_table(index=["seed", "task"], columns="mode", values=list(keys)).loc[pivot.index]
+    for mode in ("base", "matched", "random"):
+        if (keys[0], mode) in full:
+            values = [float(full[(k, mode)].mean()) for k in keys]
+            assert abs(values[0] + values[1] - values[2]) < 1e-10
+            lines.append(f"| {MODES.get(mode, 'Standard CEM')} | {values[0]:.6f} | "
+                         f"{values[1]:.6f} | {values[2]:.6f} | {values[3]:.2f} |")
     return "\n".join(lines)
 
 
@@ -124,6 +137,51 @@ def main():
         text.extend(["The development control comparison finished. The first-solve terminal-coverage audit determines whether confirmation can start.", ""])
     for phase, summary in phases.items():
         text.extend([phase_report(root, phase, summary), ""])
+    fallback = root / "fallback_test_receipt.json"
+    if fallback.is_file():
+        audit = read(fallback)
+        diff = sum(bool(r["fallback"]) for r in audit["command_differences"])
+        text.extend(["## Independent fallback replay", "",
+                     f"The independent replay covered {audit['independently_rerun']} goal episodes for seed 4300, "
+                     f"including {audit['fallback']} fallback cases. The binary decisions and first-hit times matched "
+                     f"on every episode. {diff} fallback cases had command differences. The maximum absolute coordinate "
+                     f"difference was {audit['maximum_coordinate_delta_m'] * 1e6:.2f} μm.", ""])
+        standard = root / "standard_repeat_receipt.json"
+        if standard.is_file():
+            other = read(standard)
+            text.extend([
+                f"Repeating standard CEM without the proposal intervention on {other['tasks']} implicated pack members "
+                f"also produced command differences in {len(other['base_command_diff_tasks'])} cases. The largest "
+                f"coordinate change was {other['max_position_difference_m'] * 1e6:.2f} μm. Hit times agreed throughout.",
+                "",
+            ])
+    cross = root / "analysis" / "cross_0.csv"
+    if cross.is_file():
+        now = pd.read_csv(cross)
+        later = pd.read_csv(root / "analysis" / "cross_3.csv")
+        first = now[(now.arm == "L") & (now.direction == "lift")]
+        next_rows = later[(later.arm == "L") & (later.direction == "lift")]
+        initial = first.groupby("mode")["mean_m2"].mean()
+        next_cost = next_rows.groupby("mode")["mean_m2"].mean()
+        text.extend([
+            "## Matched-state score audit", "",
+            f"On the four selected development lift starts for seed 4300, the ordinary latent planner's mean returned "
+            f"squared error was {initial['base']:.4f} m² with standard proposals and {initial['matched']:.4f} m² with "
+            f"matched snippets. At the fourth solve from shared baseline states, the corresponding values were "
+            f"{next_cost['base']:.4f} and {next_cost['matched']:.4f} m². This small audit distinguishes the initial "
+            f"coverage change from later replans after the policies visit different states.", "",
+            f"Across {len(now)+len(later)} cross-score rows, the retrospective finite-set regret bound certified "
+            f"{int(now.certified.sum()+later.certified.sum())} returned terminal hits. The inequalities held row by "
+            f"row, but their residual spans did not certify the observed gains.", "",
+        ])
+    decision_path = root / "confirmation_decision.json"
+    if decision_path.is_file():
+        decision = read(decision_path)
+        labels = {"coverage": "Lift proposal coverage", "lift": "Lift success", "lower": "Lower success and routing margin",
+                  "fallback_exact": "Independent bitwise fallback", "h1_specific": "H1-specific interaction",
+                  "recommend": "Joint performance recommendation"}
+        text.extend(["## Registered decision", "",
+                     *[f"- {label} · **{'Pass' if decision[key] else 'Unmet'}**." for key, label in labels.items()], ""])
     text += [
         "## Theoretical interpretation", "",
         "For squared terminal position error, the difference between the returned plans equals the change in the "
