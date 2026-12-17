@@ -100,7 +100,7 @@ def donors_for_pack(library, query, routes, ids, step, mode):
     return inject, noise, donors
 
 
-def prepare_cases(sim, rows, dataset, router, phase):
+def prepare_cases(sim, rows, dataset, router, phase, routing_file=None):
     states, start, target, current = [], [], [], []
     goals = Images()([case_index(row) + 25 for row in rows])
     for row in rows:
@@ -113,7 +113,9 @@ def prepare_cases(sim, rows, dataset, router, phase):
     a = router.pixels(current)
     g = router.pixels(goals)
     dz, route = router.route(a, g)
-    save_npz(ROOT / f"routing_{phase}.npz", tasks=[r["id"] for r in rows], estimate=dz,
+    if routing_file is None:
+        routing_file = ROOT / f"routing_{phase}.npz"
+    save_npz(routing_file, tasks=[r["id"] for r in rows], estimate=dz,
              route=route, start=start, goal=target, input_sha=digest(ROOT / "router.json"))
     group = np.array([r["direction"] == "lift" for r in rows])
     print("Routing", phase, int(route[group].sum()), int(route[~group].sum()), flush=True)
@@ -144,7 +146,8 @@ def save_bank(file, tasks, steps, stars, trace, poses, init, goal, ids, donors, 
              step=steps, donors=donors[jj], weights=dev)
 
 
-def trial(model, simulator, rows, initial, router, library, mode, phase, gpu, first_only=False, reuse=True):
+def trial(model, simulator, rows, initial, router, library, mode, phase, gpu,
+          first_only=False, reuse=True, observer=None):
     start_time = time.monotonic()
     scene, initial_xyz, target, current, goal_images, goal_xyz, route = initial
     image_goal = cached_encoding(model.net, goal_images)
@@ -201,7 +204,11 @@ def trial(model, simulator, rows, initial, router, library, mode, phase, gpu, fi
             retrieval += time.monotonic() - t0
             z = encode(model.net, current[batch])
             noise = noises(ids[batch], step)
-            plans, trace = solve(model, z, image_goal[batch], noise, inject, offsets, recording.any())
+            plans, trace = solve(model, z, image_goal[batch], noise, inject, offsets,
+                                 recording.any() or observer is not None)
+            if observer is not None:
+                observer.solve(step, ids[batch], active, live_state[batch], current[batch],
+                               z, image_goal[batch], noise, trace, plans)
             if step == 0 and original[0] == 0 and mode == "base":
                 model.w = torch.zeros((z.shape[-1], 3), device="cuda")
                 other = reference(model, z, image_goal[batch], noise, False,
@@ -227,6 +234,10 @@ def trial(model, simulator, rows, initial, router, library, mode, phase, gpu, fi
                         hit_time[index] = t + 1
                         break
                 live_state[index] = state(simulator)
+                if observer is not None:
+                    part = slice(step * 5, (step + 1) * 5)
+                    observer.execute(step, ids[index], cmd[index, part], traj[index, part],
+                                     live_state[index])
         if not all_active.any() or first_only:
             break
     file = dest / ("pilot.npz" if first_only else "trial.npz")
