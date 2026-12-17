@@ -126,8 +126,11 @@ def coverage(frame_data, exact, stage, directory):
     axes[1].set_title(f"{state} · {exact['paired_observed']} paired rows", loc="left", weight="bold")
     for ax in axes:
         frame(ax, "y")
-    finish(fig, directory / f"{stage}_02_candidate_coverage",
-           "Late H1 · identical starts within pairs · 8 × 160 scored proposals · terminal hit at action 25 · the final mean is graded separately · GPU 0")
+    footer = "Late H1 · matched starts · 8 × 160 scored proposals · terminal hit at action 25 · GPU 0"
+    if "difference" in exact:
+        footer += (f"  |  Paired terminal coverage gain {100*exact['difference']:+.1f} pp "
+                   f"[{100*exact['lo']:+.1f}, {100*exact['hi']:+.1f}]")
+    finish(fig, directory / f"{stage}_02_candidate_coverage", footer)
 
 
 def trajectories(data, root, phase, directory):
