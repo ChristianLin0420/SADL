@@ -1,12 +1,12 @@
 """CPU checks on archived data, moment identities, and incomplete/incorrect comparisons."""
 
 import gzip, json
-from pathlib import Path
+import hashlib
 import numpy as np
 import pandas as pd
 import torch
 from mh_peira_svreg.mh_peira import second_moments, direct_mh_peira_energy
-from .analysis import OUT, read, dump, digest, paired
+from .analysis import OUT, read, digest, paired
 
 
 def check_math():
@@ -51,6 +51,15 @@ def check_math():
 
 def main():
     math = check_math()
+
+    def original(x):
+        return hashlib.sha256((json.dumps(x, indent=2) + "\n").encode()).hexdigest()
+
+    plans = read(OUT / "plans.json")
+    oldplans = read(OUT.parent / "cube" / "plans.json")
+    switch = read(OUT / "switch.json")["completed"]
+    assert len(plans) == 144 and all(plans[k] == h for k, h in switch.items())
+    finals = read(OUT / "finals.json")
     for f, h in read(OUT / "design.json")["files"].items():
         if not f.startswith("runs/"):
             assert digest(f) == h
@@ -65,6 +74,7 @@ def main():
     with gzip.open(OUT / "logs.jsonl.gz", "rt") as fh:
         logs = {k: v for line in fh for k, v in json.loads(line).items()}
     assert len(logs) == 24
+    assert all(original(v) == finals[k]["logs"] for k, v in logs.items())
     for s, v in support.items():
         r, t = logs[s + "_L"], logs[s + "_C"]
         assert len(r) == len(t) == 2531
@@ -89,7 +99,10 @@ def main():
         with gzip.open(src / "traces.jsonl.gz", "rt") as fh:
             for line in fh:
                 ((k, d),) = json.loads(line).items()
+                assert original(d) == (plans if src == OUT else oldplans)[k]
                 seed, a, *mode = k.split("_")
+                gpu = int(seed) % 2 if src != OUT or k in switch else 0
+                assert d["gpu"]["physical_gpu"] == gpu
                 if src != OUT and a == "L":
                     continue
                 key = (mode[0][0].upper() if mode else "P") + a
