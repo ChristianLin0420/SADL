@@ -20,14 +20,24 @@ def table(path, records):
         writer.writerows(records)
 
 
-def crossed(delta, seed=24681):
-    """Cross classifier/checkpoint seeds with independent whole goals."""
-    m, n = delta.shape
+def crossed(delta, seed=24681, other_direction=None):
+    """Cross checkpoint seeds with independent whole goals within each direction."""
+    m, _ = delta.shape
     gen = np.random.default_rng(seed)
     rows = gen.multinomial(m, np.full(m, 1/m), 10000) / m
-    cols = gen.multinomial(n, np.full(n, 1/n), 10000) / n
-    draws = np.einsum("bi,ij,bj->b", rows, delta, cols, optimize=True)
-    return dict(difference=float(delta.mean()), lo=float(np.quantile(draws, .025)),
+
+    def draw(values):
+        assert values.shape[0] == m
+        n = values.shape[1]
+        cols = gen.multinomial(n, np.full(n, 1/n), 10000) / n
+        return np.einsum("bi,ij,bj->b", rows, values, cols, optimize=True)
+
+    draws = draw(delta)
+    mean = delta.mean()
+    if other_direction is not None:
+        draws = (draws + draw(other_direction)) / 2.
+        mean = (mean + other_direction.mean()) / 2.
+    return dict(difference=float(mean), lo=float(np.quantile(draws, .025)),
                 hi=float(np.quantile(draws, .975)), lo_one_sided=float(np.quantile(draws, .05)),
                 lo_bonferroni=float(np.quantile(draws, .0125)))
 
@@ -165,6 +175,33 @@ def summary(rows, cov, route, phase):
                 result["matched_vs_random"].append(dict(
                     direction=direction, metric=metric, seeds=len(m[2]), goals=len(m[3]),
                     **crossed(m[1] - r[1]),
+                ))
+    result["balanced_success"] = []
+    result["absolute_representation_contrasts"] = []
+    for arm in "ALC":
+        lift = paired(rows, "lift", arm, "matched", "success", True)
+        lower = paired(rows, "lower", arm, "matched", "success", True)
+        if lift is None or lower is None or lift[2] != lower[2]:
+            continue
+        a, b = lift[:2]
+        c, d = lower[:2]
+        result["balanced_success"].append(dict(
+            arm=arm, seeds=len(lift[2]), goals=len(lift[3])+len(lower[3]),
+            base=float((a.mean()+c.mean())/2), matched=float((b.mean()+d.mean())/2),
+            **crossed(b-a, other_direction=d-c),
+        ))
+        late_lift = paired(rows, "lift", "L", "matched", "success", True)
+        late_lower = paired(rows, "lower", "L", "matched", "success", True)
+        if arm != "L" and late_lift is not None and late_lower is not None \
+                and late_lift[2:] == lift[2:] and late_lower[2:] == lower[2:]:
+            for i, mode in enumerate(("base", "matched")):
+                for group, observed, late in (("lift", lift, late_lift), ("lower", lower, late_lower)):
+                    result["absolute_representation_contrasts"].append(dict(
+                        direction=group, mode=mode, control=arm, **crossed(late[i]-observed[i]),
+                    ))
+                result["absolute_representation_contrasts"].append(dict(
+                    direction="balanced", mode=mode, control=arm,
+                    **crossed(late_lift[i]-lift[i], other_direction=late_lower[i]-lower[i]),
                 ))
     result["interactions"] = []
     for arm in "AC":

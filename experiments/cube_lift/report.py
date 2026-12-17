@@ -99,6 +99,18 @@ def phase_report(root, phase, summary):
                               "bilateral_steps": ("Lift bilateral contact (steps)", 1.)}[r["metric"]]
             lines.append(f"| {measure} | {effect(r, scale)} |")
         lines.append("")
+    if summary["phase"] == "test" and summary["balanced_success"]:
+        lines.extend(["| Encoder | Standard success (%) | Matched success (%) | Δ points [95% interval] |",
+                      "|---|---:|---:|---:|"])
+        for r in summary["balanced_success"]:
+            lines.append(f"| {ARMS[r['arm']]} | {100*r['base']:.2f} | {100*r['matched']:.2f} | {effect(r)} |")
+        lines.extend(["", "Balanced rates weight lifts and lower goals equally. The crossed resample shares seed "
+                      "weights across direction strata and draws independent goal weights within each stratum.", ""])
+        for r in summary["absolute_representation_contrasts"]:
+            if r["direction"] == "balanced" and r["mode"] == "matched":
+                lines.append(f"- Late H1 minus {ARMS[r['control']]} using matched proposals on the balanced tasks "
+                             f"was {effect(r)} points in an exploratory absolute comparison.")
+        lines.append("")
     if summary["interactions"]:
         lines.extend(["| Difference in lift gains | Δ points [95% interval] | Adjusted lower endpoint |", "|---|---:|---:|"])
         for r in summary["interactions"]:
