@@ -1,0 +1,9 @@
+PASS {'identity_abs': 8.881784197001252e-16, 'gradient_max': 1.6046192152785466e-17, 'curvature_max': 3.552713678800501e-15} 9000 {'mean': 0.0021026435489775006, 'median': 0.0012449546310649995, 'positive': 8, 'lower': -0.0005142520414413537, 'upper': 0.004743833915859084} [-0.2547619  -0.02619048]
+.........................................                                [100%]
+=============================== warnings summary ===============================
+../../../envs/mh_peira_svreg/lib/python3.10/site-packages/pygame/pkgdata.py:25
+  /root/envs/mh_peira_svreg/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import resource_stream, resource_exists
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+41 passed, 1 deselected, 1 warning in 4.96s

@@ -1,0 +1,48 @@
+/root/envs/mh_peira_svreg/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+/root/envs/mh_peira_svreg/lib/python3.10/site-packages/gymnasium/spaces/box.py:424: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+/root/envs/mh_peira_svreg/lib/python3.10/site-packages/gymnasium/spaces/box.py:236: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/root/envs/mh_peira_svreg/lib/python3.10/site-packages/gymnasium/spaces/box.py:306: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+Routing paper_fallback/independent 0 0
+Frozen design d71021ce91115b806844727df20d7d4b66533e3302dcd51dde3a90dbb67fae24
+Checkpoint 4302_A
+17:22:22 | INFO  | __init__.py | JAX version 0.6.2 available.
+17:22:22 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+17:22:22 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}
+4302_A paper_fallback/independent base hit 96 solves 1177 seconds 94.26
+4302_A paper_fallback/independent matched hit 96 solves 1177 seconds 95.34
+Checkpoint 4302_L
+17:25:32 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}
+4302_L paper_fallback/independent base hit 103 solves 1082 seconds 107.03
+4302_L paper_fallback/independent matched hit 103 solves 1082 seconds 90.49
+Checkpoint 4302_C
+17:28:51 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}
+4302_C paper_fallback/independent base hit 106 solves 1079 seconds 91.56
+4302_C paper_fallback/independent matched hit 106 solves 1079 seconds 91.18
+Checkpoint 4306_A
+17:31:55 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}
+4306_A paper_fallback/independent base hit 80 solves 1185 seconds 94.56
+4306_A paper_fallback/independent matched hit 80 solves 1185 seconds 94.49
+Checkpoint 4306_L
+17:35:05 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}
+4306_L paper_fallback/independent base hit 90 solves 1172 seconds 93.73
+4306_L paper_fallback/independent matched hit 90 solves 1172 seconds 94.82
+Checkpoint 4306_C
+17:38:15 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}
+4306_C paper_fallback/independent base hit 76 solves 1183 seconds 94.72
+4306_C paper_fallback/independent matched hit 76 solves 1183 seconds 95.19
+Checkpoint 4310_A
+17:41:26 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}
+4310_A paper_fallback/independent base hit 74 solves 1203 seconds 96.16
+4310_A paper_fallback/independent matched hit 74 solves 1203 seconds 94.3
+Checkpoint 4310_L
+17:44:37 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}
+4310_L paper_fallback/independent base hit 83 solves 1169 seconds 93.79
+4310_L paper_fallback/independent matched hit 83 solves 1169 seconds 93.5
+Checkpoint 4310_C
+17:47:44 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}
+4310_C paper_fallback/independent base hit 78 solves 1248 seconds 96.95
+4310_C paper_fallback/independent matched hit 78 solves 1248 seconds 90.44
