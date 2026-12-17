@@ -283,7 +283,10 @@ def main():
         )
         lift = near("control", "lift")
         lower = near("control", "lower")
-        if lift and lower and (lift["seeds"], lift["goals"], lower["seeds"], lower["goals"]) == (12, 160, 12, 160):
+        fully_scored = exact["measured"] == exact["possible"] == 960
+        replicated_controls = len(result["interactions"]) == 2
+        if (lift and lower and fully_scored and replicated_controls
+                and (lift["seeds"], lift["goals"], lower["seeds"], lower["goals"]) == (12, 160, 12, 160)):
             control_ok = lift["difference"] >= .05 and lift["lo"] > 0.
             receipt = args.root / "fallback_test_receipt.json"
             fallback = read(receipt) if receipt.exists() else {}
