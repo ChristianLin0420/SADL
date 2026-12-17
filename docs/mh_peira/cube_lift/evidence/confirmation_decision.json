@@ -1,0 +1,8 @@
+{
+  "coverage": true,
+  "fallback_exact": false,
+  "h1_specific": false,
+  "lift": true,
+  "lower": true,
+  "recommend": false
+}

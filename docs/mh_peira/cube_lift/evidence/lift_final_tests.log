@@ -1,0 +1,9 @@
+.........................................                                [100%]
+=============================== warnings summary ===============================
+../../../envs/mh_peira_svreg/lib/python3.10/site-packages/pygame/pkgdata.py:25
+  /root/envs/mh_peira_svreg/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import resource_stream, resource_exists
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+41 passed, 1 deselected, 1 warning in 4.70s
+{'phase': 'test', 'checkpoint': '4300_L', 'audited_banks': 39, 'unique_donor_windows': 764, 'exact_unmodified_slots': True, 'exact_same_start': True}

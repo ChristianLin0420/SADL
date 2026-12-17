@@ -1,0 +1,8 @@
+{
+  "audited_banks": 39,
+  "checkpoint": "4300_L",
+  "exact_same_start": true,
+  "exact_unmodified_slots": true,
+  "phase": "test",
+  "unique_donor_windows": 764
+}

@@ -1,0 +1,39 @@
+{
+  "advance": true,
+  "coverage": {
+    "goals": 48,
+    "maximum_gain": 0.8055555555555556,
+    "measured": 804,
+    "minimum_gain": 0.2013888888888889,
+    "observed_alternative": 0.95,
+    "observed_base": 0.4166666666666667,
+    "paired_observed": 240,
+    "possible": 1152,
+    "seeds": 12
+  },
+  "coverage_complete": false,
+  "failures": [],
+  "route": {
+    "lift_routed": 47,
+    "lifts": 48,
+    "lower_false_route_upper_95": 0.060503409348894296,
+    "lower_routed": 0,
+    "lowers": 48
+  },
+  "success": {
+    "alternative": 0.4027777777777778,
+    "arm": "L",
+    "base": 0.0798611111111111,
+    "difference": 0.3229166666666667,
+    "direction": "lift",
+    "goals": 48,
+    "hi": 0.43576388888888884,
+    "lo": 0.21180555555555558,
+    "lo_bonferroni": 0.19965277777777773,
+    "lo_one_sided": 0.22916666666666669,
+    "metric": "success",
+    "mode": "matched",
+    "seeds": 12
+  },
+  "success_complete": true
+}
