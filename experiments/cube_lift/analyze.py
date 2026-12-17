@@ -285,14 +285,18 @@ def main():
         lower = near("control", "lower")
         if lift and lower and (lift["seeds"], lift["goals"], lower["seeds"], lower["goals"]) == (12, 160, 12, 160):
             control_ok = lift["difference"] >= .05 and lift["lo"] > 0.
+            receipt = args.root / "fallback_test_receipt.json"
+            fallback = read(receipt) if receipt.exists() else {}
             lower_ok = (lower["lo_one_sided"] > -.03 and metrics["lower_false_route_upper_95"] < .03
-                        and (args.root / "fallback_test_receipt.json").exists())
+                        and fallback.get("exact_success_and_timing", False))
+            fallback_exact = fallback.get("exact_commands", False)
             coverage_ok = exact.get("difference", -1.) >= .10 and exact.get("lo", -1.) > 0.
             specific = len(result["interactions"]) == 2 and all(
                 r["lo_bonferroni"] > 0. for r in result["interactions"]
             )
             freeze(args.root / "confirmation_decision.json", dict(lift=control_ok, lower=lower_ok,
-                   coverage=coverage_ok, recommend=control_ok and lower_ok and coverage_ok,
+                   coverage=coverage_ok, fallback_exact=fallback_exact,
+                   recommend=control_ok and lower_ok and coverage_ok and fallback_exact,
                    h1_specific=specific))
     if args.decide:
         assert phase == "val"
