@@ -1,5 +1,5 @@
 confirm joint             arm      obj      hit     free   regret  success  stalled
-method                                                               
+method
 H1      0.99670  0.99489  0.88838  0.00684  0.27983  0.01986      0.0
 KeepC   0.99668  0.99488  0.88807  0.00686  0.28061  0.01961      0.0
 KeepH   0.99670  0.99489  0.88838  0.00684  0.27983  0.01986      0.0

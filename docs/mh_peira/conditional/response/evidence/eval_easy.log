@@ -1,5 +1,5 @@
 confirm easy             arm      obj      hit     free   regret  success  stalled
-method                                                               
+method
 H1      0.99652  0.99475  0.91740  0.00919  0.28407  0.02075      0.0
 KeepC   0.99651  0.99475  0.89956  0.00621  0.27937  0.02205      0.0
 KeepH   0.99652  0.99475  0.91740  0.00919  0.28407  0.02075      0.0

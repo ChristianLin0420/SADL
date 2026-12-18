@@ -1,5 +1,5 @@
 confirm scarce              arm      obj      hit     free   regret  success  stalled
-method                                                                
+method
 All      0.96227  0.40020  0.83185  0.03922  0.27248  0.02140      0.0
 Clock    0.98446  0.36300  0.79132  0.03035  0.25748  0.02474      0.0
 Dual     0.96195  0.40405  0.86859  0.03620  0.27179  0.02230      0.0
