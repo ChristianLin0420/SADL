@@ -51,7 +51,10 @@ class Targets(Response):
     def estimate(self, fold):
         parts = [
             {k: fold[k][sl] for k in ("observations", "actions")}
-            for sl in [slice(128), slice(128, None)]
+            for sl in [
+                slice(len(fold["actions"]) // 2),
+                slice(len(fold["actions"]) // 2, None),
+            ]
         ]
         a, b = [list(self.moments(p, range(21))) for p in parts]
         spectra = []
