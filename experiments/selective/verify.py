@@ -40,6 +40,13 @@ def check():
     assert (
         a["physical_gpu"] == b["physical_gpu"] == 0 and a["cuda_uuid"] == b["cuda_uuid"]
     )
+    c = get("precision_device")
+    assert c["physical_gpu"] == 0 and a["cuda_uuid"] == c["cuda_uuid"]
+    assert len(data("precision")) == 64 and all(
+        int(row[k]) == 0
+        for row in data("precision")
+        for k in ("base_swaps", "policy_swaps")
+    )
     d = get("decision")
     gate = get("gate")
     assert gate == d["screen"] and gate["removal"]["low"] > 0 > gate["gain"]["low"]
