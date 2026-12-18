@@ -1,0 +1,12 @@
+{
+  "device": {
+    "container_pid": 2928902,
+    "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+    "physical_gpu": 0,
+    "torch": "2.6.0+cu124",
+    "device": "NVIDIA L20Y",
+    "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]"
+  },
+  "seconds": 23.293637990951538,
+  "peak_MB": 279.15625
+}

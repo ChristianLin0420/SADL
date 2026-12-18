@@ -1,0 +1,54 @@
+{
+  "screen": {
+    "removal": {
+      "mean": 0.005607017935408234,
+      "low": 0.004379622711555069,
+      "lo": 0.004183949676460051,
+      "hi": 0.007179018799940417
+    },
+    "gain": {
+      "mean": -4.0537246447449465e-05,
+      "low": -8.560378621533231e-05,
+      "lo": -9.428406030120088e-05,
+      "hi": 1.2231839718718696e-05
+    },
+    "feasible": 16,
+    "launch": false
+  },
+  "threshold": "0.0",
+  "diagnostics": {
+    "balanced": {
+      "regret": 0.3317858795495363,
+      "reference": 0.26232683022770853,
+      "delta": 0.06945904932182775,
+      "success": 0.0188802083333333,
+      "movement": 0.6703838912218405,
+      "gains": 25,
+      "losses": 38
+    },
+    "natural": {
+      "regret": 0.10280951474478633,
+      "reference": 0.08525815619983988,
+      "delta": 0.0175513585449464,
+      "success": 0.0071614583333333,
+      "movement": 0.7004928935401207,
+      "gains": 11,
+      "losses": 15
+    },
+    "archive": {
+      "regret": 0.33845369034156325,
+      "reference": 0.26299106357649854,
+      "delta": 0.07546262676506467,
+      "success": 0.01757812499999997,
+      "movement": 0.7018538250083681,
+      "gains": 22,
+      "losses": 42
+    }
+  },
+  "trained_selective": 0,
+  "prospective_donors": 0,
+  "new_training_seeds": 0,
+  "confirmation": 0,
+  "visual": 0,
+  "decision": "stop"
+}
