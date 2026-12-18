@@ -1,0 +1,7 @@
+# Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment
+
+Development only. Old models 7200–7231 used for localization. New seeds 9100–9115 for discovery and pilot, 9200–9231 for calibration, 9400 onward reserved. GPU 0 only. No visual training.
+
+Check whether the two leading response directions replicate across independent episode blocks on the primary task. Require mean rank-two projector overlap above .50 and above the 95th percentile of the mean overlaps of 40 command-shift nulls. Record a no-contact control. Stop the response reward if these checks fail. Use a training-only map, standardized by residual covariance to avoid over-weighting large-variance noise. A failed diagnostic in a stress condition is reported regardless of primary results.
+
+The primary split overlap was .970, above .315 for the null cutoff. No-contact overlap was .204. Proceed with the reward. Pilot strengths .01, .05 and .15. Pick the greatest mean validation object readout among strengths within .05 of H1 arm and geometry and no stalls. In a tie choose the smaller coefficient. With no eligible strength record failure and run the smallest as a diagnostic. Compare the quadratic interaction head separately, without reward. The main continuation uses a common pool of 32 training episodes and all 320 episodes used by the estimator. Preserve the 150-update prefix, 450 continuation steps and protection at .015. Use previous near and far distance strata for response. Power and matched policy weights are set only from pilot and calibration.
