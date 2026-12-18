@@ -91,7 +91,7 @@ def evaluate(case):
                 )
     df = pd.DataFrame(rows)
     df.to_csv(E / "audit.csv", index=False)
-    print(df.groupby(["method", "fit"]).obj.mean().unstack().round(4), df.check.max())
+    print(df.groupby(["method", "fit"])["obj"].mean().unstack().round(4), df.check.max())
 
 
 if __name__ == "__main__":

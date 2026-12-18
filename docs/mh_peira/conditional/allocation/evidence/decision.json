@@ -1,0 +1,22 @@
+{
+  "n": 128,
+  "failures": 0,
+  "upper95": 0.023132405251746743,
+  "criteria": {
+    "practical": false,
+    "simultaneous": false,
+    "arm": true,
+    "geometry": true,
+    "joint3": false,
+    "wider": true,
+    "prediction": true,
+    "replication": true,
+    "matched_arm": true,
+    "matched_object": false,
+    "reliability": true,
+    "complete": false
+  },
+  "proceed": false,
+  "records": 7774,
+  "points": 49516
+}
