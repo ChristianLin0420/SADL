@@ -47,7 +47,7 @@ def evaluate(folder):
         )
         if case == "scarce" and phase not in ("freeze", "time"):
             nested = sample(s, case, radius, 69, 256)
-            fitm = [moments(nested, l) for l in (12, 64, 256)]
+            fitm = [moments(nested, size) for size in (12, 64, 256)]
             evalm = moments(sample(s, case, radius, 70, 256), 256)
         for m in methods:
             w = {key: v[i].astype(float) for key, v in weights[m].items()}

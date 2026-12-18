@@ -1,0 +1,28 @@
+{
+  "eligible": {
+    "grid": false,
+    "cal": false
+  },
+  "nominal_seeds_for_H1_only": 23,
+  "minimum": 128,
+  "ceiling": 256,
+  "fresh_confirmation_runs": 0,
+  "visual_runs": 0,
+  "decision": "stop",
+  "evaluated": 2692,
+  "by_cohort": {
+    "recovery": 612,
+    "cal": 608,
+    "grid": 304,
+    "background": 144,
+    "easy": 144,
+    "joint": 144,
+    "none": 144,
+    "random3": 144,
+    "slow": 144,
+    "variable": 144,
+    "clock": 64,
+    "time": 64,
+    "freeze": 32
+  }
+}

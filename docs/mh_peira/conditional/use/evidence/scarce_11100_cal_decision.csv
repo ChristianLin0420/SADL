@@ -1,0 +1,2 @@
+method,level,use,regret,obj,eligible,object_size,head_gain,preserve,joint,reliable,response,goal,regret_size,matched
+C11,0.05,1.0,0.26946382289508514,0.4388823070168488,False,False,False,True,True,True,True,True,False,False
