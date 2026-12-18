@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/root/workspaces/agent2_mh_peira_svreg/repo_sadl/runs/response/fixed/experiments/response/eval.py", line 209, in <module>
+    evaluate(args.root / "raw" / args.phase / args.case, args.root)
+  File "/root/workspaces/agent2_mh_peira_svreg/repo_sadl/runs/response/fixed/experiments/response/eval.py", line 193, in evaluate
+    df.groupby("method")[
+  File "/root/envs/mh_peira_svreg/lib/python3.10/site-packages/pandas/core/groupby/generic.py", line 1951, in __getitem__
+    return super().__getitem__(key)
+  File "/root/envs/mh_peira_svreg/lib/python3.10/site-packages/pandas/core/base.py", line 240, in __getitem__
+    raise KeyError(f"Columns not found: {str(bad_keys)[1:-1]}")
+KeyError: "Columns not found: 'hit'"

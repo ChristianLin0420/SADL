@@ -190,7 +190,7 @@ def evaluate(path, root):
     print(
         phase,
         case,
-        df.groupby("method")[
+        df.assign(hit=df.get("hit", np.nan)).groupby("method")[
             ["arm", "obj", "hit", "free", "regret", "success", "stalled"]
         ]
         .mean()

@@ -1,0 +1,8 @@
+scarce H1 0.313483820498346 [np.float64(1.0), np.float64(0.5926), np.float64(0.0821), np.float64(0.0932), np.float64(0.5991), np.float64(0.092)]
+scarce CheckCPA 0.31211948680864254 [np.float64(1.0), np.float64(0.6042), np.float64(0.0886), np.float64(0.1019), np.float64(0.6083), np.float64(0.0993)]
+joint H1 0.7965832312417667 [np.float64(1.0), np.float64(0.9948), np.float64(0.0594), np.float64(0.087), np.float64(0.9658), np.float64(0.0554)]
+joint CheckCPA 0.7952128816425597 [np.float64(1.0), np.float64(0.9948), np.float64(0.0595), np.float64(0.087), np.float64(0.9656), np.float64(0.0555)]
+easy H1 0.8112547645670581 [np.float64(1.0), np.float64(0.9947), np.float64(0.0425), np.float64(0.0815), np.float64(0.964), np.float64(0.0383)]
+easy CheckCPA 0.8161110125807691 [np.float64(1.0), np.float64(0.9947), np.float64(0.0489), np.float64(0.0846), np.float64(0.9665), np.float64(0.0477)]
+background H1 0.06701129813446144 [np.float64(1.0), np.float64(0.3681), np.float64(0.1013), np.float64(0.1063), np.float64(0.3318), np.float64(0.0961)]
+background CheckCPA 0.061555280104470464 [np.float64(1.0), np.float64(0.284), np.float64(0.0961), np.float64(0.1), np.float64(0.2553), np.float64(0.0863)]
