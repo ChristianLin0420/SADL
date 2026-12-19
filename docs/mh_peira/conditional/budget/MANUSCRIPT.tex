@@ -1,0 +1,252 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.85in,top=.88in,bottom=.84in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,fancyhdr,microtype,xcolor}
+\definecolor{ink}{HTML}{132E46}\definecolor{accent}{HTML}{006B60}
+\usepackage[colorlinks,urlcolor=accent,pdftitle={Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{accent}CONDITIONAL PREDICTIVE ALIGNMENT}\rhead{\small\sffamily SYNTHETIC STUDY \quad / \quad REVIEW}
+\lfoot{\small\sffamily\color{accent}Budgeted conditioning and goal-sensitive action selection}\rfoot{\sffamily\thepage}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\renewcommand{\arraystretch}{1.15}
+\newcommand{\page}[2]{\clearpage{\large\bfseries\sffamily\color{accent}#1\par}{\LARGE\bfseries\sffamily\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\sffamily\color{accent}#1\par}}
+\newcommand{\fig}[1]{\par\medskip\includegraphics[width=\linewidth]{figures/#1.pdf}\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+{\LARGE\bfseries\sffamily\color{ink}Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+\sub{Decision for review}
+\textbf{Keep visual training paused.} We asked whether a fixed-width world model could release capacity devoted to the robot arm, retain object state, and use conditional action effects to choose better commands. We found a useful limit on safe conditioning. The proposed learning rule failed its transfer test. The predictor recovered much of the goal sensitivity lost by the previous cost head, yet we found no convincing CPA-specific decision gain.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.25\linewidth}p{.46\linewidth}p{.20\linewidth}@{}}
+\toprule Question & Evidence from 16 paired development seeds & Decision\\\midrule
+How much can we remove? & Selected matrix removed 2.54\% of held-out proxy energy. A scalar removed 19.03\%. & Below 15\% target\\
+Did the code improve? & Nine of sixteen local proposals passed. Object readout gain over dense search was .000168 in $R^2$. & Required twelve\\
+Did contact get easier? & Contact-start error .85196 versus .84737 direct and .85170 signed. & No supported gain\\
+Were choices better? & Balanced regret .29461 versus .29848 signed and .24914 whole code. Extra travel .62469 versus whole code. & Missed .02 travel budget\\
+What transferred to H1? & Regret .29306 on matched protected H1 with the paired predictor. & Attribution unresolved\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{What the experiment establishes}
+The empirical optimum of a constrained matrix problem need not preserve its constraints across episodes. A simple scalar has a sharp worst-case guarantee when the protected moment directions are unknown. This observation provides an exact robustness benchmark for CPA.
+
+A second result concerns decision quality. Relative to whole-code choice, paired prediction produced 49 additional hits while losing 35. Most tasks missed under both policies. On those shared misses, paired prediction moved the arm farther and finished farther from the goal. The average regret penalty survived simultaneous adjustment.
+
+\sub{Scope and stopping rule}
+We replayed the original geometry, solved 784 primary grid problems, ran six dynamics conditions and tested candidate changes to archived optimizer states. We trained 256 endpoint heads plus auxiliary networks on archived C10 (protected CPA) and H10 (matched protected H1). All CUDA processes used a single NVIDIA L20Y verified as physical GPU 0. We scored 3,072 tasks with opposite goals and retained 129,024 policy-task records including repeated controls.
+
+Geometry, encoder acceptance and forecast checks all failed. Under the frozen protocol this closed the new 12-cell training study, post-collapse treatment, calibration cohort and powered confirmation. The 304 reserved seeds remain unused. There is no new end-to-end encoder, recovery, or visual claim. The title expresses the research question.
+
+\page{01 \quad Identification and capacity}{What the limited code must represent}
+The simulator mixes two arm, two object and four distractor coordinates into 32 noisy observations. Arm dynamics have persistence .92. The object has persistence .995 and receives actuation near contact, roughly one transition in twenty. A successful representation must retain current position and resolve the comparatively rare transitions in which a command matters.
+
+We reused the frozen observation filter, prefix teacher and optimizer snapshots from the preceding study. Seeds 11200--11215 were paired across methods. The historical replay matched all 112 stability rows, and the capacity ceilings agreed within $1.2\,10^{-16}$. Fresh episode streams supplied nuisance fits, selection, optimization, held-out readouts and downstream banks. Physical states were used to define evaluation panels and measure outcomes. No physical state or contact label entered a training loss.
+\fig{01_identity}
+Protecting two leading history directions reduced temporal arm subtraction from 79.46\% to 2.16\%. Retaining the correct channel is itself an assumption. The observable filter's squared object overlap averaged .9996 in the sparse setting and .9995 with a second slow actuator. With a changing arm gain it tracked the arm instead (.9997 arm overlap). Matched noise yielded .0015 object overlap. The protection guarantee concerns measured channels, with object semantics supported only in particular environments.
+
+\sub{Capacity ceiling}
+For a centered observation matrix $X=QR$ on a finite audit block, let $A_a=Q^\top Y_a$ and $A_o=Q^\top Y_o$ for arm and object targets with unit column norms. Let $H=RV$ denote the active prefix targets. A linear width-$k$ code induces a decoded projection $L$ of rank at most $k$. Arm floor $r$ requires $\norm{LA_a}_F^2\ge2r$. A spectral residual guard $e$ implies $\norm{LH}_F^2\ge\norm{H}_F^2-me$ for $m$ active columns. For $D=[\sqrt a A_a,A_o,\sqrt t H]$, bounding $\norm{LD}_F^2$ by its leading singular energies gives
+\[
+R_o^2\leq\tfrac12\{\textstyle\sum_{\ell=1}^k\lambda_\ell(D^\top D)-2ar-t(\norm H_F^2-me)\},\qquad a,t\ge0.
+\]
+The original grid at $r=.97,e=.015$ yields mean upper bounds .60212 and .99605 for widths three and four. Width three tests acquisition. The width-four bound leaves room for recovery but cannot establish it.
+
+\page{02 \quad Optimization}{A certificate for removing predictable energy}
+Let $h$ be centered, whitened ten-command history, $r$ a standardized incumbent readout from the frozen prefix, and $s,j$ standardized observable state and response proxies. Write $B=\E[hr^\top]$ and $C_i=\E[h i^\top]$ for $i=s,j$. Estimate $j$ from pre-command observations on separate episodes, as described on page 6. A common symmetric contraction acts on both temporal views. For fixed fitted moments, define
+\[
+  v'=v-\E[vh^\top]Mh,\qquad
+  \min_{0\preceq M\preceq I}\ \norm{(I-M)B}_F^2
+  \quad\text{with}\quad \norm{MC_i}_F\le d_i=\delta_i\norm{C_i}_F.
+\]
+\textbf{Meaning.} Whitening gives $\E[h(r')^\top]=(I-M)B$. The cross-moment change for target $i$ equals $-\E[vh^\top]MC_i$, with norm bounded by $\norm{\E[vh^\top]}_{\op}d_i$. For a fitted $\widehat C_i$, in a common coordinate system add $\norm{C_i-\widehat C_i}_F$ to the fitted absolute budget. Regression and whitening drift require additional terms. We keep the fitted linear maps fixed when scoring new episodes. Refitting an unrestricted regression on $Mh$ could undo attenuation.
+
+\sub{Why the solver works}
+The feasible set is compact and convex and zero is feasible. For zero budgets restrict $M$ to the orthogonal complement of the corresponding columns and include the irreducible residual outside that subspace. For all other constraints introduce multipliers $\lambda_i\ge0$ on squared norms. Set $A=BB^\top$ and $G=A+\sum_i\lambda_i C_i C_i^\top$ in the free space. The stationary symmetric minimizer solves
+\[
+  GM+MG=2A,\qquad (U^\top M U)_{ij}=\frac{2(U^\top A U)_{ij}}{g_i+g_j}
+\]
+where $G=U\operatorname{diag}(g)U^\top$. Use zero on the common null space. On the support the solution equals $2\int_0^\infty e^{-Gt} A e^{-Gt}dt$. Since $0\preceq A\preceq G$, it lies between zero and identity. The derivative of the minimized Lagrangian is the squared constraint residual for a minimizing solution, interpreted as a supergradient at a tie.
+
+Maximize this dual numerically. Clip numerical eigenvalue excursions and scale the primal solution down to feasibility. Convexity gives a conservative lower bound on the Lagrangian minimum by subtracting $\sqrt{m}\norm{MG+GM-2A}_F$ from the approximate minimum for free dimension $m$. This follows from the Frobenius diameter of the contraction interval. The largest normalized primal--dual gap across the 784 sparse problems was $1.16\,10^{-8}$ (rounded up).
+\sub{An independent upper bound}
+For any $B=C_sW_s+C_jW_j+R$, the triangle inequality yields
+\[
+\norm{(I-M)B}_F\ge [\norm B_F-\norm R_F-\textstyle\sum_i d_i\norm{W_i}_{\op}]_+ .
+\]
+At equal 10\% budgets, optimizing the decomposition reduced the mean upper bound on energy removal from 58.27\% to 47.77\%. The tighter contraction solve gave 22.66\%. The decomposition solver checks a dual witness $Y$ with $\norm Y_F\le1$ and $\norm{C_i^\top Y}_*\le d_i$ by spectral--nuclear norm duality. Its maximum normalized amplitude gap was below $10^{-6}$.
+
+\page{02 \quad Generalization}{Why the fitted optimum failed validation}
+The two fractional budgets varied independently over $\{0,.025,.05,.10,.20,.40,1\}$. Fit, validation and audit used separate episodes. The first response critic was used on the fit block. Validation and audit shared an independently fitted second critic. Thus the measured transfer includes both moment and critic changes. The audit is conditional on that critic.
+
+\fig{02_frontier}
+At the nominal 10\% pair the optimum removed 22.66\% on fit episodes and 22.56\% on audit. Mean audit leakage reached 12.31\% for state and 17.77\% for effects. Every seed exceeded at least one cap. Reported leakage is the ratio $\norm{M C_i^{\rm audit}}_F/\norm{C_i^{\rm audit}}_F$. It is distinct from the absolute change in the observable cross-moment. Audit energy uses $1-\norm{B_{\rm audit}-G_{\rm audit}M B_{\rm fit}}_F^2/\norm{B_{\rm audit}}_F^2$ where $G_{\rm audit}$ is the held-out second moment of fitted-whitened history.
+
+\sub{A sharp uniform benchmark}
+\textbf{Proposition.} If a relative cap $\delta\in[0,1]$ must hold for every possible nonzero protected matrix $C$, the maximum removable linear energy fraction, for any fixed nonzero $B$ and exact whitening, is $2\delta-\delta^2$.
+
+\textbf{Proof.} The requirement $\norm{MC}_F\le\delta\norm C_F$ for every $C$ is equivalent to $\norm M_{\op}\le\delta$ by testing a leading singular vector in one column. For a positive contraction this implies $I-M\succeq(1-\delta)I$, so $\norm{(I-M)B}_F^2\ge(1-\delta)^2\norm B_F^2$. The scalar $M=\delta I$ attains equality simultaneously for every $B$. For two unrestricted channels the tighter fractional cap applies. \hfill$\square$
+
+At $\delta=.10$ this gives exactly 19\% in the population-moment model and 19.03\% measured across audit episodes. The measured discrepancy reflects sampling and fixed fitted regression. This benchmark is sharp under unrestricted orientation uncertainty. With known or reliably estimated subspaces, a directional matrix can exceed it. Neither result guarantees physical arm removal or preservation through subsequent encoder updates.
+\page{02--03 \quad Implementation audit}{What the alignment actually changed}
+The primary method picked the highest validation reduction among grid solutions satisfying both .10 caps on fit and validation. It returned zero if no admissible candidate improved on zero. The comparator optimized continuous amplitude for scalar, hard, interpolation, random and rank controls. It chose scalar attenuation in all 16 cases.
+\fig{03_modes}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Rule & Energy removed & State leak & Effect leak & Arm subtraction & H1 cosine\\ \midrule
+Ordinary & 99.93\% & 100\% &100\%&79.56\%&.87204\\
+Hard &1.21\%&10.67\%&18.37\%&.95\%&.99986\\
+Scalar &19.03\%&10.00\%&10.00\%&15.09\%&.99100\\
+Selected &2.54\%&2.01\%&2.59\%&2.00\%&.99939\\
+\bottomrule
+\end{tabular}
+\end{center}
+The raw optimum retained high energy removal but failed the leakage test. Selection returned zero on 12 seeds. Three of the four nonzero selections violated a cap on audit. Relative to the scalar, the selected rule lost 16.48 percentage points of proxy removal (paired 95\% interval 14.10--18.45). Matching the simple control to each selection's actual validation leakage reduced the gap to .80 points, with an interval spanning zero. The primary contrast measures the full selection procedure, including its stricter consequence for unstable matrices.
+
+\sub{Post hoc sensitivity to scaling}
+We also allowed continuous rescaling of the optimized matrices after observing the failures. This closed part of the gap, reaching 13.67\% removal, with six audit violations. A low-rank compression preserving fitted $MB$ reached 13.99\%, with five violations. Including the scalar in the rescaled set led to scalar selection on all seeds. A separately scaled projection on the incumbent span reached 19.25\% with three violations. These are exploratory comparisons. None replaced the frozen rule.
+
+Gradient cosine compares alignment derivatives at the archived checkpoint. Current-moment auxiliary and direct gradients agreed within $2\,10^{-16}$ in maximum absolute component. This does not certify an EMA gradient or equivalence of complete training trajectories.
+
+\page{03 \quad Conditional effects}{Can the code acquire state and response together?}
+With pre-action information $X$, define $e=a-\E[a|X]$, $y=\Delta s-\E[\Delta s|X]$ and $\Sigma(z)=\E[ee^\top|z]$. For a fixed code $z$, minimize $L(J)=\E\norm{y-J(z)e}^2$. For invertible conditional covariance, the normal equation gives
+\[
+J^*(z)=\E[ye^\top|z]\Sigma(z)^{-1},\quad
+L(J)-L(J^*)=\E\norm{(J-J^*)\Sigma(z)^{1/2}}_F^2.
+\]
+The cross term vanishes by conditional orthogonality. If $\Sigma\succeq\kappa I$, mean squared coefficient error is at most excess risk divided by $\kappa$. Randomized centered actions give $e=a$ here. With a pre-command linear switch independent of the action given the context, this recovers the conditional mean gain under exogeneity. Nonlinear systems give a linear projection. An unobserved switch may remain unpredictable.
+
+We subtract fitted drift and a constant command gain $D$, fit excess gain by ridge on actions crossed with quadratic pre-action features, and add $D$ back in the rollout. The geometry critic uses eight observation PCs independently of the encoder. The local response readout uses the code instead. We differentiate through its solve and a linear level decoder with swapped episode folds.
+\fig{04_updates}
+
+At the archived Adam proposal we corrected the base gradient by .10 times the alignment-gradient difference. The local solver maximizes the smaller of the normalized state and response gains relative to the best verified dense step, within the Adam trust region and linearized guard. Recheck the exact prefix residual and both observable losses on acceptance episodes. Retry at half and quarter radii. Rejection uses the dense comparator. Original checkpoint, optimizer and moving statistics remain unchanged.
+
+The maximum internal guard was .01499983 and the external audit .01683. Only 9/16 proposals were accepted. Compared with dense search the mean object $R^2$ gain was .000168, with simultaneous one-sided lower bound .000024. At matched length the difference versus a simple projection was $-.000029$. Response improvement versus dense was $1.55\,10^{-7}$, with simultaneous lower bound $-5.53\,10^{-8}$. Small readout changes at one checkpoint cannot establish sustained recovery.
+
+\page{04 \quad Forecasting}{Do command effects improve contact prediction?}
+We fit eight endpoint models per frozen encoder and seed. Each uses two hidden layers of width 64, 400 Adam steps at .003 and batch size 256. Input consists of the initial code, prior commands and step index. Direct prediction also sees the current command. Signed variants predict a coefficient before multiplying by the current command. Raw state and contact indicators are excluded from the model. A fitted state decoder initializes the five-step forecast with estimated persistence and accumulated signed increments.
+
+The original signed control fits residual times action moments. The new model minimizes residual increment and terminal squared errors. The sampled variant oversamples large pre-action critic responses with known nonzero probabilities $p_i$ and weights losses by $1/(Np_i)$. Summing over the sampling distribution recovers the ordinary empirical risk in expectation. This does not guarantee reduced gradient variance.
+
+\fig{05_effects}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+C10 endpoint & Mean error & At contact start & Contrast MSE & Direction correct\\\midrule
+Direct &.67322&.84737&.18894&56.25\%\\
+Signed &.66435&.85170&.18778&57.03\%\\
+Residual &.67628&.85431&.18991&56.68\%\\
+Inverse-corrected &.67856&.86298&.19002&56.98\%\\
+Separate goals &.67638&.85696&.19006&56.69\%\\
+Paired goals &.67733&.85196&.18997&56.57\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are held-out projected observation errors. The paired model's contact-start error exceeded direct by .00459 and signed by .00027. Neither paired interval established a reduction. The extra sampling treatment also failed to reduce average error.
+
+The paired predictor's residual increment error rose from .02543 at command one to .03163 at command five. Signed prediction rose from .02331 to .02440. Average precision of the predicted coefficient magnitude for detecting contact remained close to prevalence. The predictor had little information about when unusual commands would move the object. This diagnostic concerns a particular score and does not bound every contact decoder.
+
+\page{04--05 \quad Goal contrast}{Which choices respond to the intended goal?}
+For a logged projected endpoint $Y$, construct two goals $g_\pm=s_0\pm d$ with an independent orientation and radius .50. Define $D(Y)=\norm{Y-g_-}-\norm{Y-g_+}$. The reverse triangle inequality gives $|D(Y)|\le2\norm d$. Expanding squared distances gives
+\[
+ \norm{Y-g_-}^2-\norm{Y-g_+}^2=4d^\top(Y-s_0).
+\]
+The latter identity checks sign, while physical ranking uses ordinary Euclidean distance. For a conditional prediction $q$, squared contrast loss minus its Bayes risk is $\E[(q-\E[D(Y)\mid\text{inputs}])^2]$ by conditional variance decomposition. Both goal labels come from one logged action sequence. Neither label reveals how an alternative command would have performed.
+
+The auxiliary term has weight .25. We use eight antithetic Gaussian draws with scale .20 during training and a separate episode block to estimate scale by Gaussian likelihood for evaluation. The separate-goal control uses the two individual squared errors. The paired version squares their signed error difference. Shared draws enforce antisymmetry, although the zero function would satisfy it too. Each deployable scorer receives only one goal at a time.
+\fig{06_goals}
+For the previous signed-plus-cost head, 54.82\% of mirrored tasks led to the same choice. For paired training that fraction fell to 15.10\%, with within-bank rank correlation increasing from .0527 to .1231. Against signed endpoint ranking alone, the corresponding figures were 16.80\% and .1336. Replacing the old cost head and adding paired training are different interventions.
+
+The physical expected-cost minimizer changed under reversal on 85.87\% of balanced tasks. Using each goal's own chosen sequence instead of its opposite saved .11196 expected distance when the reference choice changed and $-.00040$ otherwise. This validates measuring goal utility alongside switch counts.
+
+The clean ablation is paired versus the same residual predictor without the paired term. They shared 45 hits. Seven hits were gained and two lost. The mean regret difference favored paired by .00145, with expanded interval $[-.01271,.01562]$. The specific loss contribution remains unresolved.
+\page{05 \quad Decisions}{The cost of a successful action}
+We sampled 96 balanced starts per seed, split equally among contact, near and far. Another 96 were sampled naturally. Each task has 32 five-command sequences and two opposing goals. Methods shared realized shocks. Success means ending within .20 of the primary physical goal at offset .50. Realized regret subtracts the best realized distance in the bank. Expected regret uses 128 fresh common simulator continuations per sequence. The deployable endpoint scores use 64 antithetic draws. Privileged controls do not enter model selection.
+\fig{07_policy}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Balanced C10 & Realized regret & Expected regret & Hit & Travel & Mirror benefit\\\midrule
+Whole code &.24914&.18967&2.47\%&.29980&.02023\\
+Direct &.29405&.22469&2.80\%&.90347&.10849\\
+Signed &.29848&.22820&1.89\%&.96999&.12021\\
+Signed plus old cost &.33799&.27119&1.82\%&.77196&.00120\\
+Residual &.29607&.23950&3.06\%&.93179&.10443\\
+Separate goals &.29816&.24140&2.93\%&.93429&.09856\\
+Paired goals &.29461&.23840&3.39\%&.92449&.10616\\
+Paired, motion restriction &.25586&.19244&3.45\%&.36285&.03150\\
+Top four, weighted &.24499&.17927&3.52\%&.35045&.03878\\
+Physical reference &.06989&.00000&21.29\%&.75601&.41278\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The main paired rule switched 96.55\% of whole-code choices. It helped on 22.66\% and hurt on 27.41\% by realized distance. The remaining tasks tied, often with no action-dependent object movement. The five worst excess losses per seed averaged 1.055 distance units. Its mirror benefit increased by .08593 relative to whole code, yet its balanced regret also increased by .04547.
+
+The motion-limited version still added .06305 actual travel, exceeding .02. Top-four reranking improved realized regret by just .00416 and added .05065 travel. It kept a successful sequence in only 160 of the 536 banks with a realized hit available.
+
+\page{05 \quad Reliability}{What an action-switch guarantee requires}
+For one-step endpoints $s+Ja$ and $\hat s+\hat Ja$ the reverse triangle inequality bounds the goal-distance discrepancy by $\norm{\hat s-s}+A\norm{\hat J-J}_{\op}$ whenever $\norm a\le A$. More generally, if the true transition is $L$-Lipschitz in state with one-step uniform error $\eta_j$ on a common path, then $e_5\le L^5e_0+\sum_{j=1}^5 L^{5-j}\eta_j$ by induction. This also bounds expected distance error after averaging under a valid coupling, with extra terms for goal noise and sampling. A hard contact switch can violate the Lipschitz premise. We do not use this bound as a deployment guarantee.
+
+For physical expected cost $C$ and incumbent $a_0$ define $\Delta_a=C(a)-C(a_0)$. If $\max_a|\hat\Delta_a-\Delta_a|\le\epsilon$ then $\hat\Delta_a<-\epsilon$ implies $\Delta_a<0$ on that event. Common score offsets cancel. A uniform absolute cost error bound $\epsilon$ instead gives a $2\epsilon$ threshold and at most $2\epsilon$ estimated-minimizer regret. Physical movement requires its own guarantee.
+
+\sub{Calibration audit}
+The 90th percentile single-action logged error margin averaged 1.040 on C10. Twice this margin plus the motion filter produced zero overrides on both panels. This heuristic is conservative and gives no uniform bank guarantee. We separately used an oracle seed score equal to the maximum relative-cost error across all actions, both goals and both panels against the finite reference.
+
+With $n$ exchangeable calibration units, rank $\lceil(n+1)(1-\alpha)\rceil$ of their scores, extended by infinity, covers a new unit marginally by the uniform rank argument with conservative ties. Here leave-one-out uses 15 others. At 95\% the rank is 16, so no finite threshold is available. At 90\% the threshold is the largest other score. It averaged 2.364, covered 15/16 seeds and allowed zero primary switches. This coverage count follows from the rank construction. Reused development seeds, changing fits and a noisy 128-draw reference preclude an independent physical-cost guarantee.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule Natural C10 & Regret & Hit & Arm travel\\\midrule
+Whole code &.08911&.46\%&.32528\\
+Direct &.09417&.65\%&.95592\\
+Signed &.09876&.39\%&1.03307\\
+Paired &.10002&.65\%&1.00892\\
+Motion restriction &.09103&.52\%&.38268\\
+Top four &.08646&.98\%&.37398\\
+\bottomrule
+\end{tabular}
+\end{center}
+The paired rule increased natural regret by .01091 (paired 95\% interval .00335 to .01888). Neither the .005 noninferiority criterion nor the movement requirement was established.
+
+\page{06 \quad Attribution}{Which gains belong to CPA?}
+For each method, subtract paired-policy regret from control-policy regret on the same training seed. We then subtract the corresponding H10 gain from the C10 gain. A positive difference favors CPA. This is the negative of the plan's change-in-regret convention. For comparison against direct, the gain difference was .00193, with expanded 95\% interval $[-.01726,.02112]$. Against signed it was .00260 $[-.00789,.01309]$. Paired C10 and H10 obtained 52 and 51 balanced hits respectively.
+\fig{08_attribution}
+\sub{Frozen primary family}
+Positive numbers favor the proposed method. The lower bounds control the nine designated one-sided contrasts jointly by bootstrap approximation. The local object improvement over dense search clears this bar. The other eight contrasts remain unresolved or favor controls.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule Gain on independent episodes & Mean & Simultaneous lower bound\\\midrule
+Proxy energy vs simple & $-.164832$ & $-.194638$\\
+Object $R^2$ vs dense, $\times10^3$ & .16786 & .02391\\
+Response vs dense, $\times10^6$ & .15510 & $-.05525$\\
+Object $R^2$ vs simple, $\times10^3$ & .03740 & $-.02005$\\
+Response vs simple, $\times10^6$ & .07686 & $-.06365$\\
+Contact error reduction vs direct & $-.00459$ & $-.02799$\\
+Balanced regret reduction vs direct & $-.00056$ & $-.02658$\\
+Contact error reduction vs signed & $-.00027$ & $-.01206$\\
+Balanced regret reduction vs signed & .00386 & $-.01886$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We use 30,000 paired resamples of 16 training seeds with common draws. The primary critical value is 2.642 for the largest centered standardized deviation. The expanded two-sided family of 111 comparisons uses 3.372 for the largest absolute deviation. Reported pointwise intervals are paired percentile intervals. Seed reuse and small sample size make these development estimates. No task-level independence is assumed.
+
+\page{06 \quad Interpretation}{Where did the additional hits come from?}
+\fig{09_switches}
+Post hoc, we matched outcomes by seed, encoder, panel and task. Relative to whole code, the 49 gained hits contributed $+.01383$ to the balanced regret reduction. The 35 lost hits contributed $-.01176$. The three shared hits contributed $+.00002$. The remaining 1,449 shared misses contributed $-.04755$. These figures are contributions to the full-panel mean, with rounding. Shared misses also contributed .59570 of the .62469 extra arm travel.
+
+Against signed ranking the paired rule gained 44 hits and lost 21. Its success gain was 1.50 percentage points, with pointwise interval [.65, 2.47] and expanded interval [$-.08$, 3.08]. The expected regret estimate favored signed by .01019. Against residual prediction alone, paired changed only 200 of 1,536 actions. Much of the difference from the older scalar cost rule was shared by multiple endpoint predictors.
+
+\sub{Paper decision}
+\textbf{Retain the robust benchmark and transfer evidence.} For arbitrary protected orientations scalar attenuation is optimal in the stated linear class. An adaptive matrix has to exploit reproducible structure to justify its additional complexity. Its checked fit advantage did not survive the two-channel validation requirement.
+
+\textbf{Separate the decision result from representation recovery.} The old cost head suppressed goal-sensitive ordering. The new rule reduced its regret by .04338 with expanded interval [.00316, .08359]. Relative to whole code the new rule increased regret by .04547 [.00952, .08142]. A hit-only comparison misses this tradeoff.
+
+\textbf{Do not progress to visual training on this evidence.} The $+.10$ object readout and $.020$ regret targets versus ordinary H1 remain untested for a newly trained budgeted encoder. C10 and H10 are historical checkpoints. No donor treatment was started, so a recovery survival curve or a trained three-way interaction would be unwarranted. The next scientific question is whether observable pre-command cues identify contexts where the action matters reliably enough to offset the cost of interfering on shared misses.
+
+\small Related foundations include \href{https://arxiv.org/abs/1712.04912}{Nie and Wager on residualized effects} and \href{https://arxiv.org/abs/2107.07511}{Angelopoulos and Bates on conformal prediction}. The linear derivations here are specific to this setup. The study makes no claim of priority.
+\end{document}

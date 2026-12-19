@@ -1,0 +1,13 @@
+{
+  "geometry": false,
+  "encoder": false,
+  "forecast": false,
+  "selected": 9,
+  "guard": 0.0149998317499256,
+  "external": 0.0168256337815273,
+  "zero": 12,
+  "critical": 2.6422805956592526,
+  "expanded": 3.3721489549383628,
+  "comparisons": 111,
+  "eligible": false
+}
