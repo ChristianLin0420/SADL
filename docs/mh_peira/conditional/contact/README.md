@@ -29,7 +29,7 @@ python -m experiments.contact.sensitivity
 # Regenerate analysis and test
 python -m experiments.contact.report
 python -m experiments.contact.figures
-python -m pytest -q -c /dev/null --rootdir=. --import-mode=importlib tests/test_contact_response.py tests/test_action_cost.py tests/test_isolation.py tests/test_response.py tests/test_selective.py tests/test_shared_target.py
+python -m pytest -q --rootdir="$PWD" --confcutdir="$PWD" --import-mode=importlib tests/test_contact_response.py tests/test_action_cost.py tests/test_isolation.py tests/test_response.py tests/test_selective.py tests/test_shared_target.py
 (cd "$D" && pandoc MANUSCRIPT.md --from=markdown-implicit_figures --pdf-engine=xelatex -o MANUSCRIPT.pdf)
 ~~~
 
@@ -45,3 +45,5 @@ Exact file hashes apply to the shipped artifacts before regeneration. Timings, c
 * paired.csv, intervals.csv and decision.json implement the stopping rule. The full prospective three-factor test, sustained recovery, power claim, GPU visual pilot and deployment remain outside this release after both prerequisites failed. No data from reserved training IDs were fitted.
 
 The initial seed check used the preceding isolation ledger and confirmed the intervening results were restricted to the same 16 seeds. Run ledger.py on the full tree to repeat the CSV and bank scan. The ledger checks documented training IDs only. It cannot certify absence of unrecorded experiments.
+
+The completed full-tree scan in evidence/ledger.txt covered 271 CSV files with documented seed fields, 1,188 historical IDs and 304 reserved IDs. The two sets were disjoint. The incremental comparison also checked every CSV changed after 6694b52 through 6f25305. All integer training IDs in that increment belonged to 11200–11215.
