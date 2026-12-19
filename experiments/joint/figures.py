@@ -132,7 +132,7 @@ def run():
     act = d.query("method=='program'").chosen.to_numpy()
     a.scatter(x[act], y[act], c=np.where(y[act] > 0, teal, red))
     a.scatter([0], [0], facecolor="white", edgecolor=ink, s=45)
-    a.text(0.03, 0.93, "6 fallbacks at zero", transform=a.transAxes, fontsize=9)
+    a.text(0.53, 0.93, "6 fallbacks at zero", transform=a.transAxes, fontsize=9)
     a.set(
         xlabel="Extra object R² (× 10⁻³)",
         ylabel="Extra response risk reduction (× 10⁻⁶)",
@@ -181,7 +181,7 @@ def run():
         ylabel="Endpoint error difference",
         xlim=(-0.45, 1.45),
     )
-    a.legend(loc="upper left")
+    a.legend(loc="upper center", fontsize=8)
     for method, col in [("weighted", blue), ("signed", teal)]:
         band(b, range(1, 6), wide(h[h.method == method], "ap", "horizon"), col, method)
     b.axhline(h.rate.mean(), ls="--", color=gray, label="prevalence")
@@ -228,7 +228,7 @@ def run():
     ]:
         v = wide(r[r.method == m], "coverage", "rank")
         band(a, v.columns, v, c, l)
-    a.axvline(4, ls="--", color=gray)
+    a.axvline(4, ls="--", color=gray, ymax=0.39)
     a.set(
         xlabel="Candidates kept",
         ylabel="Banks with a success",

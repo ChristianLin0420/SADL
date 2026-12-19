@@ -1,0 +1,19 @@
+{
+  "geometry": true,
+  "optimizer": false,
+  "forecast": false,
+  "eligible": false,
+  "selected": 10,
+  "fallback": [
+    11202,
+    11205,
+    11206,
+    11210,
+    11212,
+    11214
+  ],
+  "guard": 0.0149999894998199,
+  "external": 0.0236302433762616,
+  "contrasts": 190,
+  "critical": 3.5249642216132417
+}
