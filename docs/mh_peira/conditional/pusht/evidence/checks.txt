@@ -1,0 +1,8 @@
+....                                                                     [100%]
+4 passed in 2.24s
+OK
+5 GPU 0 receipts GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d
+40 source weights, 30 fits, 2880 updates and mask constraints verified
+8448 simulator sequences, 89600 paired choices and 2400 isolated motion rows verified
+108 simultaneous contrasts verified
+OK

@@ -1,0 +1,187 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.85in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,graphicx,hyperref}
+\definecolor{ink}{HTML}{16324A}\definecolor{teal}{HTML}{00776B}
+\hypersetup{colorlinks,urlcolor=teal,pdftitle={Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\small\color{teal}CONDITIONAL PREDICTIVE ALIGNMENT}\rhead{\sffamily\small PUSHT VISUAL PILOT \quad / \quad FOR REVIEW}
+\lfoot{\sffamily\small\color{teal}Base 2b40eea \quad / \quad GPU 0 \quad / \quad Cube on hold}\rfoot{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sub}[1]{\par{\large\bfseries\sffamily\color{teal}#1\par}}
+\newcommand{\hd}[1]{\clearpage{\LARGE\bfseries\sffamily\color{ink}#1\par}\medskip}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\tr}{\operatorname{tr}}\newcommand{\op}{\mathrm{op}}\newcommand{\norm}[1]{\lVert#1\rVert}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+\sub{PushT visual experiment \quad / \quad decision for review}
+\textbf{Keep Cube on hold.} In this pilot, conditional predictive alignment (CPA) improved the weakest of two fitted alignment contrasts. We found no clear improvement over matched H1 in object readout, isolated block motion or terminal success. With the native predictor, CPA solved 3.16\% of tasks and H1 solved 3.28\%. A separately trained early-H1 reference (E) had the strongest descriptive result at 6.09\%.
+
+\includegraphics[width=\linewidth]{figures/performance.pdf}
+
+\sub{What the pilot tested}
+An encoder can favor predictable self-motion at the expense of object information. A second failure occurs when a predictor or planner underuses available object information. We asked whether a history-conditioned training objective protects object motion and whether an action-dependent predictor turns that information into better decisions. We separated encoder and controller changes by rescoring exactly the same action sequences.
+
+\sub{What the evidence supports}
+The frozen baseline A already had median block position $R^2$ above 0.90. Under controlled translations, its readout tracked block motion better than pusher motion. These tasks leave limited evidence of the specific block-position deficit CPA aims to repair. Orientation remained difficult. A smaller block position error could still leave the pusher far outside the goal.
+
+Only 52 of 256 starts had a terminal success among 32 candidates. Even on those starts the native CPA model found just 8.1 successes per seed on average. Both the proposal distribution and the scoring rule constrain downstream performance.
+
+\textbf{Scope.} Ten paired seeds, 30 short end-to-end fits, 50 visual feature sets and 8,448 simulator replays. This is a fixed-bank, open-loop development study on a previously used PushT split. Closed-loop control and generalization to new environments remain open.
+
+\hd{01 \quad What was held fixed}
+\sub{Frozen visual transitions}
+We verified all 40 archived weight hashes, then used paired A and E exports for seeds 4200--4209. A used prediction and sliced variance regularization (SVReg). E also used an early H1 alignment term in the original training schedule. E provides a timing reference. Its training history differs from each late fine-tune.
+
+We sampled 1,536 distinct episodes with seed 634512. Each center clip contains eight RGB frames, five primitive commands apart. Frames are $224\times224$ and each latent has 192 coordinates. The partition below separates the new fitting stages. The original encoders had access to the earlier training split.
+\begin{center}\small
+\begin{tabular}{lrl}\toprule
+Source & Clips & Use \\\midrule
+Training &512 & Predictor, mask, candidate donors and travel estimate\\
+Training &256 & Linear readouts only\\
+Training &512 & Matched visual updates\\
+Test &256 & Shared starts, goals and evaluation\\\bottomrule
+\end{tabular}
+\end{center}
+State labels enter simulator replay and diagnostics only. The expert sequence for the test episode is withheld from all primary choices. The test partition has appeared in earlier project work, so this is development evidence. We used the final update for every fit.
+
+\sub{Visual intervention}
+For each seed, H1, spectral and CPA start from identical A weights. Each sees three matched passes over 512 clips in batches of 16. AdamW uses learning rate $10^{-5}$, weight decay $10^{-3}$ and gradient norm clipping at 1. Image encoding and prediction use bfloat16 autocast. We use identical clip orders and SVReg draws across variants. Initial prediction losses matched within $10^{-6}$. All 2,880 updates were finite.
+
+The loss is one-step latent MSE through both views, plus SVReg with 128 random directions and unit floor, plus $0.003$ times the H1 auxiliary loss. H1 uses the same last five source--future pairs as both conditioned arms. Two prior standardized five-command means give four pre-source history coordinates per pair. This keeps the command driving the target out of the conditioning set.
+
+\sub{Decision comparison}
+Frame 2 is the starting observation, with frames 0 and 1 providing context. Frame 7 is the goal. The simulator starts from the recorded state including pusher velocity. Each candidate runs for 25 commands without replanning. Each start has a zero-command sequence and 31 training sequences sampled without replacement within that start (seed 4387). The additional test demonstration is scored and replayed separately.
+
+Each of five encoder conditions has seven scoring rules. This yields 89,600 decisions from a shared table of outcomes. The 89,600 rows are correlated. Seeds and tasks are the two sampling axes.
+
+\hd{02 \quad What conditioning guarantees}
+\sub{An empirical moment intervention}
+For paired latent rows $X,Y$ and a Cholesky-orthonormalized history design $Q$ with $Q^\top Q=I$, let $n$ be the number of pairs. For $0\preceq M\preceq I$ define
+\[
+ P=I-QMQ^\top,\quad S_M=(X^\top P Y+Y^\top P X)/n,\quad
+ N=(X^\top X+Y^\top Y)/n .
+\]
+The current-moment energy is $-\frac12\tr[S_M(N+0.1I)^{-1}]+0.05\tr N$. The implementation uses the EMA auxiliary gradient approximation. The mask is fixed per fit and the history basis is recomputed per batch. $M=0$ reproduces H1.
+
+\textbf{Moment bound.} $-N\preceq S_M\preceq N$. Indeed $0\preceq P\preceq I$ since $\norm{Q^\top u}\leq\norm u$. For any $a$, twice the absolute inner product of $P^{1/2}Xa$ and $P^{1/2}Ya$ is bounded by the sum of their squared norms, in turn bounded by $na^\top Na$. Division by $n$ gives the result. The ridge therefore keeps the normalized eigenvalues inside $(-1,1)$ for finite moments.
+
+\sub{Adaptive preservation on the fitted directions}
+On 512 training clips, form $J,L$ as the mean cross products of centered source and future features with the same whitened history. Let $v_i$ span the fitted switch-response plane $V$ and $f_i$ the leading unconditional response directions projected off $V$. With $\mathrm{sym}(B)=(B+B^\top)/2$, define
+\[
+ G_i=\mathrm{sym}\{J^\top(f_i f_i^\top-v_i v_i^\top)L\},\quad
+ c_i(M)=\tr(G_i M)/s,\qquad i=1,2.
+\]
+Here $s$ is the largest absolute diagonal coefficient across both matrices in the eigenbasis of their mean, floored at $10^{-12}$. In this basis both methods restrict $M$ to be diagonal with entries in $[0,1]$, trace at most 2, and
+$\norm{MH^\top V}_F\leq0.1\max(\norm{H^\top V}_F,\sqrt{10^{-15}})$ for $H=J,L$. Spectral maximizes the average $c_i$. CPA maximizes $\min_i c_i$ by adding a common lower bound as a variable. Both use SLSQP.
+
+\textbf{Proof of the calibration guarantee.} Expanding the removed symmetric moment $JML^\top+LMJ^\top$ along $f_i$ and subtracting its value along $v_i$ gives $2s c_i$ by cyclicity of trace. The feasible set is compact and convex. It contains zero, so the optimal minimum is nonnegative. For unit $v=Va$, Cauchy--Schwarz gives $|v^\top JML^\top v|\leq\norm{MJ^\top V}_F\norm{L^\top V}_F$. Thus the constraint bounds fitted leakage. These statements concern fixed empirical directions. They give no lower bound on object semantics, future-batch performance or task success.
+
+\hd{03 \quad Did the intervention change learning?}
+\includegraphics[width=\linewidth]{figures/mask.pdf}
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Training rule & Mean trace & Mean contrast & Weaker contrast & Active seeds\\\midrule
+H1 &0&0&0&0/10\\
+Spectral &0.5864&0.03944&$-0.00974$&10/10\\
+CPA &0.5607&0.02052&0.01486&7/10\\\bottomrule
+\end{tabular}
+\end{center}
+Each entry averages ten seeds. The weaker contrast is the within-seed minimum before averaging. Active means trace above $10^{-6}$. Numerical feasibility was checked for all fits. The optimization prioritizes the weaker fitted direction at the cost of average contrast. Observing this tradeoff on the calibration clips verifies the intervention. It is insufficient evidence for object recovery.
+
+\sub{Tensor-level fallback audit}
+For 4200, 4207 and 4208, CPA mask traces were below $10^{-15}$. All 262 state tensors in each checkpoint equaled H1 exactly. All native choices also agreed. On each other seed 250 tensors changed and the proportion of changed native decisions ranged from 48.0\% to 86.3\%. All ten seeds enter every primary comparison.
+
+The archive distinguishes file identity from tensor equality. Separately serialized checkpoints can differ byte-for-byte even with equal tensor values. Use \texttt{weights\_check.csv} for the model comparison. The \texttt{same\_H1} column of \texttt{activity.csv} only compares file hashes.
+
+\sub{Where the mapping to objects could fail}
+A fitted action direction may track the behavior policy, pusher, contact or a mixture. The demonstration commands are observational. Different state and action combinations can be missing, and the fitted response axes have no external semantic labels. Optimizing both proxies cannot resolve that ambiguity. The next page tests their physical interpretation independently.
+\hd{04 \quad Is block information missing?}
+\includegraphics[width=\linewidth]{figures/content.pdf}
+
+\sub{Readout and response to controlled changes}
+We standardize test features using training statistics. Ridge-1 probes fit pusher and block coordinates and sine and cosine of orientation on 256 training clips. We average coordinate-wise test $R^2$ within each pair. Effective rank is the exponential entropy of normalized feature covariance eigenvalues. We also translate one body while holding the other fixed on 24 paths per body, 41 rendered poses per path. Relative error is the Frobenius norm of decoded displacement error divided by that of true displacement. A stationary prediction scores 1.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+& \multicolumn{3}{c}{Mean test $R^2$} & Effective & \multicolumn{2}{c}{Mean motion error}\\
+Encoder & Pusher & Block & Angle & rank & Pusher & Block\\\midrule
+A &.632&.807&.166&3.52&.919&.310\\
+E &.759&.723&$-1.769$&5.82&.765&.280\\
+H1 &.639&.810&.167&3.33&.907&.310\\
+Spectral &.637&.808&.164&3.44&.910&.317\\
+CPA &.638&.808&.167&3.34&.909&.317\\\bottomrule
+\end{tabular}
+\end{center}
+CPA minus H1 gave $-0.0021$ in block $R^2$ (simultaneous interval $[-0.0081,0.0039]$) and $+0.0071$ in motion error $[-0.0199,0.0342]$. The available evidence supports neither a large position deficit in A nor a clear CPA recovery. Static translation does not test action effects during contact.
+
+\sub{Why the E means and medians disagree}
+E's median block and orientation scores were 0.931 and 0.331. At seed 4200, episode 5951 accounted for 92.2\% and 90.7\% of their respective standardized squared errors. That seed scored $-1.048$ and $-20.44$. A post-hoc ridge of 100 changed those values to 0.897 and 0.118. All primary means retain that episode and the original penalty. E's higher effective rank relative to A ($+2.30$, interval $[0.39,4.21]$) does not ensure stable decoding.
+
+\hd{05 \quad What each predictor optimizes}
+\sub{Native and conditional action models}
+The native JEPA predictor encodes each five-command chunk in full. It rolls forward five times using the last three latents, and ranks by Euclidean distance to the goal in all 192 coordinates. The alternative fits a shared drift and two action responses on the leading eight principal components, with averaged standardized commands $u_t$,
+\[
+ x_{t+1}=D x_t + B u_t + m_t B_\Delta u_t,\quad
+ \Pr(m_t=1\mid x_t)=\sigma(\beta^\top\phi(x_t)).
+\]
+Here $\phi$ includes an intercept, state and quadratic products. Twelve soft-assignment updates fit regressions and the gate. For each candidate sequence the scorer enumerates all $2^5$ mode paths, multiplies their conditional branch probabilities, and takes the weighted terminal distance projected onto the two response directions of $B_\Delta$. The score uses branch means and zero travel penalty. The constant gate replaces each probability by the training mixture mass. The direct alternative takes eight low-innovation directions within the leading 24 components before fitting the switch.
+
+\textbf{Interpretation.} Native versus switch changes command precision, representation dimension, rollout model and goal metric. Switch versus constant within the same cap isolates the value of state-dependent branch probabilities. Observational actions and unobserved contact limit identification. As a diagnostic, gate AUC for block displacement exceeding five pixels over the next demonstrated chunk was 0.588 for A, 0.608 for E, 0.578 for H1, 0.568 for spectral and 0.564 for CPA. This is an association with movement on logged trajectories.
+
+\sub{Shared constraint and environment outcomes}
+The cap uses a separate linear dynamics fit on A training features. It accepts sequences whose predicted terminal displacement in its action-response plane is no greater than that of A's native choice. A's native choice is thus always feasible. The cap supplies no guarantee for actual cumulative travel, and it can filter out a different encoder's own native choice.
+
+Let $d_p,d_b$ be terminal pusher and block position errors and $\theta$ the absolute wrapped angle error. Joint success is $\sqrt{d_p^2+d_b^2}<20$ pixels and $\theta<\pi/9$. Block hit requires $d_b<20$ and the same angle threshold. Block regret is $d_b$ minus the smallest $d_b$ in all 32 candidates, even for a constrained choice. Ever-success is tracked separately. None of these simulator labels enters scoring.
+
+\sub{A condition for decision transfer}
+If predicted costs uniformly approximate a common real cost to $\epsilon$ on an eligible set, minimizing them incurs at most $2\epsilon$ excess over that set's optimum. Indeed $C(\hat a)\leq\hat C(\hat a)+\epsilon\leq\hat C(a^*)+\epsilon\leq C(a^*)+2\epsilon$. Restricting the set adds the difference between the eligible and full optima. Neither condition is controlled by the mask guarantee. Two sequences can have identical projected block outcomes and different pusher errors on opposite sides of the threshold. Any common score then has worst-case absolute error at least $1/2$ for binary failure by the triangle inequality.
+
+\hd{06 \quad Paired downstream comparisons}
+\includegraphics[width=\linewidth]{figures/effects.pdf}
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{2}{c}{Native} &\multicolumn{2}{c}{Capped constant}&\multicolumn{2}{c}{Capped switch}\\
+& Regret & Hit \% & Regret & Hit \% & Regret & Hit \%\\\midrule
+A &30.26&4.45&27.51&1.72&28.45&1.56\\
+E &24.99&6.09&27.97&2.19&29.67&2.07\\
+H1 &31.40&3.28&27.69&1.52&29.10&1.45\\
+Spectral &30.74&3.28&27.74&1.80&29.27&1.84\\
+CPA &30.88&3.16&28.13&1.76&29.49&1.33\\\bottomrule
+\end{tabular}
+\end{center}
+Hits are terminal joint successes. Regret is measured in pixels. With native scoring, CPA minus H1 gave $-0.52$ px $[-4.28,3.24]$ and $-0.12$ percentage points $[-2.32,2.09]$. Relative to spectral the regret difference was $+0.14$ px $[-4.58,4.86]$. With capped switching, CPA minus H1 gave $+0.39$ px $[-2.34,3.12]$, and CPA minus spectral gave $+0.22$ px $[-2.84,3.28]$. All tested success and regret intervals include zero. These results do not establish equivalence.
+
+\sub{How uncertainty was estimated}
+We drew 10,000 independent pairs of multinomial weights over ten seeds and 256 starts, reusing each draw across all methods. Each decision contrast uses their outer product on paired differences. Representation summaries resample seeds alone and are conditional on the clips. The 95th percentile of the maximum absolute centered standardized bootstrap difference across 108 metrics and contrasts gave a critical value of 3.747. Intervals use the observed difference plus or minus that value times its bootstrap standard deviation. Ten seeds and sparse successes limit precision. This procedure is approximate and conditional on the bank and development protocol.
+
+E led descriptively, including 36.80\% block hits versus 28.09\% for native CPA. E versus late fine-tuning does not isolate the mechanism responsible for this gap.
+
+\hd{07 \quad Proposal coverage and action choice}
+\includegraphics[width=\linewidth]{figures/coverage.pdf}
+
+\sub{A direct accounting of every failure}
+Let $B$ indicate a successful candidate exists, $F$ indicate that one survives filtering and $S$ indicate that the selected action succeeds. Since $S\le F\le B$, the identity
+\[
+ 1-S=(1-B)+(B-F)+(F-S)
+\]
+partitions failures into proposal absence, exclusion and selection error. It applies start by start with no independence assumptions. This accounting cannot predict which actions a different proposal system would generate.
+
+The primary bank caps success at 20.31\% (52/256). The travel condition reduces that ceiling to 12.11\% on average, eliminating 40.4\% of reachable starts. CPA native used 8.1/52 opportunities on average. The capped switch used 3.4/31. E native used 15.6/52. These ratios divide mean counts. Across 256 diagnostic expert replays, 254 hit the goal. Mean reset discrepancy was 0.86 pixels in the combined position vector. The expert replay checks task alignment and is unavailable to the deployed scoring rule.
+
+\sub{Consequences for downstream performance}
+CPA with the capped switch traveled 42.74 pixels farther than its capped constant control on average (simultaneous interval $[8.18,77.30]$). Its regret was 1.35 pixels higher $[-1.60,4.31]$ and success 0.43 percentage points lower $[-1.97,1.17]$. Increased travel was the clearest observed cost of the learned gate.
+
+On 166 starts requiring at least 20 pixels of block displacement, native CPA and H1 both averaged 37.18 pixels of regret. On the other 90, CPA averaged 19.26 versus H1's 20.74, with 1.44\% versus 2.00\% joint success. These descriptive subgroups provide little support for improved action effects on larger motions.
+
+\hd{08 \quad What a better block score can hide}
+\begin{center}\includegraphics[width=.90\linewidth]{figures/examples.pdf}\end{center}
+The examples show the largest reduction and increase in terminal block XY error for frozen A, seed 4200. They illustrate failure mechanisms and are deliberately extreme. In task 101 the switch brings the block to within two pixels, but the pusher finishes far from its target. In task 8 it moves the block away from a near-goal position.
+
+Across all A runs, the capped switch increased the fraction within the block XY threshold from 36.25\% to 38.59\%. Once orientation was required, block hits changed from 28.98\% to 28.87\%. Pusher XY hits fell from 6.21\% to 2.77\%. Joint success fell by 2.89 percentage points $[-6.05,0.27]$. A lower mean block regret alone is a poor basis for transferring this planner.
+
+\sub{Recommendation for the paper}
+Retain the theoretical result about direction-specific preservation and report the visual transfer boundary. This pilot does not establish visual incumbent lock-in, causal contact identification or a CPA-specific downstream gain. Short fine-tuning can leave the original allocation intact. Orientation and pusher errors can consume any block-position gain.
+
+\textbf{Before Cube,} keep these weights fixed for one PushT comparison with a common goal-conditioned proposal set and a scorer that preserves pusher reachability, block position and orientation. Compare against native E, H1, spectral and CPA using paired fresh episodes and identical compute. Report coverage and conditional choice quality separately. Only a gain against matched encoders under the same decision rule could support attribution to CPA. No Cube training was started.
+\end{document}

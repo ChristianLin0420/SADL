@@ -191,21 +191,21 @@ def main():
             a,
             ["pusher", "block", "rotation"],
             "A    Held-out linear readout   ↑",
-            "Mean test R²",
+            "Median test R²",
         ),
         (
             b,
             ["agent_error", "block_error"],
             "B    Independent translations   ↓",
-            "Relative displacement error",
+            "Median relative error",
         ),
     ]:
         for i, (k, c) in enumerate(zip(fields, [blue, green, grey])):
             x = v.pivot(index="seed", columns="method", values=k)[METHODS]
             ax.errorbar(
                 np.arange(5) + (i - (len(fields) - 1) / 2) * 0.21,
-                x.mean(),
-                yerr=x.std(),
+                x.median(),
+                yerr=np.vstack([x.median()-x.quantile(.25), x.quantile(.75)-x.median()]),
                 fmt="o",
                 color=c,
                 capsize=3,
@@ -228,7 +228,7 @@ def main():
     save(
         f,
         "content",
-        "10 seeds, mean ±1 SD  /  256 readout test clips  /  24 paths per body  /  dotted line gives zero-motion error  /  GPU 0",
+        "10 seeds, median and IQR  /  256 readout test clips  /  24 paths per body  /  dotted line gives zero-motion error  /  GPU 0",
     )
     f, (a, b) = frame("Can CPA improve on matched visual baselines?")
     f.subplots_adjust(left=0.18, wspace=0.24)
