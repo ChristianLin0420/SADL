@@ -1,0 +1,25 @@
+........................................................                 [100%]
+=============================== warnings summary ===============================
+tests/test_mh_peira_svreg.py:196
+  /root/workspaces/agent2_mh_peira_svreg/ada_c98b584/tests/test_mh_peira_svreg.py:196: PytestUnknownMarkWarning: Unknown pytest.mark.gpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.gpu
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+56 passed, 1 deselected, 1 warning in 4.16s
+212 3.624281449837705
+GPU 0 receipts: 6 GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d
+pilot 76800 rows
+dev 153600 rows
+confirm 737280 rows
+transfer encoders 600
+controlled endpoints 4608 and tilt roots 469 verified
+OK
+                      seed   regret      hit   travel  increased  eligible  predicted
+panel    head                                                                        
+balanced constant  18131.5  0.23824  0.02946  0.24439    0.12028   2.74300   -0.04214
+         native    18131.5  0.27239  0.02246  0.27694    0.00000   2.74300    0.00000
+         switch    18131.5  0.21676  0.04297  0.24617    0.11882   2.74300   -0.03967
+natural  constant  18131.5  0.08364  0.00765  0.25414    0.11523   2.71566   -0.03763
+         native    18131.5  0.08936  0.00716  0.28327    0.00000   2.71566    0.00000
+         switch    18131.5  0.07692  0.01058  0.25686    0.11751   2.71566   -0.03392
+OK
