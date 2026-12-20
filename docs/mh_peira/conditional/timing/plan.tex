@@ -1,0 +1,160 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.85in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,graphicx,hyperref}
+\definecolor{ink}{HTML}{16324A}\definecolor{teal}{HTML}{00776B}
+\hypersetup{colorlinks,urlcolor=teal,pdftitle={Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\small\color{teal}CONDITIONAL PREDICTIVE ALIGNMENT}\rhead{\sffamily\small PUSHT TIMING PLAN \quad / \quad FOR REVIEW}
+\lfoot{\sffamily\small\color{teal}Design only \quad / \quad GPU 0 only \quad / \quad Cube on hold}\rfoot{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sub}[1]{\par{\large\bfseries\sffamily\color{teal}#1\par}}
+\newcommand{\hd}[1]{\clearpage{\LARGE\bfseries\sffamily\color{ink}#1\par}\medskip}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\tr}{\operatorname{tr}}\newcommand{\op}{\mathrm{op}}\newcommand{\norm}[1]{\lVert#1\rVert}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+
+\sub{Proposed PushT comparison \quad / \quad decision requested before training}
+\textbf{Question.} At equal exposure, does conditioning during formation protect an object direction that the same intervention cannot recover later? Can the fixed decision system exploit that difference? The paper's claim concerns incumbent competition. A stronger planner alone cannot answer either question.
+
+\sub{Why the existing comparisons cannot answer it}
+With the last switched scorer, early H1 reached 61.37\%, late CPA 56.37\%, matched late H1 56.68\% and spectral 56.25\%. The previous early H1 was active for 2,509 of 5,017 updates. CPA was fine-tuned for only 96 updates from A. Each H1 clip originally contributed seven pairs versus five after introducing pre-source history. Even equal step counts under the original cosine schedule would leave a $4.40\times$ difference in summed learning rate between the first and last 2,509 steps. Those windows overlap by one update.
+
+\includegraphics[width=\linewidth]{timing.pdf}
+{\small\color{ink}Analytical illustration only. Equal interventions on $[0,6)$ or $[6,12)$ followed by a common off period in gray. The drift changes across panels. These are mathematical examples, with no new PushT measurements.}
+
+\sub{Candidate methodological contribution}
+Treat conditioning as a limited training intervention. The proposed rule spends a fixed positive conditioning budget as early as the model can use it when competition is self-reinforcing. The theory predicts a boundary beyond which the same intervention cannot escape the incumbent basin. We test a reversal under corrective dynamics and specify when a change in representation should improve decisions. The contribution would be the connection between these results, a controlled visual intervention and evidence of persistent recovery. Priority and practical effectiveness remain open.
+
+\sub{Six steps}
+Derive the timing prediction. Verify its assumptions in controlled cases. Train a matched early/late factorial design. Freeze the decision protocol. Test representation and decision changes jointly. Report the evidence and apply the prespecified transfer rule. No model training, new GPU jobs or Cube experiments are included in this plan.
+
+\hd{1 \quad Derive the timing rule}
+\sub{General comparison principle}
+Let $q$ be the log odds of capacity assigned to the object. In a reduced model with absolutely continuous solutions, suppose
+\[
+ \dot q_i=b(t,q_i)+u_i(t),\qquad i\in\{E,L\},\qquad q_E(0)=q_L(0).
+\]
+Assume $b$ is Lipschitz in $q$ with integrable Lipschitz modulus. Define $D(t)=\int_0^t(u_E-u_L)\,ds$. Front-loading means $D(t)\ge0$ for every $t$ and $D(T)=0$. These are conditions on effective drive. Equal update counts or mask traces alone do not imply them.
+
+\textbf{Theorem.} If $b(t,\cdot)$ is nondecreasing, $q_E(T)\ge q_L(T)$. If it is nonincreasing, the conclusion reverses. With state-independent drift the final states agree. Among schedules with $0\le u\le U$ and fixed integral $B$, earliest feasible spending is optimal in the nondecreasing case.
+
+\textbf{Proof.} Let $a(t)$ be the divided difference of $b$ between the two solutions, zero at ties. Then $w=q_E-q_L$ satisfies $\dot w=aw+\dot D$. Variation of constants and integration by parts yield
+\[
+ w(T)=\int_0^T a(s)\exp\!\left(\int_s^T a(r)\,dr\right) D(s)\,ds .
+\]
+The endpoints vanish. The sign follows from monotonicity, and the inequality is strict if $aD$ has strict sign on a set of positive measure. Earliest spending has cumulative drive $\min(Ut,B)$, which dominates every feasible alternative. For a time-varying cap replace $Ut$ by its cumulative integral. This proves the rule.
+
+\sub{Perturbations and a discrete falsification test}
+If actual dynamics add errors $e_i$ with $|a|\le K$, the difference from the displayed signed integral, evaluated along the actual paths, is bounded by $\int_0^T e^{K(T-s)}|e_E-e_L|ds$ by the same integrating factor. A positive signed integral larger than this term still certifies the ordering. Without a valid error bound this remains a diagnostic.
+
+For a discrete trajectory $q_{k+1}=F_k(q_k)+v_k$, let $A_k$ be the slope of $F_k$ between the paired states, $P_j=\prod_{l=j+1}^{n-1}A_l$ and $D_j=\sum_{l=0}^j(v_{E,l}-v_{L,l})$. Iterating the difference equation and summing by parts gives $w_n=P_{n-1}D_{n-1}+\sum_{j=0}^{n-2}(P_j-P_{j+1})D_j$. When $A_k\ge1$, the weights are nonincreasing, proving the same result. For $0\le A_k\le1$ the order reverses. AdamW moments, EMA and feature drift can violate this scalar reduction.
+
+\hd{2 \quad Connect the rule to the CPA loss}
+\sub{An exact two-mode calculation}
+Let independent unit Gaussian factors $F,O$ encode incumbent and object. Consider stationary transitions $F'=\rho_f F+\xi_f$ and $O'=\rho_o O+\sqrt{a}\,U+\xi_o$ with independent unit Gaussian action $U$, and independent zero-mean Gaussian noise with variances $1-\rho_f^2$ and $1-\rho_o^2-a\ge0$. Let $z=\cos\theta F+\sin\theta O$, $x=\sin^2\theta\in(0,1)$, $d=\rho_f-\rho_o>0$, and $\rho(x)=\rho_f-dx$. Use an optimal linear predictor from $(z,U)$.
+
+The two predictors are uncorrelated unit variables. Their covariances with $z'$ are $\rho(x)$ and $\sqrt{ax}$. Hence the profiled prediction risk is $1-\rho(x)^2-ax$. The marginal variance is fixed, so a population variance floor is constant. Suppose the fixed history mask removes diagonal cross-moment amounts $r_f,r_o$ in the two factors, with zero mixed terms. For the project's symmetrized H1 energy the marginal moment is 2, so with $c=\alpha/(2+\lambda)$ the loss up to constants is
+\[
+ L=1-\rho(x)^2-ax-c\{\rho(x)-r_f(1-x)-r_o x\}.
+\]
+For gradient flow in $\theta$, $\dot x=-4x(1-x)L_x$. Writing $q=\log(x/(1-x))$, $x=\sigma(q)$, we obtain
+\[
+ \dot q=\underbrace{4[a-d(2\rho_f+c)+2d^2\sigma(q)]}_{b(q)}
+       +\underbrace{4c(r_f-r_o)}_{u(t)},\quad
+ b'(q)=8d^2\sigma(q)(1-\sigma(q))>0.
+\]
+This supplies the reinforcement condition for a shared unconditional H1 background. For the full 192-dimensional model this is a hypothesis about an occupied direction, with the other directions held fixed. A mask that suppresses the object more strongly gives negative drive. Exact zero object weight is invariant in this idealization. The result concerns small nonzero directions.
+
+\sub{A finite escape condition}
+If $0<x_*=[d(2\rho_f+c)-a]/(2d^2)<1$, $q_*=\operatorname{logit}(x_*)$ separates the two basins. Start at $q_0<q_*$. If $b(q_0)+U\le0$, even maximal allowed drive cannot cross: the constant maximal solution is stationary or decreasing and dominates all others by comparison. Otherwise the exact time to the boundary under constant maximal drive is $\int_{q_0}^{q_*}dq/(b(q)+U)$ by separation of variables. Exceed that duration to stay above the boundary after switching off. Delaying lowers $q_0$ and increases the required duration, potentially to infinity.
+
+{\small Illustration on page 1 uses $q_0=-.35$, $\rho_f=.8,\rho_o=.5,c=.1,a=.42,r_f-r_o=.3$. Then $b=.36\tanh(q/2)$ and $U=.12$. The escape time is 4.124. With the same toy parameters except $c=.003/2.1$ and $a=.3(1.3+c)$, the start drift is negative even with maximal drive. The other two panels set the drift to zero or reverse its sign as independent controls. These coefficients are illustrative, never estimates of visual training dynamics.}
+
+\hd{3 \quad When does recovery improve decisions?}
+\sub{Information ordering under an explicit channel assumption}
+Let $W$ include common context, goals, candidate commands and any incumbent information already preserved elsewhere. Let $O$ be residual object information. Suppose the only difference in the decision signals after conditioning on $W$ is
+\[
+ Z_x=\sqrt{x}O+\sqrt{1-x}\,\epsilon,\qquad \epsilon\sim N(0,I)
+\]
+with noise independent of $(O,W)$ and all potential action outcomes. For $0<x_L\le x_E\le1$, the best expected utility achievable with $Z_E,W$ is at least that with $Z_L,W$, for every bounded utility on the same finite bank.
+
+\textbf{Proof.} Simulate $\tilde Z_L=\sqrt{x_L/x_E}\,Z_E+\sqrt{1-x_L/x_E}\,\epsilon'$ with fresh independent standard Gaussian noise. Its conditional mean is $\sqrt{x_L}O$ and its noise variance is $(x_L/x_E)(1-x_E)+1-x_L/x_E=1-x_L$. The conditional joint law with the outcomes is therefore correct. A decision maker can implement any late policy by adding this noise and invoking the late policy. Maximizing over early policies establishes the result. Strict gains require a useful change in action ordering.
+
+\textbf{A strict example.} Take standard normal $O$, uninformative $W$, and two actions rewarded for choosing the correct sign of $O$. The optimal choice is the sign of $Z_x$ by the conditional Gaussian mean. In the isotropic $(O,\epsilon)$ plane the two decision normals have angle $\arccos\sqrt x$. The disagreement wedges occupy fraction $\arccos(\sqrt x)/\pi$ of the circle. Thus any strict increase in $x$ strictly improves Bayes success in this example.
+
+\sub{What can break the conclusion}
+If a simulated late signal matches its true joint distribution with $W$ and the entire outcome vector to total variation $\varepsilon$, the imitation cost is at most $\varepsilon$ for utilities in $[0,1]$ by integrating threshold events. If the fitted early head is $\delta_E$ below its Bayes optimum, its utility is at least the fitted late utility minus $\varepsilon+\delta_E$. A finite controller may have large approximation error. Readout scores cannot certify this channel condition.
+
+If the displaced incumbent is itself needed for the decision and absent from $W$, even exact object recovery can hurt. For the same mixture of two independent Gaussian factors, a task rewarded for the sign of $F$ has error $\arccos\sqrt{1-x}/\pi$, increasing with object share. This is why the plan tests pusher preservation and both small and large manipulations.
+
+\textbf{Scope.} The Gaussian channel argument is an application of Blackwell ordering. The candidate contribution is the derivation of timing, escape and decision consequences in the conditional alignment model. The scalar model and the decision-channel assumptions require separate tests. Neither is a theorem about general ViT training.
+
+
+\hd{4 \quad Matched visual training on GPU 0}
+\sub{Freeze the intervention before looking at test results}
+First validate the analytical signs, finite escape time, zero-drive limit, equal persistence, exact zero object weight, and reversal with corrective drift. Compare automatic derivatives against the profiled formula. Use two development seeds and training/validation clips only to check gradient routing, solve conditioning, mask activity, memory and resume. No visual state labels in the encoder update. If the auxiliary signal is effectively absent, record a failed feasibility check before spending the full budget.
+
+\textbf{Proposed schedule.} Use the historical single-rank architecture, 192 dimensions, eight frames at stride five, 224 px, batch 256, AdamW, weight decay .001, clipping 1, SVReg 64 and no supply or SIGReg term. All arms start from a shared 256-update prediction plus SVReg checkpoint per seed. Warm learning rate from zero to $2.5\times10^{-4}$ over the first 50 updates, hold it through both intervention windows, then decay to zero over the common tail. Use identical data and projection draws at each global step. Window 1 covers updates 257--2304, window 2 covers 2305--4352. Both have 2,048 updates. The remaining 665 steps disable all alignment. The endpoint is update 5,017. This tests persistence over a finite tail.
+
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+Arm & Window 1 & Window 2\\\midrule
+A & Base & Base\\
+Timed H1, early / late & H1 / Base & Base / H1\\
+Common H1 & H1 & H1\\
+Spectral, early / late & Spectral / H1 & H1 / Spectral\\
+CPA, early / late & CPA / H1 & H1 / CPA\\
+History control & CPA with permuted histories & H1\\\bottomrule
+\end{tabular}
+\end{center}
+Each slash denotes two arms. All nine arms retain the same base loss. H1 uses zero subtraction. Compare CPA timing on a common H1 background to isolate the timing of subtraction. The timed H1 arms separately test generic alignment timing. Historical early H1 remains a descriptive reference. For the history control, shift whole histories cyclically by one batch row while keeping the mask fixed.
+
+\sub{Match the mask and optimizer exposure}
+Use five identical post-history pairs per clip for every aligned arm, ridge .1 and proposed coefficient .003. Fit the existing maximin and mean-contrast masks once per seed from the same frozen warm-up features on 512 training clips. Use the same mask in both timings, trace cap 2 and leakage limit .10. Freeze history conventions and permutation streams. Reinitialize alignment EMA identically at each window boundary for every aligned arm. Preserve encoder, optimizer and RNG state. Log actual mask leakage, per-step effective change from H1 after clipping, mask degeneracy and signed proxy drift. Equal nominal dose does not imply equal effective drive. Keep zero masks in primary analyses. Never substitute a mask after inspecting results.
+
+\hd{5 \quad Freeze evaluation and isolate the mechanism}
+\sub{Decision system contract}
+Archive hashes of the previous simulator resets, 32-candidate generator, actions, RGB proxy targets, switches, calibration margins and inference code. Keep the native, constant, switched and protected scoring rules. The unguarded switched rule is primary. Keep the zero action, 31 moving candidates, hidden goal sequence exclusion, command features, 25-command horizon and per-head budget of 16 epochs with batch 512. Preserve the action-only and RGB comparisons. Simulator states are evaluation-only.
+
+The primary experiment fixes the fitting algorithm and data for each encoder. Refit only the prescribed scorer after freezing each encoder, with matched initialization and row order. This avoids penalizing different coordinates. Separately apply the same-seed common-H1 head with its normalization and no refitting to both CPA arms. This literal fixed-weight test measures compatibility. A coordinate rotation alone can hurt it. Never select the more favorable test as primary.
+
+Reuse the archived 576 fitting and 192 calibration starts with identical visual labels and actions. Exclude these sources from mask calibration. For the primary test, generate 512 new trajectories using the fixed recipe on sources disjoint from both recent pilots, with seeds and banks hashed before scoring. The historical test pool was previously studied. Report the archived 256 trajectories separately as replication. Resample by source episode if multiple trajectories share one. Keep all 32 candidates in the main comparison. Preserve a labeled non-idle replay and the $20$-pixel target displacement split.
+
+\sub{Measurements that could falsify lock-in}
+Record the common launch, every 512 updates in each window, both boundaries and endpoint. Using disjoint probe data, track raw and projected features, independent pusher and block translations, block rotation with pusher fixed, orientation readout, action-response discrimination, rank and physical displacement error. For rotation, fit a fixed ridge-1 readout of $(\cos\phi,\sin\phi)$ from standardized training features. On independent rendered angular sweeps, divide the Frobenius norm of chord-displacement error by that of true chord displacements, then average over sweeps. Use the same displacement convention for translations. A stationary probe scores one. Use matched observation pairs that change one factor. Include scenes with similar pusher cues but different block orientation, sharing candidate commands for the diagnostic only. Report raw and normalized sensitivities. A ratio can rise if the pusher channel deteriorates.
+
+On validation only, fork short paired CPA and H1 pulses from identical optimizer states at early and late times. Continue both under H1 with shared minibatches. Track whether an induced difference in object response grows or decays. Report the projected quantity as a proxy distinct from the theoretical $q$. Check that any effect persists in the common tail and tracks the predicted sign. If the underrepresented factor is the pusher, report that direction explicitly. Do not relabel it as block recovery.
+
+\textbf{Decision readout.} Report joint success, within-start ranking among moving candidates, block regret, physical pose hits, pusher error, orientation error, path length, paired wins and losses, idle selection and candidate coverage. Keep gate advantage distinct from encoder advantage. Compare observed outcomes with the command-only control on both displacement groups.
+
+\hd{6 \quad Inference, compute and transfer decision}
+\sub{Prespecify a falsifiable claim}
+Use ten new paired seed groups as the starting design, with two separate development seeds. Before confirmation, simulate power using paired variance, source clustering, inactive masks and a conservative high-disagreement scenario. Target 80\% power for a prespecified three-percentage-point gain. Increase seeds before unblinding if needed or label the study estimation-only. The effect size and tolerances below are proposed scientific criteria. They do not follow from the theorem.
+
+Use one crossed seed--source bootstrap with 10,000 shared draws and simultaneous intervals for the prespecified success and preservation contrasts. Report raw seed differences, paired outcome counts, leave-one-seed-out estimates and a sensitivity analysis for the small number of seeds. The unit of evidence is never a candidate or individual frame.
+
+\begin{itemize}
+\item \textbf{Timing.} Early CPA minus late CPA in endpoint switched joint success. Require an estimated gain of at least 3 pp and a simultaneous lower bound above zero. Report the interaction $(C_E-C_L)-(S_E-S_L)$ with spectral and the analogous timed-H1 difference descriptively. Require a positive interaction lower bound for a claim of uniquely stronger timing dependence.
+\item \textbf{Attribution.} Early CPA must beat early spectral, common H1 and timed early H1 under identical scoring, with positive simultaneous lower bounds. Use the shuffled-history arm to test whether correct histories matter. Require superiority to it for a history-specific claim.
+\item \textbf{Mechanism and preservation.} Prespecify reduction in held-out rotation displacement error at the endpoint versus late CPA and common H1. Require positive lower bounds for the reductions and no deterioration beyond .05 in relative pusher translation error or 3 pp in small-motion success against these controls. For a manipulation-specific claim, require a positive lower bound on success versus early spectral and common H1 for targets displaced at least 20 px. To claim prevention, require H1 to lose object response while retaining pusher response, and early CPA to attenuate that loss. To claim rescue, show the deficit before the late intervention and a subsequent reversal versus H1.
+\end{itemize}
+If gains occur only on idle choices, only with retrained heads or only at the end of an active window, narrow the claim accordingly. An imprecise interval is inconclusive. Stop after this comparison for review, including negative outcomes. No automatic Cube launch.
+
+\sub{Resources and outputs}
+Mask CUDA to physical GPU 0, verify its UUID before every job, and check disk and checkpoints before launch. The historical GPU 0 H1 run took a median 33.7 minutes. Ninety unshared runs would be about 51 GPU-hours at that rate before diagnostics and decision fitting. Reuse only byte-identical shared prefixes. Benchmark the new path in the pilot. Deliver training curves, signed response and dose plots, geometry and action-ranking audits, paired intervals, failure cases, raw hashes, replay code and proofs.
+
+\hd{Research positioning and local evidence}
+\sub{Connections and limits}
+\textbf{Predictive alignment.} \href{https://arxiv.org/abs/2605.17671}{Arbel, Terver and Ponce, PEIRA} motivate the explicit trace objective. Their stable-equilibrium result concerns their objective. Our calculation profiles a scalar action predictor under fixed marginal variance. It does not import their theorem for the combined neural network.
+
+\textbf{Visual content and geometry.} \href{https://arxiv.org/abs/2611.35007}{Ren et al., The Content-Geometry Tradeoff in World Models} motivate separate measurements of object content and latent geometry. \href{https://arxiv.org/abs/2611.21596}{Sun et al., SADL} motivate checking the encoder and projector separately. The visual setting follows the action-conditioned tradition of \href{https://arxiv.org/abs/2603.19312}{LeWorldModel}.
+
+\textbf{Timing.} \href{https://arxiv.org/abs/1711.08856}{Achille, Rovere and Soatto, Critical Learning Periods in Deep Neural Networks} show why temporal placement of an intervention is a meaningful hypothesis. Our proposed test adds a signed comparison and finite escape threshold for a particular conditional predictive model. Novelty requires further literature and reviewer scrutiny.
+
+\textbf{Decision sufficiency.} \href{https://arxiv.org/abs/1402.4884}{van Rooyen and Williamson, Le Cam meets LeCun} develops a decision-theoretic view of feature quality. \href{https://arxiv.org/abs/2011.03506}{Grimm et al., The Value Equivalence Principle} motivate judging learned models by the decisions they support. The single-bank channel argument in this plan is a specialization of established statistical experiment comparison.
+
+\sub{Provenance}
+{\raggedright Local planning base \texttt{91ea5cc} on \texttt{codex/mh-peira-svreg}. The relevant files are under \texttt{docs/mh\_peira/conditional/decision/} for the prior outcomes and protocol, \texttt{experiments/cpa\_pusht/train.py} for masks and late fine-tuning, and \texttt{experiments/cpa\_decision/fit.py} for the downstream system. The historical schedule is in \texttt{src/protocol.py} and \texttt{experiments/pusht/run.py}. The GPU runtime estimate uses \texttt{docs/mh\_peira/gate2a4/training.json}.\par}
+
+The included Python script integrates three deterministic ODEs and asserts the expected terminal order. Run \texttt{python timing.py} and \texttt{pdflatex plan.tex} from this folder. No weights, visual dataset, remote server or accelerator are required. This is a plan for review. The introductory empirical results come from existing archives.
+\end{document}
