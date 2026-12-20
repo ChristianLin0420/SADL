@@ -1,0 +1,170 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.85in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,graphicx,hyperref}
+\definecolor{ink}{HTML}{16324A}\definecolor{teal}{HTML}{00776B}
+\hypersetup{colorlinks,urlcolor=teal,pdftitle={Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\small\color{teal}CONDITIONAL PREDICTIVE ALIGNMENT}\rhead{\sffamily\small PUSHT DECISIONS \quad / \quad FOR REVIEW}
+\lfoot{\sffamily\small\color{teal}Base 5cbb07e \quad / \quad GPU 0 \quad / \quad Cube on hold}\rfoot{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sub}[1]{\par{\large\bfseries\sffamily\color{teal}#1\par}}
+\newcommand{\hd}[1]{\clearpage{\LARGE\bfseries\sffamily\color{ink}#1\par}\medskip}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\tr}{\operatorname{tr}}\newcommand{\op}{\mathrm{op}}\newcommand{\norm}[1]{\lVert#1\rVert}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+
+\sub{PushT decision sufficiency \quad / \quad six-step visual review}
+\textbf{Hold Cube for review.} The strongest improvement came from giving every model better actions to choose from and training a predictor of joint success. On the CPA encoder, success increased from 25.23\% with native scoring to 56.37\% with the learned switch on the same proposals. Matched H1 scored 56.68\%, spectral 56.25\% and early H1 61.37\%. The experiment supports a shared decision improvement. It leaves the CPA-specific visual recovery claim unconfirmed.
+
+\includegraphics[width=\linewidth]{figures/performance.pdf}
+
+\sub{Why this matters for incumbent lock-in}
+A predictive representation may favor one easily predictable factor and discard another. A downstream predictor may also overlook information that survives in the representation. These explanations imply different interventions. We held the visual encoders fixed and varied what the decision system could do with their representations. This tests predictive underuse. It cannot demonstrate that a new representation was learned during this round.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+CPA comparison & Reference & New & Difference (pp)\\\midrule
+Proposal availability, oracle &17.58\%&91.02\%&+73.44\\
+Random to goal proposals, native &2.38\%&25.23\%&+22.85\\
+Native to switched, same bank &25.23\%&56.37\%&+31.13\\
+Constant to switched, same experts &49.53\%&56.37\%&+6.84\\
+H1 to CPA, switched &56.68\%&56.37\%&$-0.31$\\\bottomrule
+\end{tabular}
+\end{center}
+Rows answer different questions. The first is a shared ceiling. The gate comparison is nested inside the controller comparison. Only the final row isolates the encoder change against H1. Results use 256 new simulator trajectories and ten seeds. The source pool has been studied previously. All decisions are open-loop over 25 commands.
+
+\hd{01 \quad How much did proposals change?}
+\sub{Shared starts, common interventions}
+We excluded every episode in the previous visual pilot. The earlier project had already used the full 1,869-episode PushT test pool. We therefore sampled new trajectories from previously studied source episodes. The benchmark has prior exposure. New fitting and calibration sources come from the historical training partition. The original encoders can have seen these training sources. Each episode supplies one new start and goal.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Split & Starts & Sequences per start & Simulator outcomes\\\midrule
+Decision-head training &576&32&18,432\\
+Independent rule calibration &192&32&6,144\\
+Test, directed proposals &256&32&8,192\\
+Test, random proposals &256&32&8,192\\\midrule
+Total distinct starts &1,024&&40,960\\\bottomrule
+\end{tabular}
+\end{center}
+
+From a centered clip, we perturb the initial pusher position independently by up to four pixels per axis, execute ten logged commands and reset to a common stored configuration. We render the goal by executing 25 withheld commands from this reset. Each candidate uses the same reset procedure, including pusher velocity. We verify identical starting observations within tolerance. The hidden sequence never appears in either bank. Reset reconstructs the simulator from its observable state, so this intervention need not reproduce unobserved momentum from the original demonstration.
+
+\sub{Equal budget, different information}
+Both banks contain a zero command sequence. Random adds 31 sequences from a training donor pool. Directed adds 15 two-segment waypoint paths, including a direct path, and 16 training donor paths adjusted toward the visible pusher endpoint. The intermediate waypoints use the visible block centroid plus random offsets. We used a fixed approximate 41 pixels per summed unit of relative action, estimated on prior training data, and clipped commands to $[-1,1]$. All encoders see identical candidates. Goals enter proposals through hand-designed color measurements.
+
+\textbf{Availability.} The random bank contained a success for 45/256 starts. The directed bank did so for 233/256. It gained 190 reachable starts and lost two. The estimated difference was $+73.44$ percentage points, simultaneous interval $[62.37,84.51]$. On directed proposals, 96.94\% of candidate endpoints met the pusher-only threshold versus 1.59\% on random proposals. Actual joint hits were 26.66\% and 0.68\% of all candidates respectively.
+
+\textbf{Interpretation.} This substantial prior knowledge makes the task easier. The action sequence itself carries information about the visual goal. An action-only model is therefore a necessary control. The performance difference from earlier pilots also reflects changed starts, rendering and supervision. All reported treatment comparisons use this experiment's paired replay.
+
+\hd{02 \quad What information reaches the scorer?}
+\sub{Frozen inputs and native reference}
+A is prediction plus SVReg. E is the historical early-only H1 model. H1, spectral and CPA were previously fine-tuned from the same A checkpoints for 96 matched updates. No image encoder or native JEPA predictor changed in this study. Native ranking uses three context latents and all five commands in each chunk, rolls forward five steps and minimizes full latent distance to the goal.
+
+\sub{Joint visual supervision}
+For each training candidate, RGB masks track the blue pusher and blue-gray block. Block pose uses the visible centroid and the argument of the third radial moment $\sum_i r_i\norm{r_i}^2$, where $r_i$ are centered mask coordinates. The centroid and the simulator's block origin can differ as the block rotates. This is a task-specific measurement model. No simulator state was supplied to the scoring networks or the rule selection test.
+
+We use separate proxy labels for pusher proximity, block pose proximity and joint success. The proxy copies the environment thresholds using these visual coordinates. Actual joint success requires $\sqrt{d_p^2+d_b^2}<20$ pixels and wrapped angle error below $\pi/9$. A block hit requires $d_b<20$ and the same angle threshold. The switch predicts whether the visible block centroid moves more than five pixels. That event is distinct from contact. RGB joint labels disagree with measured outcomes on 3.90\% of training candidates, 4.44\% of calibration candidates and 3.94\% of test directed candidates.
+
+\sub{A controlled comparison}
+Inputs include the ten context commands, all 25 proposed commands, cumulative commands at five boundaries, the source latent, goal minus source and source minus previous latent. Standardization uses fitting rows alone. A two-layer SiLU network (128, 96) supplies seven logits. Two experts predict the three success events conditional on motion or no motion. One gate predicts motion. Binary cross entropy trains the observed expert plus the gate. Each network uses 16 epochs, 512 rows per batch, AdamW at .002 and decay .01. All 70 fits use the same budget. Controls vary in input dimension.
+
+The learned rule ranks by $(1-\hat g)\hat p_0+\hat g\hat p_1$ for joint hits. Constant replaces $\hat g$ with the fitting motion fraction, holding both experts fixed. The protected variant can retain native selection after a paired calibration test. The actions control drops visual inputs. The RGB control replaces latent features with measured color features. It has source and goal but no visual velocity. These controls use the directed bank.
+
+\sub{How uncertainty was measured}
+We resampled paired seed and common task indices independently with replacement 10,000 times. Each draw uses the outer product of the two weight vectors for every contrast. The 95th percentile of the maximum absolute centered standardized difference over 229 contrasts was 3.855. Intervals use that multiplier times the bootstrap standard deviation. They are approximate with ten seeds, and conditional on this design, shared training sample and bank-generation procedure.
+
+\hd{03 \quad What survives matched controls?}
+\includegraphics[width=\linewidth]{figures/effects.pdf}
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+&Random & \multicolumn{4}{c}{Goal-directed bank} & Reachable\\
+Encoder &Native & Native & Constant & Switch & Protected & used by switch\\\midrule
+A &2.89&28.71&48.87&55.35&55.16&60.82\\
+E &4.38&35.39&55.66&61.37&59.49&67.42\\
+H1 &1.99&27.42&50.23&56.68&56.72&62.27\\
+Spectral &2.34&26.80&48.48&56.25&56.05&61.80\\
+CPA &2.38&25.23&49.53&56.37&56.52&61.93\\
+Actions only &--&--&--&52.50&--&57.68\\
+RGB cues &--&--&--&58.05&--&63.78\\\bottomrule
+\end{tabular}
+\end{center}
+Entries are percentages. The last column divides switched hits by the 233 reachable starts. It is descriptive. Native versus switch also changes the supervision, action features and prediction horizon of the scoring model. Constant versus switch is the cleaner gate intervention.
+
+\sub{Shared improvement and encoder attribution}
+CPA switch minus native was $+31.13$ pp $[21.30,40.96]$. CPA switch minus constant was $+6.84$ pp $[1.86,11.81]$. All five matched switch-minus-constant intervals excluded zero. CPA switch minus H1 was $-0.31$ pp $[-5.08,4.46]$, and versus spectral was $+0.12$ pp $[-4.41,4.65]$. E had the largest switched mean. Its history differs, and the CPA minus E interval includes zero.
+
+The same scorer with commands alone reached 52.50\%. The CPA advantage was $+3.87$ pp $[-4.77,12.51]$. Relative to the RGB control CPA scored $-1.68$ pp $[-9.53,6.17]$. We cannot establish an incremental representation benefit from these comparisons. Intervals containing zero do not establish equivalence.
+
+\hd{04 \quad Does the guard preserve native successes?}
+\includegraphics[width=\linewidth]{figures/preservation.pdf}
+
+\sub{Paired rule selection}
+We evaluated four fixed switch-score margins against native on 192 held-out training-pool starts per encoder. We required an exact one-sided paired test at $.05/200$ on visual successes. The passing margin with the largest observed net gain was used. If none passed, the decision stayed native. Forty-nine of 50 encoders had a passing margin. One E model stayed native. For CPA, six seeds selected zero margin and four selected .05. All three earlier zero-CPA-mask seeds reproduced H1 feature-dependent decision scores exactly.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+CPA rule & Success & Wins & Losses & Block regret & Path\\
+& \% of starts & pp & pp & px & px\\\midrule
+Native &25.23&--&--&38.58&209.98\\
+Constant &49.53&32.38&8.09&21.99&182.48\\
+Switch &56.37&37.50&6.37&21.74&214.36\\
+Protected &56.52&37.19&5.90&21.63&213.93\\\bottomrule
+\end{tabular}
+\end{center}
+
+Wins and losses record paired changes against native over all starts. Block regret is block position error minus the bank minimum. The path is cumulative pusher travel. The guard improved on native by 31.29 pp $[21.63,40.95]$. It changed 93.0\% of native decisions. Its small $+0.16$ pp difference from unguarded switching is descriptive. It still spoiled 5.90\% of all starts, or about 23.4\% of the native successes. E's protected rule lost 1.88 pp versus its switch.
+
+The proof concerns expected proxy gain under sampling assumptions. A per-start guarantee would need a stronger uniform error certificate. For CPA, proxy disagreement on the selected switched actions was 4.65\%. Calibration alone cannot rule out physical losses after selection.
+
+\hd{05 \quad What did the gate actually learn?}
+\includegraphics[width=\linewidth]{figures/idle.pdf}
+
+\sub{A consequential idle alternative}
+The zero sequence failed on every test start. The CPA constant gate selected it 13.01\% of the time and the switch 0.98\%. Of the original 6.84 pp gain, 5.27 pp came from starts where the constant rule selected zero. This is a decomposition by the reference decision. It does not establish that removing the idle sequence would recover exactly that amount.
+
+A separate post-hoc replay drops idle from both rankings while retaining every fitted score. Among the 31 remaining candidates CPA constant reached 54.06\% and switch reached 56.72\%. The remaining 2.66 pp gap is descriptive. All 233 reachable starts remained reachable. We retain the original bank for primary inference.
+
+\sub{Motion discrimination, ranking and travel}
+CPA's gate achieved pooled AUC .855 for physical block displacement over five pixels and .875 for any contact. With idle removed it achieved mean within-start motion AUC .829 on the 156 starts containing both labels. AUC is pairwise discrimination. These measurements do not identify the causal role of contact.
+
+The CPA switch reduced joint Brier error from .155 to .148 and increased mean within-start success-ranking AUC from .761 to .794. Native ranking AUC was .569. Ranking AUC excludes starts with no positive or no negative candidate. The mean maximum absolute score error against realized hits across each bank remained .837. Thus the empirical results do not support a small uniform error assumption.
+
+Compared with constant, CPA switch reduced pusher error by 15.82 pixels $[-26.86,-4.78]$ but added 31.88 pixels of travel $[10.42,53.34]$. Its block pose hit gain was 1.45 pp $[-3.18,6.07]$. Much of the benefit is consistent with avoiding pusher failures. The evidence for improved manipulation conditional on moving remains weaker.
+
+\hd{06 \quad Does CPA recover object-specific utility?}
+\includegraphics[width=\linewidth]{figures/motion.pdf}
+
+\sub{Larger manipulation demands}
+We split starts by the required displacement of the block's simulator position. On the 155 larger displacements, the CPA switch solved 49.2\%, versus 49.9\% with H1, 50.2\% with spectral and 50.5\% with commands alone. On 101 smaller displacements CPA solved 67.4\%, with actions alone at 55.5\%. The coverage ceilings were similar. These descriptive subsets suggest greater difficulty ranking actions when the block must move substantially. The subgroup results do not establish a causal interaction.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Switched & Block hit & Block regret & Pusher error & Angle error & Travel\\
+& \% & px & px & rad & px\\\midrule
+A &56.5&21.76&5.77&.240&212.48\\
+E &62.2&19.18&4.48&.215&214.70\\
+H1 &57.7&22.22&5.16&.238&212.03\\
+Spectral &57.2&21.64&5.05&.239&211.92\\
+CPA &57.4&21.74&5.12&.239&214.36\\\bottomrule
+\end{tabular}
+\end{center}
+CPA reduced block regret by 16.84 pixels versus native $[-24.07,-9.61]$. Its block hit rate increased by 26.52 pp $[16.99,36.06]$. Relative to H1, the switched block hit difference was $-0.23$ pp $[-5.06,4.59]$. Against spectral it was $+0.23$ pp $[-4.39,4.86]$.
+
+\sub{Transfer decision}
+The specified criterion requires positive simultaneous success differences over both matched references and nonnegative observed block hit differences. Neither success comparison clears it, and block hits trail H1 slightly. Better shared proposals and predictive supervision materially improve this task. They do not establish that CPA breaks visual incumbent lock-in. Cube remains on hold.
+
+\hd{07 \quad Paired outcomes behind the averages}
+\includegraphics[width=\linewidth]{figures/cases.pdf}
+
+Both rows compare H1 and CPA using exactly the same bank and switched decision rule at seed 4201. The start and goal are recorded simulator frames. The green marker is incidental to rendering. The actual target is the second frame. The right panels draw the selected terminal state with the desired pose outlined. We selected one win and one loss nearest the median target displacement within the corresponding disagreement group.
+
+Over 2,560 paired seed--task decisions, CPA converted 161 H1 failures into successes and lost 169 H1 successes. The two policies agreed on the binary outcome in 2,230 cases. Seeds 4200, 4207 and 4208 reproduced H1 exactly. On the seven active seeds, three had higher CPA success and four had lower success. Training-seed variation and shared starts preclude treating the 2,560 rows as independent trials.
+
+\sub{Implication for the manuscript}
+Use this result as evidence that a change in how a world model scores actions can improve downstream control even when its encoder is frozen. The direct test of encoder-specific recovery remains inconclusive. The shared color-based proposal mechanism, the strong action-only result and the weaker gains on larger manipulations all constrain the interpretation.
+
+For the paper, the decisive comparison would intervene on representation learning under the same decision system in a setting with independently verified pre-existing loss of object information. A new scoring refinement alone would not answer that question. This review ends before further training.
+
+\input{proofs.tex}
+\end{document}
