@@ -24,7 +24,7 @@ def fixed(weights, test, z):
         ((x - weights["mu"]) / weights["sd"]).clamp(-6, 6).reshape(-1, x.shape[-1])
     ).sigmoid()
     return (
-        ((1 - o[:, 6]) * o[:, 0] + o[:, 6] * o[:, 3]).reshape(len(z), 64).cpu().numpy()
+        ((1 - o[:, 6]) * o[:, 0] + o[:, 6] * o[:, 3]).reshape(len(x), -1).cpu().numpy()
     )
 
 
@@ -78,6 +78,26 @@ def make(s, k, inputs, net=None):
             data["fixed"] = fixed(h, test, z[768:])
             if k == "HC":
                 np.testing.assert_allclose(data["fixed"], score[:, :, 0], atol=2e-6)
+    paired = R / "paired.npz"
+    assert sha(paired) == read(D / "paired.json")["sha"]
+    stimuli = dict(np.load(paired))
+    if net is not None or k == "actions":
+        code = (
+            extract(net, stimuli["frames"].reshape(-1, 8, 224, 224, 3)).reshape(
+                -1, 4, 192
+            )
+            if net is not None
+            else None
+        )
+        out = fixed(w, stimuli, code)
+        diff = out[::2] - out[1::2]
+        ix = out.argmax(1)
+        audit.update(
+            paired_rms=float(np.sqrt((diff**2).mean())),
+            paired_change=float(np.mean(ix[::2] != ix[1::2])),
+            paired_success=float(stimuli["target"][np.arange(48), ix].mean()),
+        )
+        data["paired"] = out
     return dict(cal=cal, score=score, **data), dict(**audit, loss=loss), w
 
 
