@@ -142,7 +142,12 @@ def main():
     b = init("train")
     bank = prepare(b)
     for s in SEEDS:
-        train(s, b, bank)
+        if s >= 7406 and (D / "second_gpu.json").exists():
+            while not (D / f"device_{s}.json").exists():
+                time.sleep(30)
+            assert all(verify(s, k) for k in PAIR)
+        else:
+            train(s, b, bank)
     print("all visual endpoints validated", flush=True)
 
 

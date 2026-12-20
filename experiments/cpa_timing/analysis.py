@@ -254,6 +254,12 @@ def main():
     assert {x["physical_gpu"] for x in gpu} == {0} and len(
         {x["cuda_uuid"] for x in gpu}
     ) == 1
+    if (D / "second_gpu.json").exists():
+        other = read("second_gpu.json")
+        assert other["physical_gpu"] == 1 and other["cuda_uuid"] != gpu[0]["cuda_uuid"]
+        assert all(other[k] == gpu[0][k] for k in ("device", "torch", "python"))
+        for s in range(7406, 7410):
+            assert read(f"device_{s}.json")["cuda_uuid"] == other["cuda_uuid"]
     observations()
     infer(*replay())
 
