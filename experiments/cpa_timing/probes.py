@@ -105,10 +105,14 @@ def measure(r, bank, pulse=False):
 
         v = valz[n]
         p = pred(v)
+        train_spread = float(np.linalg.norm(z.std(0)))
+        val_spread = float(np.linalg.norm(v.std(0)))
         a = np.linalg.eigvalsh(np.cov(v.T)).clip(1e-15)
         a /= a.sum()
         d = dict(
-            rank=float(np.exp(-(a * np.log(a)).sum())),
+            rank=float(np.exp(-(a * np.log(a)).sum())) if val_spread > 0 else 0.0,
+            train_spread=train_spread,
+            val_spread=val_spread,
             r2=(1 - ((p - vy) ** 2).sum(0) / ((vy - vy.mean(0)) ** 2).sum(0)).tolist(),
         )
         jump = lambda y: np.linalg.norm(
@@ -136,7 +140,7 @@ def measure(r, bank, pulse=False):
                     np.linalg.norm(err, axis=(1, 2)) / np.linalg.norm(true, axis=(1, 2))
                 ).tolist(),
                 raw=float(raw),
-                normalized=float(raw / np.linalg.norm(z.std(0))),
+                normalized=float(raw / train_spread) if train_spread > 0 else None,
                 profile=disp.mean(0).tolist(),
             )
         row[key] = d
