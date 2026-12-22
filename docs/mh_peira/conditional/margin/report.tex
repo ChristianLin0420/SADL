@@ -1,0 +1,135 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.79in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,graphicx,hyperref}
+\definecolor{ink}{HTML}{143147}\definecolor{teal}{HTML}{00776C}
+\hypersetup{colorlinks,urlcolor=teal,pdftitle={Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\small\color{teal}CPA \quad / \quad DECISION MARGINS}\rhead{\sffamily\small PUSHT \quad / \quad 59c9f17}
+\lfoot{\sffamily\small\color{teal}Development evidence \quad / \quad Projection experiment}\rfoot{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sub}[1]{\par{\large\bfseries\sffamily\color{teal}#1\par}}
+\newcommand{\hd}[1]{\clearpage{\LARGE\bfseries\sffamily\color{ink}#1\par}\medskip}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\refdir}{https://github.com/ChristianLin0420/SADL/blob/59c9f1753d41361d9ad2aae945fa48a91eac837d}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+\sub{PushT development study \quad / \quad Hold Cube}
+Can a latent world model learn to use object pose without giving up its pusher skill? We tested a protected change to its visual projection while holding the action scorer fixed. The update preserved the specified coordinates and reduced both training objectives. We could not establish recovery of object information or a reliable improvement in physical decisions.
+
+\begin{center}\includegraphics[width=.99\linewidth]{evidence.pdf}\end{center}
+{\small A uses the same corrected paired scenes and 32 commands throughout. Original B uses a scorer trained only on natural histories. The pooled scorer also sees paired interventions. B shows paired bootstrap estimates on natural starts. Thick intervals are pointwise 95\%, thin intervals adjust for 20 planned comparisons. Four reused model seeds limit precision.}
+
+\sub{The largest gain came from the decision system}
+With the exact same incumbent encoder B and corrected frames, changing the head training protocol raised matched success from 19.24\% to 42.14\% ($+22.90$ percentage points, pointwise 95\% interval $[18.12,27.54]$). This comparison changes the data distribution, label set, and number of optimizer steps. It demonstrates that the frozen representation supports substantially better choices. It cannot attribute the change to any single ingredient. Natural success moved from 53.71\% to 52.93\%.
+
+Adding protected CPA to pooled B gave 42.29\% matched and 53.71\% natural success. Ordinary action alignment gave 42.43\% and 52.73\%. On natural starts CPA gained eight outcomes and lost three against ordinary alignment across 512 seed--start pairs. The net gain of five amounts to 0.98 points. These pairs share starts and seeds.
+
+\sub{Interpretation for the paper}
+We have evidence of predictive underuse and a way to diagnose it. No seed met the original selective-loss criterion. A successful recovery claim needs a decision-relevant distinction that was acquired, then lost, then specifically restored. We did not observe that sequence. The training guarantee below concerns the observed risks. Changing physical dynamics exposed a further failure of transfer.
+
+\hd{1 \quad Distinguish three failure mechanisms}
+\sub{Representation, prediction and decision}
+Fix a goal, a common finite bank of command sequences and the history available at deployment. Let $U_{ia}\in[0,1]$ denote expected utility under command intervention $a$ in state $i$. Two states $i=0,1$ have equal probability. Write $V^*=\tfrac12\sum_i\max_a U_{ia}$ and
+\[
+ G=V^*-\max_a (U_{0a}+U_{1a})/2.
+\]
+If the complete decision input aliases the states, every randomized selector has the same distribution in both rows. Its value is a convex combination of column means. The best column attains the maximum. Thus $G$ is the exact minimum regret under aliasing. Equality to zero requires a common maximizer since every row deficit is nonnegative.
+
+For $U=I_2$, an aliased representation incurs at least $1/2$ regret. Giving the encoder a perfectly decodable state bit but discarding it in prediction produces the same loss. Finally a predictor can output $U$ exactly while a decision rule selects its minimum, losing one. Even a nonzero mixed difference does not imply a need to condition. Rows $(1,0)$ and $(1,1/2)$ share a maximizer. A linear probe alone cannot distinguish these explanations.
+
+\sub{2 \quad Identify only what interventions support}
+With consistent resets, randomized or exhaustive branching, no unobserved assignment bias, and positive coverage, conditional branch means identify $U_{ia}$. In deterministic simulation each observed cell suffices for that cell. For stochastic rollouts the plug-in maximum can be biased. For a linear response $\mu_i(a)=b_i+M_i f(a)$, centered observations obey $Y_i=M_i X$, with $X$ the centered command features in columns. Hence $Y_iX^\dagger=M_iXX^\dagger$ identifies exactly the restriction to the excited span. Any matrix annihilating $X$ is invisible. Taking row differences identifies $(M_0-M_1)$ there under shared commands. Additive state and common command effects vanish under double differencing. Other state-dependent effects, including contact-driven pusher motion, can remain.
+
+The mean numerical rank of the centered 60-dimensional training command design was 19.88 of 31 possible. The paired evaluation has 16 of 256 blocks with disjoint nonempty success sets. Thus a fully pose-blind policy must sacrifice at least $16/(2\cdot256)=3.125$ points relative to the paired oracle. This establishes a decision need on those blocks. It does not establish aliasing in B.
+
+\sub{Utility transfer has a scope condition}
+Suppose $U_g(i,a)=b_g(i)+\langle w_g,\mu_i(a)\rangle+r_g(i,a)$ with $\|w_g\|\le B$ and $|r_g|\le\eta$. If every predicted pairwise feature difference has dual-norm error $\le\epsilon$, the greedy regret using this linear prediction is $\le B\epsilon+2\eta$. Subtract the chosen action from the true optimum, insert the predicted difference (nonpositive), apply duality and bound the two residuals. A second scorer requires its own discrepancy term. A threshold success event generally needs event probabilities. The experiment specializes to one such event and makes no generalization claim outside its support.
+
+\sub{A measurable test for any proposed escape}
+On the same information set, let a pose-blind incumbent have conditional regret exactly $G$. If a deployment rule satisfies a uniform score-difference error bound below $G$ on that block, then its value strictly exceeds the best blind value, by subtracting the two regret bounds. In the binary conflict case, regret below $1/2$ forces both decisions to succeed. An alternative certificate on a labeled block is a robust success floor strictly greater than $V^*-G$. A change of command alone supplies neither condition.
+
+\hd{3 \quad Turn the decomposition into a loss}
+\sub{Selection and assignment are separately observable}
+For any pair $p=(a,b)$ of selected commands set $V(p)=(U_{0a}+U_{1b})/2$ and $H(p)=\max(V(a,b),V(b,a))$. Under an equal-row coupling preserving the two chosen commands, the feasible allocations are mixtures of the two permutations. If the commands coincide there is only one. Linearity makes $H$ the exact best reassignment. Therefore
+\[
+ V^*-V(p)=\underbrace{V^*-H(p)}_{c_s(p)}+\underbrace{H(p)-V(p)}_{c_a(p)}.
+\]
+Both terms are nonnegative. For general row weights the same identity holds using the optimum over all couplings with the selected command marginal. The two-permutation computation requires equal pair weights. In training, $U$ is a deterministic binary visual proxy. In evaluation, $U$ is the physical binary outcome. We never feed simulator utility to the optimizer.
+
+\sub{A margin bound on the score used for selection}
+For binary utility, each component $c$ takes values in $\{0,1/2,1\}$. Define pair score $Q(a,b)=(S_{0a}+S_{1b})/2$. Independent row-wise greedy choices maximize $Q$. At each threshold $t\in\{1/2,1\}$ define
+\[
+ d_{c,t}=\max_{p:c(p)\ge t}Q(p)-\max_{p:c(p)<t}Q(p),
+ \qquad R_c(S)=\frac{\sum_t\log(1+\exp(d_{c,t}/\tau))}{2\log 2}.
+\]
+An empty bad set has maximum $-\infty$. The good set contains an optimal pair. If a greedy pair incurs $c\ge t$, its score is at least every good score, so $d_{c,t}\ge0$. Summing the two indicators reconstructs $2c$. Each softplus term divided by $\log 2$ majorizes its indicator for $\tau>0$. Thus $c\le R_c$ for that utility table. A smaller upper bound can accompany worse greedy choices. For example a correct row with margin $0.01$ can become wrong by $0.01$ while a second row moves from a large wrong gap to a small wrong gap, lowering the mean softplus.
+
+\sub{A sharper finite-bank guarantee}
+If every single score changes by at most $r$, each pair score changes by at most $r$. The perturbed cost is bounded by $\frac12\sum_t\mathbf1[d_{c,t}\ge-2r]$. For arbitrary bounded utilities and independent box perturbations, define $A_i(r)=\{a:S_{ia}\ge\max_b S_{ib}-2r\}$. The exact worst-case success under adverse ties is $\tfrac12\sum_i\min_{a\in A_i(r)} U_{ia}$. Necessity follows from the gap. Sufficiency follows by raising the target by $r$ and lowering every competitor by $r$ independently in each row. This sharper result was added after training. Both certificates require known utilities or valid bounds on them. Neither certifies unseen scenes from fitting loss.
+
+\sub{When a visual label can support a physical claim}
+For proxy utility $\widetilde U$ with a uniform cell error at most $\delta$, physical regret is at most proxy regret plus $2\delta$. Both the oracle value and the value of the fixed choice shift by at most $\delta$, by averaging and maximizing. A low average disagreement rate gives no such uniform guarantee. A single mislabeled top candidate can cost all utility in a row. This is why the final comparison executes the selected commands or indexes their archived physical outcomes.
+
+\hd{4 \quad What the update can guarantee}
+\sub{A protected image projection}
+For frozen image embedding $z$ and standardized preprojection feature $h$, set $z'=z+D W^\top h$ with positive diagonal training scale $D$, and restrict the first 16 columns of $W$ to zero. The output dimension stays 192. The first 16 coordinates had been trained to carry the pusher cue. Their equality is exact for every input, including unseen ones. This implies equality for any fixed predictor that uses only those coordinates. It implies no guarantee for a scorer that also reads the other 176. If two images have identical $z$ and $h$, every such update preserves their alias. A residual fed only by $z$ cannot split a collision in $z$. Conversely, if $h$ differs, an allowed rank-one update can separate the pair by mapping their difference into an unprotected coordinate. That alone need not improve utility.
+
+\sub{Projected common descent and its obstruction}
+Write $E=S-Y$ for success-probability error and $Q_A$ for centering over actions. The anchor $L_0$ is mean squared error plus mean squared $EQ_A$, on all training rows. The two objectives are $L_j=L_0+0.1\,\mathbb E R_j$ for selection and assignment on paired blocks. Let $g_j$ be their parameter gradients projected to the allowed subspace. Take $g$ of minimum norm on the segment between them. For $d=g_1-g_2$, the coefficient of $g_1$ is $\mathrm{clip}_{[0,1]}(-g_2^\top d/\|d\|^2)$, using either endpoint when $d=0$.
+
+For each $j$, differentiating $\|g+t(g_j-g)\|^2$ from the right at zero gives $g_j^\top g\ge\|g\|^2$. For $g\ne0$, direction $-g/\|g\|$ therefore decreases both to first order at differentiable points. If $g=0$, a convex combination of projected gradients is zero. Any feasible direction strictly decreasing both would make that same combination negative, a contradiction. This is the standard minimum-norm argument for multiple-gradient descent.
+
+If each gradient is $L$-Lipschitz along a step of length $a$, integration gives decrease at least $a\|g\|-La^2/2$. For $a\le1.9\|g\|/L$ this implies the implemented $0.05a\|g\|$ decrease. Score ties, clipping and maxima can break smoothness. We require the finite decrease on both full training objectives and strict improvement, halve the trial length up to 16 attempts and otherwise stop. The acceptance inequality remains true at a kink. A rejected step proves no impossibility. The guarantee applies to augmented objectives, not their individual components, generalization or hard event success.
+
+\sub{Audit of the original frozen scorer}
+A temporary length-0.001 trial reduced both unanchored proxy losses on all four parents. Common projected norms ranged from 0.274 to 0.375. The initial model stayed unchanged. The original scorer's physical selection and assignment losses were 48.78 and 4.64 points. At score radius .01, the component certificate guaranteed 10.45\% mean success, and the sharp box formula gave 13.04\%. This provided a limited testable signal for one study.
+
+\sub{Relation to previous work}
+The proof uses \href{https://www.numdam.org/item/CRMATH_2012__350_5-6_313_0/}{multiple-gradient descent}. The \href{https://arxiv.org/abs/2611.28350}{Fork-JEPA} and \href{https://arxiv.org/abs/2609.24749}{D-JEPA} comparisons motivate the first-difference and direct-ranking controls. We make no priority claim for ranking, projection or minimum-norm descent. Our test concerns how the pair regret split behaves when both parts update a shared protected image projection.
+
+\hd{5 \quad Controlled visual study on two GPUs}
+\sub{What changed in the scorer}
+We pooled 576 natural training episodes and 256 corrected matched blocks of two poses. All 32 candidates per row have image-derived targets. A switched MLP predicts joint and object success for two motion regimes and the motion probability. Its deployed score mixes the two joint probabilities. The earlier scorer also predicted a pusher event and trained only on natural histories. We changed both supervision and exposure when pooling. Each encoder gets one pooled fit per seed over 16 epochs. Calibration, physical truth and validation images never enter training statistics.
+
+Each B adaptation then sees the same scorer, data, frame preprocessing, 192-dimensional input and output, and 64 full-batch update opportunities. Only the residual projection changes. We use $\tau=.05$ and cap the trial norm at .2. Absolute uses the Brier term alone. Ordinary adds centered action differences. Direct adds a per-row softplus margin between best failure and best success on paired data, skipping constant rows. Sum adds both pair risks with weight .1 each. Free removes projection protection. Latent replaces $h$ with standardized $z$. These are loss controls inspired by prior work. H1 and Slow are additional frozen representation references from the previous training budget.
+
+\begin{center}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Physical success (\%) & Natural & Large & Small & Paired & Tint & Damping\\\midrule
+Original B, clean &53.71&44.74&66.83&19.24&17.77&---\\
+Pooled B &52.93&47.04&61.54&42.14&38.38&11.87\\
+H1 PEIRA + SVReg &55.27&48.36&65.38&44.14&40.09&12.06\\
+Slow SVReg &55.08&47.70&65.87&39.70&37.30&10.55\\
+Prior weighted RC &56.25&49.67&65.87&39.11&39.79&11.08\\
+Prior ordinary RF &54.10&48.68&62.02&41.50&41.65&11.23\\\midrule
+Absolute &52.93&47.04&61.54&42.43&38.92&11.77\\
+Ordinary &52.73&46.71&61.54&42.43&39.21&11.77\\
+Direct ranking &53.13&47.37&61.54&42.38&39.06&11.52\\
+Sum &53.52&47.70&62.02&41.99&38.62&11.91\\
+Free &53.52&47.37&62.50&42.38&39.16&11.87\\
+Latent &53.13&47.37&61.54&41.89&38.23&12.11\\
+\textbf{Protected CPA} &\textbf{53.71}&47.70&62.50&\textbf{42.29}&39.01&11.96\\\bottomrule
+\end{tabular*}}
+\end{center}
+Each of four model seeds reused the same 128 natural validation starts (76 large and 52 small) and 256 paired scenes. The task requires final joint position distance below 20 and angular error below $20^\circ$ after 25 actions. Large goals require at least 20 units of object displacement. Paired rows share one goal and all commands. A single row can be scored without seeing its partner.
+
+\sub{Implementation checks}
+Two L20Y cards ran six study workers each. GPU UUIDs were checked before execution. All 20 frozen transfer checks agreed with archived scores. Rebuilding all 48 new score arrays from saved weights reproduced every selected command on all four panels. All 256 protected CPA updates passed finite decrease. The auxiliary success channel from the older RC and RF heads, used directly, gave 31.01\% and 36.77\% on matched scenes. Those heads are distinct from the deployed pooled scorer.
+
+\hd{6 \quad What survived physical evaluation}
+\begin{center}\includegraphics[width=\linewidth]{mechanism.pdf}\end{center}
+{\small A shows means and ranges across four seeds. B splits the lost value relative to the 72.66\% paired oracle. C shows uniform success in orange. The tint changes the initial images only. Damping changes both the rollouts and the goal generated by the held-out goal command.}
+
+\sub{Conditional signal and preservation}
+Compared with ordinary, CPA reduced assignment regret by 0.34 points while increasing selection regret by 0.49. Its matched success was 37.99\% on rotation and 46.58\% on translation. On 16 conflict blocks it solved both rows in only 2 of 64 seed--block combinations, the same count as ordinary. On the original controlled sweeps, pusher error was .19546 for both B and CPA. Normalized rotation error was .31518 at acquisition, .36633 at B, .36753 for CPA, .36734 for ordinary and .32611 for H1. The CPA change from B was $+.00120$ with pointwise interval $[-.00120,.00439]$. Lower is better. The representation evidence does not support recovery.
+
+\sub{Why the margin result does not establish transfer}
+With a .01 score perturbation allowance on paired scenes, the CPA component certificate guaranteed 27.54\% mean success. The sharp lower bound was 34.42\%. Only 2 of 1,024 CPA seed--blocks stayed within this radius under tint. Choices changed on 58.59\% of rows. Damping changed 23.41\% of physical outcome labels. Reachability fell from 72.66\% to 62.11\%, while uniform success fell from 34.53\% to 12.87\%. Replaying the old CPA choices against the changed outcome table gave 12.65\%. Rescoring with the new goal images gave 11.96\%. This within-environment stress test offers no evidence of robust transfer.
+
+\sub{Decision against the original performance target}
+We resampled the four seeds and scene clusters independently with replacement, pairing methods and keeping both poses together. We stratified the combined matched panel equally by axis. Percentile intervals use 20,000 draws. Bonferroni adjustment covers four references and five endpoints (natural, large, small, matched and the supplementary pusher proxy). Against ordinary, adjusted intervals in points were natural $[-1.76,4.88]$, large $[0,5.92]$, small $[-5.29,8.65]$ and matched $[-1.90,1.71]$. The natural gain is below three points. The required lower bounds fail. Four seeds and reused development scenes make these intervals exploratory.
+
+\textbf{Recommendation.} Hold Cube and the confirmation pool. For a further method claim, require evidence that a decision-relevant contrast was lost in the projected representation and that the richer input still contains it. The cleanest existing result is the gain from a better-trained decision system on frozen features. The current experiment does not justify a claim of breaking incumbent lock-in.
+\end{document}

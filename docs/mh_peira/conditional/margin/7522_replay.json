@@ -1,0 +1,50 @@
+{
+  "B": {
+    "sha": "7fd537d27aca5f71019bb1391321b59aae25d2207e6bb51a88ea27a38c796a85",
+    "error": 0.0
+  },
+  "absolute": {
+    "sha": "7fd537d27aca5f71019bb1391321b59aae25d2207e6bb51a88ea27a38c796a85",
+    "error": 0.0
+  },
+  "ordinary": {
+    "sha": "7fd537d27aca5f71019bb1391321b59aae25d2207e6bb51a88ea27a38c796a85",
+    "error": 0.0
+  },
+  "direct": {
+    "sha": "7fd537d27aca5f71019bb1391321b59aae25d2207e6bb51a88ea27a38c796a85",
+    "error": 0.0
+  },
+  "sum": {
+    "sha": "7fd537d27aca5f71019bb1391321b59aae25d2207e6bb51a88ea27a38c796a85",
+    "error": 0.0
+  },
+  "free": {
+    "sha": "7fd537d27aca5f71019bb1391321b59aae25d2207e6bb51a88ea27a38c796a85",
+    "error": 0.0
+  },
+  "CPA": {
+    "sha": "7fd537d27aca5f71019bb1391321b59aae25d2207e6bb51a88ea27a38c796a85",
+    "error": 0.0
+  },
+  "latent": {
+    "sha": "7fd537d27aca5f71019bb1391321b59aae25d2207e6bb51a88ea27a38c796a85",
+    "error": 0.0
+  },
+  "H": {
+    "sha": "07b2dd08599e160464a9afdcd8c3da824dff5cc9cae847482f0f89584652599c",
+    "error": 0.0
+  },
+  "S": {
+    "sha": "f274d7b6c0e248e031bb60583ee15ad95a02c3181a18c69f3e1d80a925190871",
+    "error": 0.0
+  },
+  "RC": {
+    "sha": "67a69e205153848475ca2577907f74ebedd16dc9a33b026ea495620aac83d8df",
+    "error": 0.0
+  },
+  "RF": {
+    "sha": "8c4918805e93f00ca032111878b4174ba639a08d1e2a4aabb3e9025a072a9f94",
+    "error": 0.0
+  }
+}
