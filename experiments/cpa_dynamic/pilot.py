@@ -74,16 +74,29 @@ def run(s):
     assert meta["sha"] == sha(path(s, "fork"))
     bank = probes.prepare(r.b)
     alt = (*bank[:4], dict(np.load(R / "new_sweeps.npz")))
-    risks = {}
-    report = dict(
-        seed=s,
-        rollback=rollback(r, path(s, "fork")),
-        trials={},
-        blocks=[],
-        pass_pilot=False,
-    )
-    record = report["trials"]
-    logs = {}
+    if "--resume-block2" in sys.argv:
+        report = read(T / f"{s}_pilot.json")
+        assert len(report["blocks"]) == 1 and "end" in report["blocks"][0]
+        record = report["trials"]
+        assert all(sha(path(s, k)) == v["sha"] for k, v in record.items())
+        logs = read(T / f"{s}_updates.json")
+        saved = dict(np.load(T / f"{s}_risks.npz"))
+        risks = {
+            k: {q: saved[k + "_" + q] for q in row["risk"]} for k, row in record.items()
+        }
+        report["resumed"] = True
+        t -= report["seconds"]
+    else:
+        risks = {}
+        report = dict(
+            seed=s,
+            rollback=rollback(r, path(s, "fork")),
+            trials={},
+            blocks=[],
+            pass_pilot=False,
+        )
+        record = report["trials"]
+        logs = {}
 
     def save():
         report.update(
@@ -113,11 +126,19 @@ def run(s):
 
     r.restore(path(s, "fork"))
     assert r.i == 2304
-    measure("fork")
+    if "fork" not in record:
+        measure("fork")
     active = {"HP": "fork", "C": "fork", "S": "fork", "R": "fork"}
     prior = {}
     global_h = "fork"
-    for j in [1, 2]:
+    if report["blocks"]:
+        prev = report["blocks"][0]
+        active = prev["end"].copy()
+        global_h = prev["global"]
+        for k, method in [("C", "dynamic"), ("S", "spectral")]:
+            if prev["choices"][k]["accepted"]:
+                prior[method] = (active[k], np.array(record[active[k]]["mask"]))
+    for j in range(len(report["blocks"]) + 1, 3):
         block = {
             "parents": active.copy(),
             "design": {},

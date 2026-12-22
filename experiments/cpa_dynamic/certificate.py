@@ -93,7 +93,13 @@ def choose(z, u, prior=None, include_old=True):
     out = dict(support=support, methods={})
     raw = {}
     if include_old:
-        old = masks(z[:512], u[:512])["CPA"][0]
+        try:
+            old = masks(z[:512], u[:512])["CPA"][0]
+        except RuntimeError as exc:
+            from .legacy import cpa_only
+
+            out["legacy_error"] = str(exc)
+            old = cpa_only(z[:512], u[:512])
         raw["refresh"] = old
         out["methods"]["refresh"] = dict(
             M=old.tolist(), **evaluate(old, fit, chk, support)
