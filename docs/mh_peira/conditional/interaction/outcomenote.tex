@@ -1,0 +1,13 @@
+\hd{The object is where most decisions fail}
+\panel{outcome}
+{\small Left, green is joint success. Orange is a failed block position or angle test with the pusher individually within 20 units. Gray covers the remaining failures, including combined position distance above threshold. Right, circles show the four paired seed effects. Diamonds mark their means. All draws share the same episode IDs.}
+
+\sub{Preserving pusher coordinates leaves a decision problem}
+Every choice by the original C and F refitted heads put the pusher within 20 units of its target. Correct block position and angle occurred on 52.34\% and 54.49\% of decisions respectively. The difference between those rates and joint success comes from the stricter norm on the four coordinates together. The fitted heads rarely need better final pusher placement on this proposal bank. They need to choose an approach that leaves the block at the right position and angle.
+
+Protecting the first 16 coordinates improved weighted pusher error from 0.266 to 0.199 and ordinary pusher error from 0.298 to 0.203. Within these protected variants the weighted model obtained better rotation error, 0.468 versus 0.499, alongside a lower success rate, 52.15\% versus 55.08\%. This is a useful counterexample to treating a preserved projection or a better pose probe as sufficient for downstream gains.
+
+\sub{A separate signal in native rollout}
+The original native ranking gained 6.05 pp in block-only success under weighting (33.40\% versus 27.34\%). The corresponding joint gains across seeds were 7.81, 9.38, 2.34 and 7.03 pp. The paired pointwise interval still included zero because all four seeds chose among the same 128 starts. Rollout was a secondary diagnostic and used neither a learned expert switch nor a fallback. A comparison with ordinary alignment can reflect a weak baseline. The H1 row and corrected render repeat are essential for attribution.
+
+With the background correction, native success was 27.93\% versus 28.32\%, a difference of $-0.39$ pp with pointwise interval $[-7.62,6.64]$. One seed improved, two declined and one tied. The estimated improvement relative to H1 shrank from 7.81 to 3.71 pp. Because four training contexts and four matched validation contexts per bank changed together, the paired panel combines training and evaluation sensitivity. The natural panel images stayed identical. The earlier advantage cannot support the central claim.

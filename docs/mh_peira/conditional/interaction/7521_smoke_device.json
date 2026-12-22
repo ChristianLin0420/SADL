@@ -1,0 +1,7 @@
+{
+  "container_pid": 3806166,
+  "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+  "physical_gpu": 1,
+  "torch": "2.6.0+cu124",
+  "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]"
+}

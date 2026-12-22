@@ -1,0 +1,158 @@
+{
+  "gradcheck": true,
+  "preserve": true,
+  "paired": true,
+  "regret_rows": 1000,
+  "curves": [
+    {
+      "t": 1.0,
+      "rho": 0,
+      "contact": 1,
+      "noise": 0,
+      "joint": 0,
+      "gradient": 0.0,
+      "curvature": 6.0,
+      "fd": 6.000000007944095
+    },
+    {
+      "t": 1.0,
+      "rho": 0.3,
+      "contact": 1,
+      "noise": 0,
+      "joint": 0,
+      "gradient": -1.2,
+      "curvature": 6.0,
+      "fd": 5.999999963535174
+    },
+    {
+      "t": 1.0,
+      "rho": 0,
+      "contact": 0.25,
+      "noise": 0,
+      "joint": 0,
+      "gradient": 0.0,
+      "curvature": 7.5,
+      "fd": 7.499999976623428
+    },
+    {
+      "t": 1.0,
+      "rho": 0,
+      "contact": 1,
+      "noise": 0.08,
+      "joint": 0,
+      "gradient": -0.280192,
+      "curvature": 6.494208,
+      "fd": 6.494207993590351
+    },
+    {
+      "t": 1.0,
+      "rho": 0,
+      "contact": 1,
+      "noise": 0,
+      "joint": 1,
+      "gradient": 0.022557457631355228,
+      "curvature": 5.579610729637436,
+      "fd": 5.579610729000706
+    },
+    {
+      "t": 4.0,
+      "rho": 0,
+      "contact": 1,
+      "noise": 0,
+      "joint": 0,
+      "gradient": 0.0,
+      "curvature": 0.0,
+      "fd": 0.0
+    },
+    {
+      "t": 4.0,
+      "rho": 0.3,
+      "contact": 1,
+      "noise": 0,
+      "joint": 0,
+      "gradient": -4.8,
+      "curvature": 0.0,
+      "fd": 0.0
+    },
+    {
+      "t": 4.0,
+      "rho": 0,
+      "contact": 0.25,
+      "noise": 0,
+      "joint": 0,
+      "gradient": 0.0,
+      "curvature": 24.0,
+      "fd": 23.999999188006882
+    },
+    {
+      "t": 4.0,
+      "rho": 0,
+      "contact": 1,
+      "noise": 0.08,
+      "joint": 0,
+      "gradient": -1.120768,
+      "curvature": 4.796928000000005,
+      "fd": 4.79692783272867
+    },
+    {
+      "t": 4.0,
+      "rho": 0,
+      "contact": 1,
+      "noise": 0,
+      "joint": 1,
+      "gradient": 0.022557457631355228,
+      "curvature": -0.4203892703625631,
+      "fd": -0.42038941217015235
+    },
+    {
+      "t": 8.0,
+      "rho": 0,
+      "contact": 1,
+      "noise": 0,
+      "joint": 0,
+      "gradient": 0.0,
+      "curvature": -64.00000000000003,
+      "fd": -63.99999517014976
+    },
+    {
+      "t": 8.0,
+      "rho": 0.3,
+      "contact": 1,
+      "noise": 0,
+      "joint": 0,
+      "gradient": -9.600000000000001,
+      "curvature": -64.00000000000004,
+      "fd": -63.99999552542113
+    },
+    {
+      "t": 8.0,
+      "rho": 0,
+      "contact": 0.25,
+      "noise": 0,
+      "joint": 0,
+      "gradient": 0.0,
+      "curvature": 32.0,
+      "fd": 31.99999767389272
+    },
+    {
+      "t": 8.0,
+      "rho": 0,
+      "contact": 1,
+      "noise": 0.08,
+      "joint": 0,
+      "gradient": -2.2415360000000004,
+      "curvature": -46.88588800000001,
+      "fd": -46.88588433054974
+    },
+    {
+      "t": 8.0,
+      "rho": 0,
+      "contact": 1,
+      "noise": 0,
+      "joint": 1,
+      "gradient": 0.022557457631355228,
+      "curvature": -64.42038927036259,
+      "fd": -64.42038404941286
+    }
+  ]
+}

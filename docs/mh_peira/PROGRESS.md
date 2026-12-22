@@ -1,3 +1,7 @@
+## PushT crossed interactions · 22 December 2026
+
+The [development report and proofs](conditional/interaction/report.pdf) and [replay guide](conditional/interaction/README.md) cover four paired seeds on both GPUs. All acquired orientation and none crossed the fixed loss threshold. Corrected weighted alignment reached 54.10% versus 55.08% for ordinary differences. The initial native rollout advantage disappeared after the background correction. Hold Cube. No confirmatory data were used.
+
 ## Cross-environment review · Steps 1–3 · 17 December 2026
 
 The [retrospective review](cross_study/review.html) separates synthetic recovery from limited pusher prevention in PushT and delayed height acquisition in Cube. Late H1 improved both independent Cube motions in seven of twelve pairs. Ten gained residual height readout while losing joint-distance fidelity. Its incremental height RMSE reduction over SVReg after timing and arm controls averaged 0.183 mm. Negative H1 energy did not consistently rank planning gains. We recommend limiting claims to measured accessibility and tradeoffs. No new training, spectral inference or temporal reassignment was performed.

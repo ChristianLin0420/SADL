@@ -1,0 +1,13 @@
+\hd{Implementation, reliability and limitations}
+\sub{Training and restoration}
+Two NVIDIA L20Y devices each ran four concurrent training workers during the main comparisons, with distinct scoring workers. We set the device mask before Python startup and compared the active CUDA context UUID with the physical GPU index. Seeds 7520 and 7522 used GPU 0. Seeds 7521 and 7523 used GPU 1. Device receipts, per-step logs, checkpoint hashes and transfer metadata accompany this report.
+
+The shared ViT-tiny uses a 192-dimensional projection. All visual updates use AdamW with weight decay 0.001, a 50-step warmup to 0.00025, normalized random-direction SVReg with 64 projections and teacher-forced prediction. H1 carries the ancestor EMA, ridge 0.1 and coefficient 0.003. The auxiliary readout has a separate AdamW optimizer at 0.002. We use a scalar multiplier $\min(30,0.01/\max(10^{-10},\norm{\nabla_z L}))$ held constant in backpropagation, before clipping the main and auxiliary parameter gradients separately at norm one.
+\input{gradtable}
+{\small Feature budget is the average realized norm of the auxiliary gradient at projected features. Encoder steps 1 and 2 are the combined post-clipping encoder norms on the first two updates. The last column isolates the weighted auxiliary contribution before parameter clipping on a matched third batch. Normalizing feature gradients does not equalize parameter gradients or Adam updates.}
+
+\input{restorenote}
+\sub{Inference and scope}
+We count independent scenes as the generation units. The predictive experiment uses 16,384 training branches, 16,384 paired validation branches and 8,192 natural validation candidates. Replays and the independent goal paths add computation without increasing the number of independent contexts. Training and validation are simulated PushT. The matched poses are constructed and the ordinary data come from a separate expert collection. Physical state is used to construct, reset and audit the tasks. Weak RGB labels and the simulator's ability to reproduce interventions are substantive requirements.
+
+The color-response study differs from a label-free JEPA study. The late Slow SVReg comparison and the first-difference control are matched adaptations. There is no claim of reproducing full published systems. Relative weights, seeds, visit times and the principal endpoint were fixed for this development run. The corrected render analysis, decomposition by command span, physical failure categories and bootstrap family are additional diagnostics. No unobserved confirmation data, Cube or visual benchmark outside PushT was used in this run.

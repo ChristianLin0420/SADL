@@ -1,5 +1,7 @@
 # Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment
 
+[PushT interaction study and proofs](interaction/report.pdf) · [Development results and replication](interaction/README.md)
+
 [Manuscript PDF](MANUSCRIPT.pdf) · [Markdown](MANUSCRIPT.md) · [Protocol and dated study sequence](PROTOCOL.md) · [Decision](evidence/decision.json)
 
 **Decision.** CPA displaces an incumbent under scarcity. The arm-preservation requirement failed. Do not promote the short adaptation to a full training result. The 68-donor replay shows successful recovery under H1, CPA and shuffled history. It cannot identify an extra benefit of conditioning. No independent visual recovery or superior control claim follows.
