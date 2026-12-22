@@ -1,0 +1,23 @@
+\sub{Decision \quad / \quad Hold Cube and confirmation}
+Can a fixed-width visual world model recover a useful object-dependent decision while retaining incumbent predictions? The extra features made more individual decisions recoverable in principle. The learned shared update failed on every comparison for which that extra capacity was uniquely necessary under our model. We found an upper bound on shared recovery and no reliable CPA-specific downstream advantage.
+
+\begin{center}\includegraphics[width=\linewidth]{capacity.pdf}\end{center}
+{\small A shows the controlled transition at arm ratio and free fraction .5. The dotted line marks the critical budget and the dashed line the required margin. B uses 494 comparisons on 36 eligible development scenes. Shading spans four fresh seeds. C counts each of 2,507 comparisons on 128 conflict scenes equally within each seed. The ceiling comes from mutually incompatible pairs. The model has to share one update across all scenes.}
+
+\sub{Where the extra capacity went}
+We compared updates from the preprojection feature h and the deployed latent z. Both have 192 inputs and 192 outputs. At budget .25, average individually feasible fractions were 71.06\% for h and 62.58\% for z. Disjoint incompatibilities lowered the respective ceilings to 45.20\% and 40.13\%. The trained maps robustly solved 1.24\% and 1.08\%. The gap from a ceiling is not a measured optimization deficit. There is no proof the ceiling is attainable.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Seed & Feasible h & Incompatible edges & Ceiling & Solved & h only / solved\\\midrule
+7530&1,881&605&1,276&53&177 / 0\\
+7531&1,513&600&913&25&233 / 0\\
+7532&1,928&670&1,258&34&216 / 0\\
+7533&1,804&718&1,086&12&330 / 0\\\bottomrule
+\end{tabular*}
+\end{center}
+
+Of 10,028 seed--comparisons, 956 were individually feasible from h and excluded from z under the specified radius, projection, decoder and budget. None were solved robustly by shared CPA. Across all comparisons, 40 crossed the threshold, 30 fell below it and 84 stayed above. The archived four seeds also solved zero of 892 h-only cases. Repeated comparisons are dependent and these two groups use the same scenes.
+
+\sub{Interpretation}
+This experiment separates capacity available for a single decision from capacity usable by one shared predictive rule. It does not prove information-theoretic erasure. Zero of eight seeds crossed the earlier selective-loss threshold. The title remains the research objective. Evidence for the proposed remedy is currently insufficient.

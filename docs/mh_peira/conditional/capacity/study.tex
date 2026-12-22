@@ -1,0 +1,72 @@
+\hd{Controlled visual study and baselines}
+\sub{6 \quad Frozen scorer, equal-width projection}
+We trained four fresh PushT seeds 7530--7533 on two L20Y GPUs, two concurrent visual learners per GPU, with overlapping simulation and analysis. Each repeated 768 acquisition updates with image-derived pusher and object cues, 256 competition updates emphasizing the pusher, then two 256-update branches from B for H1 and Slow. The H1 and Slow references received additional backbone training. Comparisons within B hold the backbone fixed. Archived seeds 7520--7523 were used for the feasibility audit and budget choice. Both groups reuse the same training data and validation starts.
+
+The decoder learns four outcome channels from 576 earlier natural episodes and 256 earlier paired contexts. They represent a joint event, two pusher-to-goal coordinates and an object event. Current-state inputs enter linearly. Goal, action sequence and history condition the coefficients through an MLP. The first channel is the deployed raw score. We also fit a natural-only decoder for the same 544 optimizer steps. Protecting 16 independent pusher readouts guarantees equality only on those functions of the standardized current state. Goal features are frozen in this deployment. RMS latent changes averaged .0810 for h and .0845 for z on conflict inputs. Both used the same Frobenius budget. The initial basis included repeated contexts and failed its rank check. Eight distinct contexts with two readouts each passed. All pooled heads were rebuilt before proceeding.
+
+\sub{Separate training populations}
+We then fit one residual on a disjoint set of 256 paired contexts. All 32 commands per pose contribute. Absolute and centered mean squared errors use channel weights $(1,.1,.1,.3)$. For CPA add the squared difference of centered residuals between poses divided by four and a .1-weighted per-row smooth margin penalty for the joint event. Temperature is .01 and required margin .02. Each projected solve allows 160 accelerated steps. The h-based CPA objective fell from .14509 to .13827. The largest protected coefficient residual was below \(4\,10^{-10}\). Signed float32 tangent gaps near \(-3\,10^{-8}\) reflect numerical tolerance. These are soft penalties. Robust satisfaction of every training comparison was never assumed.
+
+Ordinary uses absolute and centered prediction. Direct adds the same margin term. Margin-only removes prediction. Free drops function protection. Latent uses z instead of h. Shuffle breaks the conditional pairing only. Privileged changes only joint event labels for residual fitting to physical training outcomes. Other channels and initial decoder still use image labels. These are controlled comparisons inspired by \href{https://arxiv.org/abs/2611.28350}{Fork-JEPA} and \href{https://arxiv.org/abs/2609.24749}{D-JEPA}, without claiming full reproductions.
+
+\sub{Physical interventions and label reliability}
+A separate 256-scene sample includes 15 full-bank conflicts. An independent screen of 2,048 more scenes found 129 conflicts. The first 128 form a mechanism panel with disjoint, nonempty success sets. No filtering occurs within the deployed 32 commands. On residual fit data, weak labels agreed with 95.95\% of individual events but identified only 232 of 448 ordered physical reversals, with 460 predicted. On the unfiltered development set the corresponding overlap was 369 of 494 physical and 583 predicted. Label error matters for interpretation. The privileged event control alone did not restore performance.
+\hd{Performance under the original objective}
+\begin{center}\includegraphics[width=\linewidth]{decisions.pdf}\end{center}
+{\small Fresh four-seed means. The orientation panel traces each fresh seed. CPA modifies the projection at B. The dotted branch is an unassisted H1 continuation from the same B. The shift panel holds starts and commands fixed. The changed goal is produced by the same unlisted command under changed physics.}
+
+\begin{center}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Success (\%) & Natural & Paired & Conflict rows & Both poses & Reversal\\\midrule
+B, natural-only exposure &50.98&20.75&13.57&0.39&4.37\\
+B, pooled exposure &48.05&40.72&27.54&0.20&3.39\\
+H1 continuation &48.24&41.06&27.54&0.59&2.29\\
+Slow SVReg &42.77&35.99&27.05&0.78&3.71\\
+Ordinary &47.27&40.43&28.32&0.20&3.32\\
+Direct ranking &45.70&40.38&28.52&0.20&3.54\\
+Margin only &45.70&39.16&28.52&0.39&4.02\\
+Unprotected &45.90&40.33&28.42&0.20&3.61\\
+Latent-only &45.70&40.53&28.32&0.20&3.54\\
+Physical event control &46.09&40.43&28.42&0.20&3.64\\
+Shuffled pairs &46.29&40.14&28.61&0.39&3.55\\
+\textbf{Protected CPA} &\textbf{45.90}&\textbf{40.38}&28.42&0.20&3.56\\\bottomrule
+\end{tabular*}}
+\end{center}
+The 128 natural starts use the original first 32 proposals. Paired averages 256 unfiltered scenes. The last three columns use the enriched panel. Both poses requires two actual full-bank successes. Reversal counts strict correct ordering of both commands in an exclusive pair with equal weight per scene. Page 1 instead uses a .02 margin and weights each ordered comparison equally. One of 512 seed--scene combinations solved both poses with CPA. The paired success of CPA and direct ranking agreed exactly, even though ten of 2,048 selected commands differed.
+
+\sub{The original loss criterion and continuation}
+Normalized orientation error rose from .3262 at acquisition to .3746 at B. Individual increases were .09886, .04027, .06139 and $-.00680$. Even the first falls short of the prescribed .10. The threshold was held fixed. CPA ended at .3745 and H1 at .3071. Mean pusher error was .20567 at B and .20551 for CPA. Controlled pusher preservation and unchanged orientation are compatible with an update that leaves most useful decisions unchanged. None of these estimates identifies a post-collapse rescue effect.
+
+\hd{Transfer, uncertainty and the paper decision}
+\sub{A stronger scorer changes the interpretation}
+The matched nonlinear diagnostic refits the previous two-expert architecture using transformed frames and a common training protocol. This changes both architecture and training objective relative to the fixed affine head. The legacy CPA arm follows its previous coordinate-protected recipe with the pooled switched head. The functional guarantee applies only to the fixed decoder.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Switched scorer (\%) & Natural & Paired & Both poses & Reversal\\\midrule
+Frozen B &55.27&43.02&5.66&22.60\\
+Previous CPA &54.49&43.41&5.47&23.62\\
+Ordinary &57.42&42.87&6.64&23.86\\
+Direct ranking &54.49&42.68&5.86&23.33\\
+New CPA &55.66&42.68&6.25&23.55\\\bottomrule
+\end{tabular*}
+\end{center}
+Refitting improved CPA natural performance by 9.77 points relative to its affine scorer. Frozen B also improved, and refitted CPA trailed ordinary alignment by 1.76 points. The observed improvement cannot be assigned specifically to encoder recovery. In the archival cohort the refitted natural CPA and ordinary scores were 54.69\% and 53.91\%. The direction did not replicate.
+
+\sub{Generalization and support}
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Intervention (\%) & Uniform & Reachable & CPA\\\midrule
+Original paired &33.31&72.85&40.38\\
+Pusher displaced by 8 units &28.89&70.51&35.89\\
+Initial background tint &33.31&72.85&38.82\\
+Damping .5, fixed goal &9.12&58.20&13.57\\
+Original physics, changed goal &5.85&24.02&5.91\\
+Damping .5 and changed goal &11.37&60.55&11.72\\
+Alternative natural donor commands &0.39&10.94&1.17\\\bottomrule
+\end{tabular*}
+\end{center}
+The controlled matched reset repeats the starting image and has no motion history. With the original goal fixed, the predictor receives identical inputs under both physical laws. It must choose the same action. The physics-only comparison therefore measures transfer of a fixed decision. It cannot measure online adaptation. A change in reachability also limits conclusions from raw success. Tint changed 30.22\% of CPA choices.
+
+\sub{Decision rule}
+We used 20,000 paired bootstrap draws over model seeds and scene clusters. Pose rows stay together, with rotation and translation stratified in the unfiltered panel. Bonferroni intervals cover four references and five endpoints. Against ordinary, CPA changed natural success by $-1.37$ pp, simultaneous interval $[-5.47,2.15]$, large by $-1.32$ $[-6.58,3.95]$, small by $-1.44$ $[-7.69,0]$ and matched by $-.05$ $[-2.15,1.86]$. Pusher preservation passed. The target of +3 points and required lower bounds failed. The results are exploratory. Four seeds give limited uncertainty resolution. The pilot power model is conditional on assumed gains and unstable variance estimates. Keep confirmation and Cube closed.

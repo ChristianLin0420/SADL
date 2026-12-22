@@ -1,0 +1,42 @@
+\hd{What the recovery theorem guarantees}
+\sub{1 \quad When should the preferred action change?}
+Two poses share an observable context, goal and action bank. For a and b, suppose only a succeeds on pose 0 and only b on pose 1 among these two commands. Define \(g_i=S_i(a)-S_i(b)\), shared preference \(m=(g_0+g_1)/2\), and conditional effect \(d=(g_0-g_1)/2\). Then
+\[
+ \gamma=\min(g_0,-g_1)=d-|m|.
+\]
+Each score can independently move by at most \(r\). Adverse ties count as failures. Both rankings are robust exactly when \(\gamma>2r\). Sufficiency follows by subtracting the largest possible loss of a gap, and necessity by decreasing the correct candidate by \(r\) and raising its competitor by \(r\). Here \(r=.01\) on the raw score scale. This is a sensitivity analysis. The radius does not certify arbitrary changes in physics or appearance. Correctly ordering a and b is insufficient to rule out a higher-scoring third command.
+
+For a full bank, let \(D_i\) contain all actions within \(\epsilon\) of the best true utility in row \(i\). Robust \(\epsilon\)-optimality is equivalent to the best inside score exceeding the best outside score by more than \(2r\) whenever the outside set is nonempty. Necessity follows by lowering all insiders and raising all outsiders. Sufficiency follows by the gap bound. For equally weighted poses, any policy with indistinguishable inputs has value at most \(\max_a(U_{0a}+U_{1a})/2\), since it mixes column means. On a conflict block the best blind value is \(1/2\), the oracle value one. A model scoring below the blind optimum could still use the object.
+
+\sub{2 \quad Exact threshold in a controlled model}
+Let \(U(o,a)=[1+a(\alpha+\beta o)]/2\), \(o,a\in\{-1,1\}\), \(|\alpha|+\beta\le1\), \(\beta>0\). If \(\beta>|\alpha|\) the state-dependent optimal actions differ. The optimal aware value is \((1+\beta)/2\) and the best blind value is \((1+|\alpha|)/2\) by maximizing in each row and after averaging, respectively. Outside this regime there is a common maximizer.
+
+For a frozen gap readout v, shared initial gap m and \(h_o=h_c+oq\) impose \(Wh_c=0\), \(CW=0\), \(\|W\|_F\le R\), with \(q\perp h_c\). Let \(P_C\) project onto \(\ker C\). The margin is \(v^\top Wq-|m|\). Cauchy--Schwarz bounds its maximum by \(R\|P_Cv\|\|q\|-|m|\), attained by a positive multiple of \((P_Cv)q^\top\) or zero if either factor vanishes. Hence the critical budget is
+\[
+ R_*=\frac{|m|+2r}{\|P_Cv\|\,\|q\|}.
+\]
+Equality permits an adverse tie. A zero denominator rules out robust reversal for every finite budget. This result assumes the conditional direction is available to the optimizer.
+
+\sub{Numerical scope}
+Twenty seeds, four arm ratios, four protected alignments, six budget ratios and four feature or label conditions gave 7,680 analytic constructions. Maximum discrepancy was \(8.22\,10^{-15}\). The fully erased and z-only controls coincide at the projection input. The separate contact simulation used 512 contexts per seed under two dynamics settings. With noisy utility scores the exact candidate-set certificate agreed with enumeration of possible winners for every row. Certified proportions were 55.39\% and 51.58\%. This validates the algebra on contact dynamics, without demonstrating learned transfer.
+
+\hd{From one comparison to one shared update}
+\sub{3 \quad Exact single-comparison feasibility}
+Fix the goal, observable context and affine decoder. In column conventions a residual map \(W\) gives \(z'=z+Wh\), with \(CW=0\). Thus \(Cz'=Cz\) on every input. All signed ranking constraints are affine, \(b_j+\langle A_j,W\rangle_F\). Let P project matrices onto the allowed subspace. On the ball of radius R, the best worst-case margin satisfies
+\[
+ \max_{PW=W,\ \|W\|_F\le R}\min_j(b_j+\langle A_j,W\rangle_F)
+ =\min_{\lambda\in\Delta}\left\{\lambda^\top b+
+ R\left\|P\sum_j\lambda_j A_j\right\|_F\right\}.
+\]
+Indeed the minimum over coordinates equals a simplex minimum. Compactness, convexity and bilinearity allow minimax exchange. The support function of the ball in the projected direction gives the right-hand side. This applies to any predetermined set of affine inequalities. We solve the two-row case for each pair, reducing the simplex to a line. For each pair we reconstruct a feasible primal update and dual bound. The numerical checks require a gap below \(10^{-6}\). The formulas use the learned decoder and observed labels. They do not imply population identifiability, unseen-goal transfer or a result for an unrestricted neural decoder.
+
+\sub{4 \quad Incompatible repairs give a stronger upper bound}
+Let \(M_j(W)\) be the smaller of the two signed gaps for comparison j. Take a convex combination of the two affine gap functions using the minimizing weight from its individual problem. Denote the resulting intercept and projected coefficient by \(c_j,B_j\). Then \(M_j(W)\le c_j+\langle B_j,W\rangle_F\). For any two comparisons j and k,
+\[
+ \min(M_j(W),M_k(W))\le
+ \frac{c_j+c_k+R\|B_j+B_k\|_F}{2}.
+\]
+The smaller margin is at most their mean, and the support function bounds the mean from above. Connect two individually feasible comparisons if this upper bound is strictly below the required margin. Any shared update must fail at least one comparison per edge. If there are F individually feasible comparisons and a matching contains L disjoint edges, at most \(F-L\) can be robustly solved. The disjointness is over comparison indices. Statistical independence is unnecessary for the bound. A greedy matching suffices. It can be loose, and there is no claim the bound is attained. This counts ordered comparisons with equal weight. It gives no bound on full-bank success or on another score architecture.
+
+\sub{5 \quad Optimization check for the shared learner}
+The shared training objective is convex in W for the frozen affine decoder. Squared error, centering, fixed pair differences and squared norms preserve convexity. The smooth upper bound on worst candidate violation uses log-sum-exp over failed scores and negated successful scores followed by a nondecreasing softplus. Absent classes contribute zero to machine precision. For any trial V with gradient G, the tangent-plane lower bound is \(L(V)-\langle G,V\rangle_F-R\|PG\|_F\). We compare its running maximum to the best feasible loss. Tiny negative gaps can occur in float32. This checks the surrogate optimization only. Decreasing this objective does not imply that a particular held-out decision changes.
