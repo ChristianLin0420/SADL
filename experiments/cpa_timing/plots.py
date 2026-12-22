@@ -76,7 +76,10 @@ def timeline(ax):
     ax.axvspan(4352, 5017, color="#ebeff2", zorder=-2)
     ax.axvline(2304, color="#becad1", ls="--", zorder=-1)
     ax.set_xticks(
-        [256, 2304, 4352, 5017], ["256", "2,304", "4,352", "5,017"], rotation=22
+        [256, 2304, 4352, 5017],
+        ["256", "2,304", "4,352", "5,017"],
+        rotation=40,
+        fontsize=8,
     )
     ax.grid(axis="y", color="#ddd", alpha=0.4)
     ax.set_xlim(0, 5100)
@@ -182,7 +185,7 @@ def decision():
     title(
         fig,
         "Joint success on the same action bank",
-        "The switched scorer uses all 32 candidates. Open circles exclude the idle command. Dashed lines mark bank coverage.",
+        "The switched scorer uses all 32 candidates. Hollow points omit idle. Coverage is the fraction with any successful action.",
     )
     for ax, k in zip(axes, ["fresh", "large", "small"]):
         sl = df[df.split == k]
@@ -190,20 +193,21 @@ def decision():
         y = sl[sl.rule == "moving"].set_index("arm").loc[names]
         ax.set_title(
             dict(fresh="All", large="Block goal ≥20 px", small="Block goal <20 px")[k]
-            + f"  ·  {int(x.starts.iloc[0])}",
+            + f"  ·  {int(x.starts.iloc[0])}\n{100*x.coverage.iloc[0]:.1f}% coverage",
             fontsize=11,
         )
-        ax.axvline(x.coverage.iloc[0], color="#8e9da7", ls="--")
+        ax.set_xlim(0.49, 0.75)
         for i, n in enumerate(names):
             u, v = x.success.iloc[i], y.success.iloc[i]
-            ax.plot([u, v], [i, i], color=C[n])
-            ax.scatter(v, i, s=36, facecolor="white", edgecolor=C[n], zorder=3)
-            ax.scatter(u, i, color=C[n], s=28, zorder=4)
+            ax.plot([u, v], [i - 0.10, i + 0.10], color=C[n])
+            ax.scatter(v, i + 0.10, s=24, facecolor="white", edgecolor=C[n], zorder=3)
+            ax.scatter(u, i - 0.10, color=C[n], s=23, zorder=4)
+            ax.text(max(u, v) + 0.009, i, f"{u*100:.1f}", va="center", fontsize=8)
         ax.set_yticks(range(len(names)), [LABEL[n] for n in names])
         ax.xaxis.set_major_formatter(PercentFormatter(1, 0))
         ax.grid(axis="y", alpha=0.2)
     axes[0].invert_yaxis()
-    fig.subplots_adjust(top=0.79, left=0.16, wspace=0.10)
+    fig.subplots_adjust(top=0.76, left=0.16, wspace=0.10)
     save(fig, "decisions")
     fig, axes = plt.subplots(
         1, 2, figsize=(11, 6), gridspec_kw={"width_ratios": [1.45, 1]}
@@ -250,7 +254,11 @@ def decision():
 
 def pulse():
     d = pd.read_csv(D / "pulses.csv")
-    d = d[d.view == "Z"].set_index(["arm", "launch", "seed", "offset"])
+    d = (
+        d[d.view == "Z"]
+        .drop(columns="view")
+        .set_index(["arm", "launch", "seed", "offset"])
+    )
     delta = (d.loc["C"] - d.loc["H"]).reset_index()
     fig, axs = plt.subplots(2, 3, figsize=(11, 6.6))
     title(

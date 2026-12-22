@@ -1,0 +1,38 @@
+[
+  {
+    "seed": 7400,
+    "task": 19,
+    "episode": 11631,
+    "arm": "CE",
+    "choice": 28,
+    "success": 1,
+    "large": true
+  },
+  {
+    "seed": 7400,
+    "task": 19,
+    "episode": 11631,
+    "arm": "CL",
+    "choice": 4,
+    "success": 0,
+    "large": true
+  },
+  {
+    "seed": 7400,
+    "task": 2,
+    "episode": 7436,
+    "arm": "CE",
+    "choice": 21,
+    "success": 0,
+    "large": true
+  },
+  {
+    "seed": 7400,
+    "task": 2,
+    "episode": 7436,
+    "arm": "CL",
+    "choice": 24,
+    "success": 1,
+    "large": true
+  }
+]

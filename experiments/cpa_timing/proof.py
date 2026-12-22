@@ -8,6 +8,7 @@ p = (
     tex[: tex.index(r"\sub{Proposed")]
     .replace("PUSHT TIMING PLAN", "PUSHT TIMING PROOFS")
     .replace("Design only", "Theory and validation")
+    .replace("GPU 0 only", "Analytical appendix")
 )
 p += r"""
 \sub{When can earlier conditioning help?}

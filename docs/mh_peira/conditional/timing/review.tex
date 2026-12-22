@@ -1,0 +1,199 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.82in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,graphicx,hyperref,pdfpages}
+\definecolor{ink}{HTML}{16324A}\definecolor{teal}{HTML}{00776B}
+\hypersetup{colorlinks,urlcolor=teal,pdftitle={Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\small\color{teal}CONDITIONAL PREDICTIVE ALIGNMENT}\rhead{\sffamily\small PUSHT \quad / \quad 22 DEC 2026}
+\lfoot{\sffamily\small\color{teal}Early and late visual training \quad / \quad Review before Cube}\rfoot{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par{\large\bfseries\sffamily\color{teal}#1\par}}
+\newcommand{\hd}[1]{\clearpage{\LARGE\bfseries\sffamily\color{ink}#1\par}\medskip}
+\newcommand{\fig}[1]{\par\includegraphics[width=\linewidth]{#1.pdf}\par}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+\sub{PushT timing experiment \quad / \quad Decision for review}
+\textbf{Hold Cube.} Moving the same conditional intervention earlier gave 58.40\% joint success, compared with 59.77\% for late CPA and 59.20\% for common H1. The early-minus-late difference was $-1.37$ percentage points (pp), with a simultaneous 95\% interval of $[-4.85,+2.11]$. The target was a gain of at least 3 pp with a positive lower bound. The data leave room for a small benefit or a loss.
+
+\fig{decisions}
+
+\sub{What this tells us about incumbent lock-in}
+The original hypothesis is that a world model can devote predictive capacity to the pusher while losing the block information needed to choose actions. We asked whether early conditioning protects that information better than a late intervention. Controlled rotation error was already close to the stationary-readout reference at launch. Common H1 improved at the final endpoint. The experiment therefore gives weak evidence that there was an incumbent-induced rotation loss to prevent.
+
+Early CPA improved ordinary orientation readout relative to late CPA, but common H1 did slightly better. Early CPA also had a larger error on isolated pusher movement. Neither the mechanism nor the preservation test passed. The mask stayed fixed while the representation changed, and its original protection bound rarely held in refitted proxy coordinates.
+
+\textbf{Scope.} Ten new paired seeds, nine training schedules, 90 full visual endpoints, 110 fitted heads, 512 fresh starts and 256 replication starts. This is an estimation study of one camera, task and decision system. No Cube jobs ran.
+
+\hd{01 \quad What changed, and what stayed fixed}
+\sub{Question and intervention}
+The earlier comparison mixed timing, training duration, learning rate and the number of temporal pairs. Here a shared 256-step warm-up produces the same launch state for all nine arms per seed. Each aligned window uses five post-history pairs per clip. The main comparison moves subtraction between two equally long windows on a common H1 background.
+\begin{center}\small
+\begin{tabular}{llccr}\toprule
+ID & Schedule & 257--2,304 & 2,305--4,352 & 4,353--5,017\\\midrule
+A & Prediction + SVReg & Base & Base & Base\\
+HE & Early H1 & H1 & Base & Base\\
+HL & Late H1 & Base & H1 & Base\\
+HC & Common H1 & H1 & H1 & Base\\
+SE & Early spectral & Spectral & H1 & Base\\
+SL & Late spectral & H1 & Spectral & Base\\
+CE & Early CPA & CPA & H1 & Base\\
+CL & Late CPA & H1 & CPA & Base\\
+CS & Incorrect history & Shifted CPA & H1 & Base\\\bottomrule
+\end{tabular}
+\end{center}
+Every arm keeps the base objective. The spectral control maximizes mean contrast. CPA maximizes the minimum of two proxy contrasts in the same basis, with a trace cap of 2 and relative leakage limit of .10. CS shifts whole histories by one row. Masks use the same 512 training clips after warm-up. They remain fixed for that seed. Simulator states never enter encoder or decision-head training.
+
+\sub{Training and audit}
+The ViT-tiny uses 192 dimensions and eight $224^2$ frames spaced five commands apart. Batch size is 256, with 64 SVReg directions, AdamW weight decay .001, norm clipping at 1, H1 ridge .1 and coefficient .003. The rate ramps to .00025 in 50 updates, stays constant through 4,352 and decays to zero in the common tail. Reset the moment estimator at each window boundary. Preserve AdamW, data order and random streams. History uses two prior command chunks.
+
+The two development seeds reproduced the next loss and parameters after restart. Their first CPA gradient differences divided by base latent gradient norm were 2.12\% and .95\%. Distances after clipping in parameter space were .0683 and .0142. All ten evaluation masks were active, with traces .682--1.228. The largest sampled regularized condition number was about 6,425. Peak allocated memory reached 50.26 GiB.
+
+After the user enabled both L20Ys, GPU 0 retained seeds 7400--7405 and GPU 1 ran 7406--7409. All arms for one seed stayed together. GPU 0 fitted every head. The audit checked full logs, matching prefixes, saved weights and outputs, and the intervention boundaries. Zero-spread handling and operational restarts are documented in the protocol.
+
+\hd{02 \quad The primary test and its uncertainty}
+\fig{intervals}
+\sub{Inference fixed before confirmation}
+We sampled ten seed indices and 512 source indices with replacement in each of 10,000 draws, sharing draws across methods. Within each diagnostic factor we resampled 24 paired paths. The small and large groups reuse the full source draw with conditional normalization. The 95th percentile of the maximum absolute centered deviation divided by its bootstrap standard deviation was 2.879. The family contains 15 paired contrasts. Intervals are approximate, especially with ten training seeds. Candidates and frames do not count as independent replicates.
+
+Historical paired variance gave 97.2\% simulated power at a 3 pp gain and 12.9\% disagreement, falling to 58.0\% under 30\% disagreement with all masks active. This was a planning approximation using 20 Bonferroni comparisons. We retained the original ten seeds for estimation. The actual early/late success disagreement was $964/5120=18.83\%$.
+
+\sub{Attribution}
+The early CPA advantage relative to early spectral was $+0.29$ pp $[-5.50,6.09]$, relative to common H1 $-0.80$ pp $[-5.00,3.40]$, and relative to early H1 $+0.25$ pp $[-3.53,4.04]$. Correct histories gained $0.84$ pp $[-2.33,4.01]$ over shifted histories. The timing interaction was $-0.21$ pp against spectral and $+0.88$ pp against timed H1. Both intervals crossed zero. These results cannot establish a distinctive CPA timing mechanism.
+
+\hd{03 \quad Object state and pusher preservation}
+\fig{displacement}
+\sub{What the independent sweeps measure}
+A ridge-1 readout trained on standardized features from 256 other training clips predicts pusher and block coordinates and sine/cosine of the orientation. For a path of 41 poses, subtract its first pose from each prediction and target. Divide the Frobenius norm of the displacement error by the norm of true displacement and average over 24 paths. Rotation moves only the block angle. Translation changes one position at a time. Each checkpoint gets a fresh diagnostic readout. The projected feature is primary.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Endpoint & Rotation & Block translation & Pusher translation & Orientation $R^2$ & Rank\\\midrule
+Early CPA & .959 & .281 & .820 & .163 & 4.93\\
+Late CPA & .964 & .275 & .768 & .093 & 5.26\\
+Common H1 & .951 & .291 & .742 & .173 & 5.71\\
+Early spectral & .943 & .420 & .731 & .127 & 5.09\\
+Late H1 & 1.097 & .284 & .439 & .146 & 5.68\\\bottomrule
+\end{tabular}
+\end{center}
+A stationary readout scores 1. Early CPA reduced rotation error by .0056 versus late CPA $[-.081,.092]$ and increased it by .0080 versus H1. For pusher translation the point estimates worsened by .053 and .078. Both exceed the .05 tolerance. The intervals are wide, so the study establishes neither preservation nor definitive harm. The unprojected encoder also gives no early rotation advantage, with errors .989, .958 and .965 for CE, CL and HC.
+
+\hd{04 \quad Why the timing theorem has limited reach}
+\fig{exposure}
+\sub{The mask moved out of alignment with the learned features}
+All CPA masks met the warm-up constraints. At four subsequent checks per active window we re-estimated the proxy directions on training clips, keeping the applied mask unchanged. The weakest signed contrast was positive at only 5/40 early checks and 2/40 late checks. Median leakage was .310 and .301. The .10 limit was exceeded in 40/40 and 39/40 checks. These repeated checks are descriptive. They use estimated directions, which can rotate or be noisy. They do not directly measure pusher or object information.
+
+The sum of post-clipping gradient distances to an H1 reference on the same trajectory averaged 15.86 early versus 15.18 late. An unsigned distance cannot certify positive drive, equal signed exposure, or an AdamW parameter displacement. Warm-up contrast scores are normalized, whereas later contrasts are raw. We compare their signs.
+
+\sub{A precise limit of the warm-up certificate}
+Let $G_{i,t}$ be the symmetric contrast matrices in a common history coordinate system, $M$ the frozen mask and $\gamma_0=\min_i\langle G_{i,0},M\rangle_F$ in raw units. Cauchy--Schwarz gives
+\[
+\min_i\langle G_{i,t},M\rangle_F\ge\gamma_0-\|M\|_F\max_i\|G_{i,t}-G_{i,0}\|_F .
+\]
+Indeed, expand each inner product around time zero, bound its change in absolute value and take the minimum. A strictly positive guarantee needs a corresponding drift bound. An observed negative minimum rules out that sufficient bound on the measured proxies. It does not refute the scalar theorem in the appendix.
+
+\hd{05 \quad Prevention, rescue and persistence}
+\fig{pulses}
+\sub{Paired local interventions}
+At steps 256 and 2,304 we forked identical optimizer states under CPA and H1 for 16 updates. Both forks then used H1 for 64 additional updates on shared batches. Validation orientation $R^2$ differences at the end of the pulse were $+.0055$ early and $+.0083$ late. After continuation they were $+.0166$ and $+.0518$. Seed variability is visible. The sign and timing do not supply a consistent early advantage. These quantities are proxies for a local response. The theoretical log odds of latent capacity are unobserved.
+
+\sub{The shared tail changes the comparison}
+Projected rotation errors for early CPA, late CPA and common H1 were .993, 1.027 and 1.042 at step 4,352. After 665 base-only updates they were .959, .964 and .951. H1 improved the most over the tail. At the first boundary early CPA and H1 both scored about 1.030, starting from 1.004. There is little initial controlled orientation response to lose. This weakens a claim that CPA prevents an early object loss. The late arm improved slightly versus H1 during its active window, then finished behind it. There is no sustained rescue.
+
+The distinction matters for the theory. A common scalar tail with unique solutions preserves order. A reversal in a fitted probe can reflect representation drift, readout variability, or a failure of the scalar model. It cannot by itself determine which explanation holds.
+
+\hd{06 \quad Can the decision system use the signal?}
+\fig{scorers}
+\sub{Frozen protocol}
+For each start the scorer sees visual history, a visual goal and 32 alternatives of 25 commands. The bank has one idle, 15 waypoint and 16 donor-based candidates. The demonstrated sequence is excluded. The rank metric uses only the 31 moving candidates and the 465 fresh starts containing both successes and failures among them. Joint success requires the Euclidean error over the four position coordinates to be below 20 px and absolute wrapped angle error below $20^\circ$. The large subset uses block translation alone at least 20 px from the initial state to the goal.
+
+The same algorithm fitted each head for 16 epochs with batch 512 on 576 archived starts and 192 calibration starts reserved for protection. Only the fitting slice determined feature normalization and learned weights. The switch mixes two event probabilities using the predicted probability of block motion. The constant rule substitutes the training prevalence. The protected rule can defer to the native rollout. Eight heads fell back completely. The inherited calibration cutoff does not establish joint protection across this enlarged study.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Fresh test & Native & Constant & Switched & Protected & No idle & H1 weights\\\midrule
+Early CPA & 33.93 & 53.91 & 58.40 & 57.17 & 58.50 & 32.34\\
+Late CPA & 36.68 & 54.24 & 59.77 & 58.42 & 59.84 & 37.95\\
+Common H1 & 35.66 & 53.85 & 59.20 & 57.93 & 59.38 & 59.20\\\bottomrule
+\end{tabular}
+\end{center}
+The switch improved all three relative to their constant mixtures. The frozen H1 head transfers poorly to either CPA representation. A coordinate change alone could cause that compatibility loss. Within-start ranking AUC was .820, .824 and .826 respectively. Removing idle leaves a $-1.35$ pp early-minus-late gap. A shared scorer gain does not identify a CPA encoder gain.
+
+\hd{07 \quad Where downstream performance changed}
+\sub{Joint success in percent}
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Schedule & Fresh & Large & Small & Replication & Rank AUC & Brier\\\midrule
+Base &58.07&53.62&64.83&57.77&.813&.144\\
+Early H1 &58.14&53.92&64.58&58.75&.815&.147\\
+Late H1 &60.39&54.76&68.97&59.38&.834&.137\\
+Common H1 &59.20&54.98&65.62&58.67&.826&.146\\
+Early spectral &58.11&53.72&64.78&59.30&.814&.150\\
+Late spectral &59.26&54.63&66.31&59.30&.824&.142\\
+Shifted CPA &57.56&52.65&65.02&58.52&.813&.151\\
+Early CPA &58.40&53.66&65.62&58.98&.820&.149\\
+Late CPA &59.77&54.79&67.34&59.69&.824&.144\\\midrule
+Commands only &52.85&51.39&55.07&53.09&.755&.158\\
+RGB proxy &59.96&57.44&63.79&56.99&.811&.138\\\bottomrule
+\end{tabular}
+\end{center}
+Fresh starts come from episodes disjoint from the prior visual and decision runs. The wider source pool has been studied previously. The archived replication gap is $-0.70$ pp. Ranking and mean squared probability error use fresh data. The RGB control uses positions and an orientation proxy extracted from the image by color. The command control omits images. Early CPA exceeded commands alone by 5.55 pp overall and by 2.27 pp on large targets. The other visual methods also gained, so these differences do not isolate conditional alignment.
+
+\sub{Does early CPA improve manipulation?}
+For the 309 large targets, early CPA trailed common H1 by 1.33 pp $[-6.02,3.37]$ and early spectral by .06 pp $[-6.28,6.15]$. On the 203 small targets, it trailed late CPA by 1.72 pp $[-6.94,3.50]$ and matched common H1 on average $[-5.32,5.32]$. Neither lower bound clears the $-3$ pp preservation margin. A successful candidate existed on 465 of 512 fresh starts. That leaves considerable room to improve selection within the existing bank.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Fresh test & Block px & Regret px & Pusher px & Angle rad & Pose hit \% & Travel px\\\midrule
+Early CPA &22.48&17.79&5.21&.233&59.06&212.1\\
+Late CPA &22.07&17.38&5.01&.229&60.23&212.3\\
+Common H1 &22.38&17.70&5.43&.231&59.88&211.4\\
+Late H1 &21.50&16.81&4.82&.228&60.98&211.8\\\bottomrule
+\end{tabular}
+\end{center}
+Regret subtracts the smallest available block-position error for that start. Pose hit checks block position and angle. Travel is the pusher path length. Late H1 had the highest sample joint success of the learned encoders despite weak isolated rotation readout. This is a descriptive comparison without a winner-selection guarantee.
+
+\hd{08 \quad Is the effect consistent across seeds?}
+\fig{seed_effects}
+\sub{Paired outcomes}
+Among 5,120 paired decisions, actions differed 3,453 times. Early CPA alone succeeded 447 times, late CPA alone 517 times and 4,156 decisions tied on success. Early CPA led in three of ten seed groups. Dropping any one seed left the estimate between $-1.84$ and $-.91$ pp. A paired seed-only Student interval was $[-3.47,+.74]$ pp. It conditions on the source bank, whereas the primary intervals resample both axes.
+
+The timing difference averaged $-1.76$ pp for the six seeds trained on GPU 0 and $-.78$ pp for the four seeds on GPU 1. Hardware and seed blocks are confounded. This split checks sensitivity and cannot estimate a device effect.
+
+\sub{Which differences tracked success?}
+Across the ten paired seeds, the early-minus-late gain correlated .21 with rotation error reduction and .75 with pusher error reduction. These are exploratory correlations with ten observations. For example, seed 7409 improved controlled rotation but had the largest joint-success loss. The original motivation requires an object benefit that leaves the incumbent information needed for action intact. The data do not support exchanging pusher accuracy for a small readout gain.
+
+\sub{Numerical exception retained}
+In the base schedule, seed 7406 had zero spread in both the encoder and projected outputs on the probes at steps 3,840, 4,352 and 5,017. Its final switched success was 52.54\%. A logging failure exposed that collapse. After restoring step 3,584 we reproduced the step 3,840 loss, recorded undefined normalized sensitivity as missing, and kept the original seed. Constant outputs get rank zero and displacement error one. This global collapse differs from selective incumbent lock-in.
+
+\hd{09 \quad What a success and a failure look like}
+\fig{examples}
+The gray T is the moving block. The blue disk is the pusher. The green stencil belongs to the simulator background. The rightmost image gives the actual target for scoring. Each comparison uses the same initial state, visual goal and action candidates.
+
+The first large-target early-only success in seed and task order was seed 7400, task 19, episode 11631. Early selected candidate 28, late candidate 4. The first reverse case was task 2, episode 7436, with candidates 21 and 24. Examples illustrate behavior and do not estimate prevalence.
+
+For exact replay we regenerated the state before the simulator reset using the original source episode, initial perturbation and first ten commands. Resetting again from the saved post-reset observation had shifted the simulated block. After restoring the original context, all four trajectories matched their saved seven-dimensional endpoints within the numerical check. This correction is confined to rendering.
+
+\hd{10 \quad Content, geometry and a controlled change}
+\fig{readout}
+\sub{Readout and physical response answer different questions}
+The projected orientation probe on validation gives $R^2=.163$ early and .093 late. The corresponding rotation error improvement on controlled sweeps is only .0056. In the ordinary clips the pusher, object pose and past movement can be correlated. The sweeps fix the pusher, removing one way to predict orientation indirectly. Different data distributions and linear approximation error also matter. The gap cannot establish which cues the network used.
+
+On 24 additional orientation pairs, keep pusher, command bank, goal and zero-command history fixed. Rotate the block by $90^\circ$. Early CPA changed its selected candidate on 81.67\% of pairs, late CPA on 83.75\%, common H1 on 82.92\% and commands alone on zero. Corresponding success was 25.83\%, 23.54\%, 26.25\% and 24.38\%. Sensitivity to the changed scene is common. This small controlled set does not demonstrate superior use of the object.
+
+\sub{A caution on motion prediction}
+The validation motion AUC in the geometry figure compares feature displacement with observed object movement above 5 px. It is an observational proxy. The decision gate instead predicts movement conditional on a candidate. Its fresh AUC was .867 early, .877 late and .878 for common H1. Distinguishing these quantities avoids conflating readable state with usable action effects.
+
+\hd{11 \quad Paper implications and decision}
+\fig{sensitivity}
+Raw projected rotation displacement was 13.46 early, 13.39 late and 13.44 for common H1. Relative to training spread these were .738, .744 and .779. Early alignment did not generate a clear response increase. The figures show how much the features moved. Displacement error tests whether that movement was useful for reconstruction.
+
+\sub{What remains supportable}
+The comparison theorem establishes a conditional scheduling principle for a signed, bounded intervention. The experiment tests one specific way of trying to realize that intervention. It demonstrates that warm-up feasibility need not persist. It also separates motion-sensitive action selection from encoder-specific performance. The evidence does not establish that early CPA breaks incumbent lock-in on PushT, that late CPA is intrinsically preferable, or that the methods are equivalent.
+
+\sub{Recommendation for review}
+Hold transfer to Cube. The most consequential unresolved assumption is whether the intervention continues to protect task-relevant state as the representation changes. A clean methodological test would re-estimate or certify the signed contrast and preservation constraints on an independent stream during training, abstain when no feasible direction is certified, and compare against a refreshed spectral control at the same budget. This is an untested research direction. The evaluation and thresholds here remain fixed.
+
+The appendix contains the proofs and failure conditions. The review package includes all 15 simultaneous intervals, raw paired choices, simulator endpoints, calibration outcomes, training diagnostics, integrity records and executable replay. Large image caches and trained weights remain on the experiment server.
+
+\includepdf[pages=-]{proofs.pdf}
+\end{document}
