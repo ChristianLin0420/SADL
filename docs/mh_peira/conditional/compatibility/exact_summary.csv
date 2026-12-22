@@ -1,0 +1,9 @@
+radius,mode,individual,optimum,learned
+0.05,conditional,1.65,1.65,1.65
+0.05,global,1.65,1.35,0.25
+0.15,conditional,13.9,13.9,13.9
+0.15,global,13.9,8.2,0.25
+0.25,conditional,20.35,20.35,20.2
+0.25,global,20.35,11.25,0.25
+0.5,conditional,22.8,22.8,21.95
+0.5,global,22.8,12.0,0.25
