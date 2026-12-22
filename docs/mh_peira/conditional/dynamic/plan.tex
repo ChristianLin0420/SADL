@@ -1,0 +1,207 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.83in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{16324A}\definecolor{teal}{HTML}{00776B}
+\hypersetup{colorlinks,urlcolor=teal,pdftitle={Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\small\color{teal}CONDITIONAL PREDICTIVE ALIGNMENT}\rhead{\sffamily\small PUSHT \quad / \quad DESIGN FOR REVIEW}
+\lfoot{\sffamily\small\color{teal}Proposed experiment \quad / \quad 22 December 2026 \quad / \quad Cube on hold}\rfoot{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sub}[1]{\par{\large\bfseries\sffamily\color{teal}#1\par}}
+\newcommand{\hd}[1]{\clearpage{\LARGE\bfseries\sffamily\color{ink}#1\par}\medskip}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+\sub{Decision requested \quad / \quad One bounded PushT study}
+Can we recover an underrepresented source of object motion without destroying pusher state, and does that recovery change which action the world model selects? Keep the existing title, 192-dimensional representation, action bank, scoring recipe and a single intervention window. The proposed change is how conditional alignment earns the right to modify the representation.
+
+\sub{Why the current method needs a different test}
+The verified branch is \texttt{codex/mh-peira-svreg} at \texttt{e7e5266}. The last trial compared ten paired seeds on 512 fresh starts.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Measured quantity & Early CPA & Late CPA & Common H1\\\midrule
+Joint success &58.40\%&59.77\%&59.20\%\\
+Rotation displacement error &.959&.964&.951\\
+Pusher displacement error &.820&.768&.742\\
+Positive weakest paired contrast &5/40&2/40&---\\
+Leakage above .10 &40/40&39/40&---\\\bottomrule
+\end{tabular}
+\end{center}
+Early versus late yielded $-1.37$ pp with simultaneous 95\% interval $[-4.85,+2.11]$. Common H1 had little controlled rotation response at launch and improved by the end. These data establish neither a clear incumbent-driven loss nor reliable prevention. Fresh bank coverage was 90.82\%. The largest observed learned-encoder success was 60.39\% for timed late H1.
+
+\sub{Six steps and the claims each can support}
+\begin{enumerate}
+\item Measure prior object knowledge, later loss and retained pusher content. Distinguish failure to acquire, selective loss, global collapse and predictive underuse.
+\item Derive a rotation-invariant condition on the predictive information removed by a dynamic mask. Quantify its sensitivity to drift.
+\item Constrain the actual encoder transition against an independently trained, paired H1 reference. Include the possibility of declining the intervention.
+\item Identify the part of future motion that changes action ordering. Link a measurable score error to finite-bank regret.
+\item Run one development check and a frozen paired visual comparison, with explicit controls for refresh, protection and downstream supervision.
+\item Test the complete causal account and decide on transfer once. Return all outcomes before Cube, including null results and infeasibility.
+\end{enumerate}
+No new results are claimed. All numerical thresholds below are proposed scientific choices, separate from the mathematical implications.
+
+\hd{1 \quad Define the failure before optimizing}
+\sub{A matched fork after representation formation}
+Use the previous 256-step warm-up and 2,048 common H1 steps. Freeze a copy at 2,304. Allocate updates 2,305--4,352 to the intervention and then use the same 665-update base-only tail through 5,017. The shared prefix provides a direct comparison against the same learned representation. Retain checkpoints 256, 768, 1,280, 1,792 and 2,304. Do not choose the most favorable starting checkpoint per method.
+
+On independent diagnostic scenes, use the same standardized ridge readout, 24 rotation paths and separate block and pusher translations. Add a second, newly rendered set with novel centers, background and pusher positions held common within pairs. Specify valid pose bounds, camera, scene seeds and a no-contact check before fitting. Use both encoder and projector. The primary readout remains the projected representation.
+
+\sub{Operational distinctions}
+For each seed record the reference trajectory independently of the intervention. As proposed thresholds, require controlled rotation error at or below .90 at a prespecified earlier reference visit, then an increase of at least .10 while pusher error increases by at most .05. Use the fixed 1,280 to 2,304 comparison for pre-existing loss. Use 2,304 to the common-H1 endpoint for a prevention test. Report all paired seeds, the prevalence of each event and the uncertainty of the scene-averaged change. Never select the main sample by observed loss.
+
+If block rotation is already unreadable, call a later improvement acquisition. If both factors fail, test global collapse using raw spread. If object state remains readable but action ranking fails, test predictive underuse. Even selective loss is evidence of a pattern. Attribution to pusher competition requires an intervention that changes the conditional component while controlling alternative explanations.
+
+\sub{Experimental subspaces and their limits}
+From the training history fit the existing conditional-response model. Let $F$ span the common action response perpendicular to the switch plane, and let $V$ span the conditional response. Use orthonormal bases. Detect rank deficiency before extracting directions. Reject unstable fits by lack of command overlap, an insufficient gap to the omitted subspace or poor agreement across independent folds. Record principal angles and response mass. These are predictive subspaces. Only disjoint physical interventions can establish that they correspond to the pusher and object.
+
+Use training-only visual cues for proposed optimization losses. Keep simulator state, segmentation labels, reward, contact flags and physical success outside all fitting and selection of individual updates. Report any use of separate simulator branches or extra image observations as added data and match it in the controls.
+
+\hd{2 \quad Certify what the mask removes}
+\sub{An ambiguity in the current calculation}
+The implementation pairs individual axes from two separately fitted subspaces. For example, let the compressed removal matrices be $\operatorname{diag}(3,1)$ and $\operatorname{diag}(2,0)$. The paired minimum is $+1$ in the displayed order and $-1$ after swapping the second basis. Both subspaces are unchanged. The old Frobenius leakage ratio is already invariant to such within-plane rotations at fixed mask and moments. The leakage failures cannot be dismissed as an axis-order artifact.
+
+\sub{Basis-invariant directional guarantee}
+For whitened four-dimensional history $h$, let $J=\E[z_t h^\top]$, $L=\E[z_{t+1}h^\top]$ and $R(M)=\operatorname{sym}(JML^\top)$, where $\operatorname{sym}(A)=(A+A^\top)/2$. Use the same uncentered moment convention as the training loss. Keep a common whitening map for the certificate over each block. Log deviations due to batch whitening and EMA separately. For $A=F^\top R F$ and $B=V^\top R V$ define
+\[
+ \gamma(M)=\lambda_{\min}(A)-\lambda_{\max}(B).
+\]
+For every unit pair $f\in\operatorname{span}F$, $v\in\operatorname{span}V$, $f^\top Rf-v^\top Rv\ge\gamma$. This is tight by choosing the two extreme eigenvectors. Orthogonal changes of either basis preserve the eigenvalues. No favorable axis pairing is possible. A negative old minimum also implies failure of this stronger test at the same fixed mask.
+
+\sub{A robust optimization problem}
+Use separate support strata $g$ for common and interaction-rich examples only where both planes are identifiable. Let hats denote estimates. For each stratum assume operator errors on the two compressed matrices are bounded by $r_{Fg},r_{Vg}$ uniformly over feasible masks, after within-plane alignment. For $C\in\{V^\top J,V^\top L\}$ assume a Frobenius error at most $e_C$. Solve for a symmetric $4\times4$ matrix, per-stratum nuisance scalars $b_g$ and common margin $m$.
+\[
+\begin{aligned}
+ \max\quad &m \quad\text{subject to}\quad 0\preceq M\preceq I,\quad \tr M\le2,\\
+ \widehat A_g(M)&\succeq(b_g+m+r_{Fg})I,\qquad
+ \widehat B_g(M)\preceq(b_g-r_{Vg})I,\\
+ \norm{\widehat C M}_F+ e_C\norm M_{\rm op}
+ &\le .10(\norm{\widehat C}_F-e_C).
+\end{aligned}
+\]
+Require $\norm{\widehat C}_F>e_C$ and a positive margin for use. Break ties by proximity to the preceding mask in a common coordinate system. Reject failed solves. H1 remains available outside the optimization.
+
+\hd{2 continued \quad Drift, uncertainty and refresh}
+\sub{Proof of the robust bound}
+For any unit vector the change in its quadratic form is bounded by the operator error. Subtracting the worst protected quadratic form from the smallest incumbent quadratic form therefore leaves at least $m$ in each stratum. Also
+\[
+ \norm{CM}_F\le\norm{\widehat C M}_F+e_C\norm M_{\rm op}
+ \le .10(\norm{\widehat C}_F-e_C)\le .10\norm C_F.
+\]
+A positive contrast alone permits two negative removal values. For an incumbent-suppression claim, additionally require a positive lower bound on the incumbent removal itself, for example $\widehat A_g\succeq (r_{Fg}+m)I$. The program is convex because the compressed matrices are affine in $M$ for frozen fits and the norm constraints are convex. Verify primal feasibility independently, including eigenvalues and tolerances. This certifies a contrast of removed cross-moments. It does not certify semantic preservation or a particular optimizer direction.
+
+\sub{How to obtain a uniform radius}
+For $U_X=X^\top J$ and $W_X=X^\top L$, $X\in\{F,V\}$, suppose the errors in these two factors are bounded by $a_X,d_X$ in operator norm. Expand the product around the estimates. Because $\norm M_{\rm op}\le1$ and symmetrization cannot increase this norm, a valid radius is
+\[
+ r_X=a_X\norm{\widehat W_X}_{\rm op}
+       +d_X\norm{\widehat U_X}_{\rm op}+a_X d_X .
+\]
+This bound includes errors in the fitted subspaces if the factor bounds include them. Use frozen bases and whitening estimated on a separate fit set for a conditional claim. Clip the visual features and histories at prespecified levels. For independent episode-level matrix entries in $[-B,B]$, Hoeffding and a union bound over $p$ entries give entry error $B\sqrt{2\log(2p/\alpha)/n}$. Multiply by the square root of the relevant matrix size for a conservative Frobenius bound. Report vacuity. Conditional claims concern the clipped distribution and fitted proxy basis. A bootstrap radius is an empirical diagnostic unless its coverage is separately justified.
+
+\sub{Event-triggered validity}
+At the start of each proposed 128-step block, recompute the moments on an independent support fold. Reuse the old mask only if its current lower margin and leakage pass. Otherwise refit it and test the new candidate using disjoint data. During a block, additional compressed drift bounds $d_F(t),d_V(t)$ reduce the margin to $m-d_F(t)-d_V(t)$ by the same proof. Expand leakage radii similarly. Without such envelopes, claim validity at measured checkpoints only. If validity expires, switch to H1. Refresh or reset mask-dependent EMA state consistently in every aligned control. Do not attribute a benefit of moment resets to conditioning.
+
+\hd{3 \quad Protect the realized encoder update}
+\sub{A common reference avoids cumulative drift}
+Run the original common H1 trajectory once per seed, using matched data and randomness. Save its checkpoints through the common tail. At each intervention block form a proposed CPA continuation from the current accepted state and a matched H1 continuation from that same state. The latter isolates a local effect. The original uninterrupted H1 trajectory supplies the global reference.
+
+Use frozen, training-only visual targets for common pusher position and motion and for object pose response. Estimate position and orientation from images with the archived color-based extractor and record its failures. Treat this as weak visual supervision and include an H1 control with the same information, branch opportunities and selection budget. Use a single prespecified readout class, a disjoint fitting fold and common assessment examples. Measure per-episode clipped prediction error in $[0,1]$. A geometric-only variant must remain separate.
+
+\sub{Acceptance and a finite-sample statement}
+Let $R_j$ be a protected risk, $j$ indexing pusher and object state. For a candidate $c$ and the uninterrupted reference $b_t$, define $D_i=\ell_j(c;i)-\ell_j(b_t;i)\in[-1,1]$. On a fresh guard sample independent of candidate construction, accept only if
+\[
+ \bar D+\sqrt{2\log(K/\alpha)/n}\le\epsilon_j .
+\]
+Here $K$ bounds all proposed candidates, constraints and visits, including the tail. Compare the candidate's interaction risk with the local plain H1 continuation using the same upper bound on the risk difference and a strictly negative threshold. The matched H1 candidate gets the paired training loss and the same check against plain H1. For each candidate conditioned on the past, one-sided Hoeffding gives failure probability at most $\alpha/K$. Summing conditional failure probabilities yields simultaneous coverage at least $1-\alpha$. Since every accepted state is compared directly to $b_t$, the final excess risk is at most $\epsilon_j$, without adding the per-block budgets.
+
+The local H1 continuation also needs the global check. If no continuation qualifies, restore the complete reference checkpoint, including optimizer, EMA, normalization buffers and RNG. Its excess risk is exactly zero. Recheck the final tail. Report reference resets, active fraction and the performance of the proposed trajectory before any final fallback.
+
+\sub{Feasibility is part of the result}
+A small independent guard sample may make this bound loose. For example, with $K=100$, $\alpha=.05$ and $n=256$, the radius is .244. Do not describe that as a .05 guarantee. Use exact empirical constraints on a fixed training anchor bank for the practical variant, then reserve untouched episodes for a separate end-to-end population check. Reuse of an adaptive anchor bank supports only an empirical claim. The strict variant abstains when uncertainty is too large. Show the distinction in every table.
+
+\hd{4 \quad Improve decisions through object effects}
+\sub{Train on what differs between candidate commands}
+On training-only starts, branch several common candidate commands from identical visual histories. Extract weak block-motion and orientation targets from the resulting images. Remove the predictable pusher-only component with a regression fitted on disjoint folds. Freeze this nuisance regression within each block. Compare differences between paired commands, stratified by common and interaction-rich support. Include an image-only state anchor to prevent residualization from erasing useful absolute object pose.
+
+Add a low-capacity training readout for candidate-relative visual goal scores. For a score vector $s$ over a bank of size $k$, use $P=I-\mathbf1\mathbf1^\top/k$ and fit $\norm{P(s-y_{\rm vis})}^2/k$. Marginalize or condition on the same pusher and goal cues in each comparison. Match branch data, architecture, number of updates and training labels in the H1 control. Discard this readout before the locked downstream evaluation. Test zero-branch deployment and disclose the simulator interaction budget used to train. The resulting method is image-supervised through the proxy and uses extra training rollouts.
+
+\sub{Why centering is meaningful}
+For any error vector $e$, expanding the pairwise squares yields
+\[
+ \frac{1}{k^2}\sum_{a,b}(e_a-e_b)^2=\frac{2}{k}\norm{Pe}_2^2.
+\]
+Thus a common start-dependent score offset receives no reward. A model must explain relative differences among actions. This still allows pusher effects, so the conditional residual and shared-command controls matter.
+
+Let $v$ be true conditional expected utilities on the fixed bank, $a^*=\arg\max v_a$ and $\hat a=\arg\max s_a$. Subtract the mean error from $e=s-v$. Since $s_{\hat a}\ge s_{a^*}$,
+\[
+ v_{a^*}-v_{\hat a}\le (Pe)_{\hat a}-(Pe)_{a^*}
+ \le\sqrt2\norm{Pe}_2.
+\]
+The final step is Cauchy--Schwarz on the difference of two coordinate vectors. If the oracle margin exceeds the bound, the winner is unchanged. If $v_{\rm vis}$ is only a visual surrogate, add $\sqrt2\norm{P(v_{\rm vis}-v)}_2$ to the analogous surrogate bound. Report the surrogate disagreement on held-out physical outcomes.
+
+This controls regret for the score being evaluated. A lower training loss need not transfer to a newly fitted head. Evaluate the same centered error and paired ranking on the locked switched scorer itself. Compare actual joint success directly. The proof neither promises an improvement over H1 nor legitimizes choosing a favorable controller after testing.
+
+\hd{5 \quad Run one controlled visual comparison}
+\sub{Development and freeze}
+Use two new development seeds, 7510 and 7511, with training and validation data only. Start with unit tests for subspace rotations, singular fits, worst-case matrix perturbations, equal masks, zero contrast, basis transport, actual rollback and decision offsets. Replay the prior calibration procedure on the development checkpoints. The archived diagnostics alone cannot recover every full subspace matrix.
+
+Then run one short, matched visual feasibility pass. Measure feasible margins, accepted blocks, mask movement, finite-step preservation, proxy quality, branch cost and peak memory. Require a measurable conditional update, a verified restoration path and positive supported margins in both development seeds before spending the main budget. If strict population bounds abstain, report that separately. Do not weaken a bound after inspecting the test set. If the empirical method also never changes the model, stop with an infeasibility result.
+
+\sub{Proposed arms}
+\begin{center}\small
+\begin{tabular}{lp{4.92in}}\toprule
+Arm & Purpose\\\midrule
+H1 & Uninterrupted common H1 reference.\\
+Late H1 & Strongest previous learned-encoder point estimate. Follow its original base then H1 schedule.\\
+Frozen CPA & Prior late schedule, now matched for boundary handling.\\
+Refreshed CPA & Same original mask objective, refreshed periodically. Isolates simple recalibration.\\
+Matched H1 & Same paired visual training loss, anchor checks, data, opportunities and budget as the full method, with zero subtraction.\\
+Dynamic spectral & Same constraints, branch data, acceptance tests and refresh schedule. Replace the worst-direction objective by mean spectral contrast.\\
+Dynamic CPA & Full procedure. Test the worst-direction margin and the realized update, with object and pusher anchors.\\\bottomrule
+\end{tabular}
+\end{center}
+For a fair spectral comparison impose common leakage and basic feasibility constraints on both. Report the accepted exposure separately. If matching a feasibility requirement makes the competing methods identical, report the degeneracy. Include component removals on development data. Preserve a no-auxiliary dynamic variant as a prespecified secondary arm if resources allow. Strict concentration-based acceptance is a supplementary feasibility track, separate from the empirical primary.
+
+\sub{Resources}
+Start with 20 matched seed groups 7600--7619, giving 140 primary endpoints. Run 7600--7609 on GPU 0 and 7610--7619 on GPU 1, with one training process per device. Reuse only identical prefixes and account for extra branches and rejected steps. Record actual forward/backward passes and wall time. The main compute estimate must follow pilot throughput. No jobs are scheduled by this plan.
+
+\hd{6 \quad Downstream decision and stopping rule}
+\sub{Keep the outcome independent}
+The episode manifest contains 1,869 test episodes. After excluding the three recent PushT banks and requiring at least 41 frames, 845 remain eligible. Propose 800 for the final test and leave 45 unused. Verify earlier exposure across older archives before freezing the manifest. Use the previous 512 and 256 only as separate replications. Reserve disjoint training sources for encoder updates, branch targets, mask estimation, readout fitting, checks and evaluation-head fitting. Remove any overlapping held-out sources from every competing encoder stream. Preserve the old head's 576 fitting and 192 calibration starts when disjoint. Freeze episode IDs, command banks, inputs, visual labels, seeds, source hashes and thresholds.
+
+Keep the 32-command-sequence bank, 25-command horizon, zero-action option and switched decision procedure. Refit it identically per encoder, with matched initialization and minibatch order. Score native, constant, protected, non-idle and literal fixed-H1-head transfers as diagnostics. Report coverage, joint success, pose, regret, within-start rank, motion response, centered score error, small and large targets, idle behavior and paired harms. Include the command-only and RGB controls.
+
+\sub{Power and inference}
+Use the archived paired outcome variance as planning input. The late CPA versus common-H1 estimate gives variance components of about .000586 by seed, zero by source after truncation and .1843 residual. The approximation $3.87\sqrt{v_s/S+v_t/T+v_e/(ST)}$ gives a detectable difference near 2.47 pp for $S=20,T=800$. This is illustrative. The zero estimate does not establish zero source variance. Before testing, stress-test nonzero source variance, abstention and higher disagreement. Label the study estimation-only if 80\% power for 3 pp is unsupported. Use 10,000 paired, crossed seed--source bootstrap draws with paired scene resampling and a frozen simultaneous family. Publish individual seeds and leave-one-out results.
+
+\sub{One decision before Cube}
+Require all of the following for a positive CPA claim.
+\begin{enumerate}
+\item The matched H1 comparison shows at least +3 pp in fresh switched success and a positive simultaneous lower bound. Demonstrate positive lower bounds against refresh-only CPA and matched dynamic spectral. Report the other controls, including late H1, regardless of ranking.
+\item On targets displaced at least 20 px, show a positive lower bound versus matched H1. For smaller targets, require a lower bound above $-3$ pp. Show that removing idle preserves the direction.
+\item Show reduced controlled object rotation error versus matched H1 with a positive lower bound on the reduction. Require an upper bound below .05 on pusher error increase. Measure active exposure and all rejected interventions. Require an actual loss event before making a lock-in claim.
+\end{enumerate}
+If the controls explain the gain, attribute it accordingly. If no identifiable loss occurred, report acquisition or action use. Stop for review even if every criterion passes.
+
+\hd{Implementation and prior work}
+\sub{Repository map}
+Build under \texttt{src/mh\_peira\_svreg/} and \texttt{experiments/cpa\_dynamic/} in a new implementation commit after review. Keep the timing archive immutable.
+\begin{itemize}
+\item Reuse \texttt{adaptive.py} for the current switching fit and \texttt{direction.py} for the residual moments. Add a tested subspace solver and a separate validation routine for positive margin, leakage, conditioning and infeasibility.
+\item Extend the training tree in \texttt{experiments/cpa\_timing/} through a separate runner that restores optimizer, RNG, readout, moment estimators and buffers. Verify that rollback reproduces the next H1 update exactly. Distinguish a local continuation from the independent H1 trajectory.
+\item Retain \texttt{experiments/cpa\_decision/fit.py} and the original switched rule. Add a training-only relative-action objective and a portable replay audit. No changes to the evaluation planner.
+\item Archive paired images, masks, estimated confidence radii, subspace angles, drift, anchor errors, intervention decisions, fallback frequency, gradient distances, step counts and all simulator outcomes.
+\end{itemize}
+\sub{Figures to return}
+Show a paired failure timeline, a plot of the weakest directional margin and leakage against time, an acceptance and abstention diagram, controlled rotation and translation sweeps, a preservation versus recovery plot, matched-regret curves, paired confidence intervals and the first qualifying win and loss. Plot proxy sign and physical response separately.
+
+\sub{Novelty boundary}
+The candidate contribution is a subspace-wide condition on removed temporal predictive information coupled with an independently checked realized update and a downstream test of action differences. A periodic refresh, a replay constraint or a rejection rule in isolation is insufficient to establish novelty. The current repository already contains robust spectral proposals, anchor preservation, switching heads and abstention.
+
+\href{https://arxiv.org/abs/1706.08840}{Lopez-Paz and Ranzato, Gradient Episodic Memory (2017)} motivates comparison with constrained updates for preserving prior behavior. \href{https://proceedings.mlr.press/v97/laroche19a.html}{Laroche, Trichelair and Tachet des Combes, Safe Policy Improvement with Baseline Bootstrapping (2019)} motivates uncertainty-aware fallback. Their settings and guarantees differ from visual CPA. The proposed proofs here are elementary conditional statements. A new learning-method claim still requires prior-art review and the controlled experimental comparison.
+
+\sub{Evidence base}
+Branch \texttt{ChristianLin0420/SADL}, \texttt{codex/mh-peira-svreg},\\
+commit \texttt{e7e526674eebd706970dfdfca251fd858a678a13}.\\
+See \texttt{docs/mh\_peira/conditional/timing/} for the report, recorded diagnostics, decisions and contrasts used to design the study.
+\end{document}
