@@ -104,7 +104,7 @@ def paired(s, k, net, d, w, source):
         v = current.copy()
         v[:, :, idx] = current[:, ::-1, idx]
         out[name] = apply(v)
-    if k in ("C", "F", "N", "W", "P", "Q", "Y", "D", "EC", "EF"):
+    if k in ("C", "F", "N", "W", "P", "Q", "Y", "D", "EC", "EF", "RC", "RF"):
         out["response"] = response_metrics(s, k, z[:, :3], d, source)
     return out
 

@@ -10,7 +10,7 @@ def main(g):
     frames = np.stack(
         [np.load(R / f"frame{i}.npy") for i in range(40000, 40128)]
     ).reshape(-1, 8, 224, 224, 3)
-    todo = [(s, k) for k in KEYS + ["K"] for s in [7520 + g, 7522 + g]]
+    todo = [(s, k) for k in KEYS + ["K", "RC", "RF"] for s in [7520 + g, 7522 + g]]
     while todo:
         for s, k in list(todo):
             file = OUT / f"{s}_{k}_native.npy"
