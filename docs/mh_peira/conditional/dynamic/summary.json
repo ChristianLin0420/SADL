@@ -1,0 +1,29 @@
+{
+  "stats": [
+    {
+      "coverage": 111,
+      "large": 86,
+      "proxy_mismatch": 0.034912109375,
+      "physical_rate": 0.242431640625,
+      "proxy_rate": 0.25244140625,
+      "strict": 0,
+      "passed": false,
+      "updates": 1536,
+      "seconds": 1137.9525095494464,
+      "peak": 56703290880
+    },
+    {
+      "coverage": 111,
+      "large": 86,
+      "proxy_mismatch": 0.034912109375,
+      "physical_rate": 0.242431640625,
+      "proxy_rate": 0.25244140625,
+      "strict": 0,
+      "passed": false,
+      "updates": 1920,
+      "seconds": 1286.3265791982412,
+      "peak": 56966898688
+    }
+  ],
+  "proofs": 115
+}

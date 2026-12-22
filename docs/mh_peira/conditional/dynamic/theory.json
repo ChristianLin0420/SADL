@@ -1,0 +1,12 @@
+{
+  "trials": 500,
+  "rotation_max": 4.440892098500626e-16,
+  "sdp_rotation_max": 1.0022103591467157e-08,
+  "perturbation_ratio": 0.2635417115134283,
+  "regret_ratio": 0.45096163055324034,
+  "regularized_margin": 0.9699999899781133,
+  "guard_256": 0.24368432544005064,
+  "guard_128": 0.34462167797505866,
+  "vacuous_mask_rejected": true,
+  "offset_invariance": true
+}

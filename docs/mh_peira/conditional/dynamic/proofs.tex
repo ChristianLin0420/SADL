@@ -1,0 +1,50 @@
+\hd{Why a negative result can be conclusive}
+\sub{Directional statement}
+Let $h$ be four standardized command coordinates and let $J=\E[z_t h^\top]$, $L=\E[z_{t+1}h^\top]$. In stratum $g$ define $R=\operatorname{sym}(JML^\top)$ and $A=F^\top RF$, $B=V^\top RV$ for two orthonormal two-dimensional bases. Write $s_g$ for the positive maximum of the two products of projected operator norms, with floor $10^{-14}$. For a symmetric $0\preceq M\preceq I$ with $\tr M\le2$, set
+\[
+ m(M)=\min_g\min\{\lambda_{\min}(A),\lambda_{\min}(A)-\lambda_{\max}(B)\}/s_g .
+\]
+The normalization is per stratum. For all unit $x,y$, the Rayleigh quotient gives $x^\top Ax\ge\lambda_{\min}(A)$ and $y^\top By\le\lambda_{\max}(B)$. Equalities hold simultaneously at the extremizing eigenvectors. Orthogonal basis changes preserve both extrema. The two tests enforce positive removal and positive relative contrast. Merely comparing corresponding axes fails, as $A=\mathrm{diag}(3,1)$ and $B=\mathrm{diag}(2,0)$ have paired differences of one but worst contrast $-1$.
+
+\sub{An upper bound independent of the mask optimizer}
+For each group take positive semidefinite $U_g,V_g,W_g$ with $\tr U_g=\tr V_g$ and $\sum_g\tr(U_g+W_g)=1$. Here $V_g$ is a dual weight, distinct from the response basis $V$. Write $J_F=F^\top J$, and likewise for the other projections. Form
+\[
+ C=\sum_g \frac{\operatorname{sym}\left[L_F^\top(U_g+W_g)J_F-L_V^\top V_gJ_V\right]}{s_g}.
+\]
+Cyclicity of trace and the PSD trace inequality imply
+\[
+ \langle C,M\rangle =\sum_g\frac{\tr((U_g+W_g)A)-\tr(V_gB)}{s_g}
+ \ge m(M)\sum_g\tr(U_g+W_g)=m(M).
+\]
+This remains true if leakage constraints are removed, or if both fitted and check moments are included together. If $C\prec tI$, then $m(M)\le 2\max(0,t)$. With numerical slack $M\succeq-\eta I$ and $\tr M\le2+\delta$, apply the same inequality to $M+\eta I$ in the upper bound to obtain
+\[
+ m(M)\le (2+\delta+4\eta)\max(0,t)-\eta\tr C .
+\]
+We use $\eta=10^{-7}$ and $\delta=10^{-6}$. A bound below the required margin excludes every eligible mask, including those a different solver might produce. A loose bound is inconclusive.
+
+\sub{Verification boundary}
+A separate cone program proposes weights. We form integer Gram matrices, normalize traces exactly, interpret each stored projected moment and scale as its binary rational value, and check $tI-C\succ0$ by successive positive pivots and Schur complements over the rationals. The verifier checks all archived certificates without a GPU or SDP solver. The proof is for those stored matrices. Sampling error, plane identification, different conditioning features and the population are outside its scope.
+
+\hd{Preservation and the decision link}
+\sub{Drift and leakage}
+For two projected moments $Q,S$ and perturbations with operator norms $d_Q,d_S$, expanding the difference of $QMS^\top$ gives two linear terms and one cross term. The triangle inequality, $\norm M_2\le1$ and symmetrization bound the change by
+$ d_Q\norm S_2+d_S\norm Q_2+d_Qd_S$.
+Applying the Rayleigh quotient to the perturbation subtracts at most the sum of the two plane radii from the contrast, and only the first radius from removal. For $\norm{X-\widehat X}_F\le e<\norm{\widehat X}_F$, the forward and reverse triangle inequalities give
+\[
+ \frac{\norm{XM}_F}{\norm X_F}\le
+ \frac{\norm{\widehat XM}_F+e\norm M_2}{\norm{\widehat X}_F-e}.
+\]
+An unsupported denominator requires abstention. These statements condition on fixed coordinates. For fitted Cholesky factor $L_0$ and batch factor $L_b$, the cross moments change by right multiplication with $(L_b^{-1}L_0)^\top$ when the raw moment is held fixed. We test this coordinate change separately. It cannot bound all minibatch or optimizer drift. The actual symmetrized loss subtracts $2R$ before the EMA. A plane certificate alone makes no assertion about the sign of the optimizer step or semantic identity.
+
+\sub{Realized update and rollback}
+For each candidate compare bounded losses to the uninterrupted same-seed H1 state. A paired difference in $[-1,1]$ has one-sided Hoeffding tail at most $\exp(-nr^2/2)$ for a fresh independent bank conditional on all previous decisions. Set $r=\sqrt{2\log(K/\alpha)/n}$ and sum the conditional probabilities over at most $K$ comparisons. With probability at least $1-\alpha$, each accepted difference is bounded by its sample mean plus $r$. Direct comparison to the same reference trajectory avoids accumulation. Restoring that trajectory gives zero excess by identity. With $K=100$ and $\alpha=.05$, the radii are .244 for 256 anchors and .345 for 128 starts. Adaptive reuse invalidates this population argument here. The practical procedure checks empirical differences only and the strict procedure abstains.
+
+\sub{Action differences}
+For $k$ candidates set $P=I-\mathbf1\mathbf1^\top/k$. Expanding squares yields
+$k^{-2}\sum_{i,j}(e_i-e_j)^2=2\norm{Pe}_2^2/k$.
+If $i$ maximizes true utility $v$ and $j$ maximizes score $s$, then for $e=s-v$,
+\[
+ 0\le v_i-v_j\le e_j-e_i
+ = (\mathbf e_j-\mathbf e_i)^\top Pe\le\sqrt2\norm{Pe}_2 .
+\]
+The middle inequality uses $s_j\ge s_i$. If the true gap is larger than this bound, a wrong selection is impossible. Substituting a proxy adds at most $\sqrt2\norm{P(v_{\rm proxy}-v)}_2$ by the triangle inequality. The auxiliary head is refit and discarded. Its regression error does not upper-bound the final decision head's error. Physical regret is checked on actual outcomes.

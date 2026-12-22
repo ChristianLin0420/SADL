@@ -1,0 +1,172 @@
+{
+  "trials": {
+    "fork": {
+      "steps": 2048,
+      "parameters": 8969540
+    },
+    "H1": {
+      "steps": 2176,
+      "parameters": 8969540
+    },
+    "LHP1": {
+      "steps": 128,
+      "parameters": 8969540
+    },
+    "HP1": {
+      "steps": 128,
+      "parameters": 8969540
+    },
+    "C1": {
+      "steps": 128,
+      "parameters": 8969540,
+      "ema_difference": 6.167256287881173e-06,
+      "ema_noise_equal": true
+    },
+    "CA1": {
+      "steps": 128,
+      "parameters": 8969540,
+      "ema_difference": 4.758933755510952e-06,
+      "ema_noise_equal": true
+    },
+    "R1": {
+      "steps": 128,
+      "parameters": 8969540,
+      "ema_difference": 0.0024199504405260086,
+      "ema_noise_equal": true
+    },
+    "H2": {
+      "steps": 2304,
+      "parameters": 8969540
+    },
+    "LHP2": {
+      "steps": 128,
+      "parameters": 8969540
+    },
+    "HP2": {
+      "steps": 128,
+      "parameters": 8969540
+    },
+    "C2": {
+      "steps": 128,
+      "parameters": 8969540,
+      "ema_difference": 8.199172611966787e-07,
+      "ema_noise_equal": true
+    },
+    "CA2": {
+      "steps": 128,
+      "parameters": 8969540,
+      "ema_difference": 9.804783758227131e-07,
+      "ema_noise_equal": true
+    },
+    "R2": {
+      "steps": 128,
+      "parameters": 8969540,
+      "ema_difference": 0.0012982063926756382,
+      "ema_noise_equal": true
+    }
+  },
+  "pca": {
+    "fork": [
+      {
+        "top": [
+          0.05738485465020067,
+          0.007481906851358532,
+          0.0005600269470981971,
+          0.000200555831175928,
+          0.000141650388548514,
+          7.123928013131933e-05,
+          3.5433920888471264e-05,
+          3.3217198506961524e-05,
+          2.8878914118384168e-05,
+          2.1347370203844526e-05
+        ],
+        "gap": 0.13060356031132955
+      },
+      {
+        "top": [
+          0.05606588560510227,
+          0.007357159660621488,
+          0.0005741518078390547,
+          0.00019087006102386347,
+          0.00013326042995294757,
+          7.085562607910133e-05,
+          3.879314038781974e-05,
+          3.157703223680609e-05,
+          2.9475387861867415e-05,
+          2.306101415663123e-05
+        ],
+        "gap": 0.06655610822378068
+      }
+    ],
+    "H1": [
+      {
+        "top": [
+          97.38463319019651,
+          0.18580035757118846,
+          0.04104402807493286,
+          0.008150609825110258,
+          0.004847675477775107,
+          0.0031650643983844448,
+          0.001269333152209032,
+          0.0007629605308128468,
+          0.0006731134811508048,
+          0.0004690452760888304
+        ],
+        "gap": 0.11776107155414756
+      },
+      {
+        "top": [
+          95.69496200996181,
+          0.17286802912825688,
+          0.04021183446071715,
+          0.00875449767367837,
+          0.004741525473357579,
+          0.002716510885779122,
+          0.0011865994301115692,
+          0.0007435281334872551,
+          0.0005903230309118629,
+          0.0004669697263601306
+        ],
+        "gap": 0.20605152068266466
+      }
+    ]
+  },
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "h5py": "3.16.0",
+    "clarabel": "0.11.1",
+    "hdf5plugin": "6.0.0",
+    "pymunk": "7.2.0",
+    "pygame": "2.6.1",
+    "stable-worldmodel": "0.1.0"
+  },
+  "code": {
+    "experiments/cpa_dynamic/sanity.py": "6569cd027fb997c3cc010b7b2f23c840d20e7d0e246c363b50c726f6a6c8bd7a",
+    "experiments/cpa_dynamic/cases.py": "a2f7c6d8bff321c5cfeb9042d07b56f84709f94faabaa7070d373fd659064dc0",
+    "experiments/cpa_dynamic/prepare.py": "b5626c0beaafa568bf87163d6d8e679764fe087f97a4f43efa3132b14a0078a7",
+    "experiments/cpa_dynamic/score.py": "fff9d233e3f2ca0c9c8e2cdc6d28ea9b8fdc61668e2cc955b06589b8926d4415",
+    "experiments/cpa_dynamic/smoke.py": "8fbe79602aa4394368063b4b8a5e97c876f6e7b20eeb54caead1b21b780d3d8f",
+    "experiments/cpa_dynamic/replay.py": "998608e02127b2f8a359c1346bda568cdb0117ec11b76ad28b20f0b0dc272d2c",
+    "experiments/cpa_dynamic/audit.py": "77b9061dff63e0f56fb94c52a56d903eed57c7e33f200ad1d7ba3f7def0a3aad",
+    "experiments/cpa_dynamic/certificate.py": "bb8d3074a9b6b7a0c7ef58f598bfd8ebca5ed3b57295f6e1f89e20b399a4a2ba",
+    "experiments/cpa_dynamic/legacy.py": "90804ea1d7bd01200b3e9d14e2d2433517bc9a3bcc105886cba65c30629afeb2",
+    "experiments/cpa_dynamic/analysis.py": "cabe90e4adb23ebd670be5c189a5aabab692b4fdac1a291552ef7f1b1686ec43",
+    "experiments/cpa_dynamic/theory.py": "8d3fccc172cc12413b34d62a74fed750903121d0720e380d5b626fcfc47fbf2f",
+    "experiments/cpa_dynamic/trajectory.py": "5dc629cf7fbf2a73c14f27aa0eac4adf2c3d300fd426dd9880685542825b4f04",
+    "experiments/cpa_dynamic/checkpoints.py": "c349b16ea4a9d8cd41cc875477e09a6bde1ba7187311dab7a055f3a53246f383",
+    "experiments/cpa_dynamic/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/cpa_dynamic/update.py": "4c0cac08caa27ee3a5b7698101199f74be0761214f675450a64b972ff53cd450",
+    "experiments/cpa_dynamic/matched.py": "2390a92ab147fd4ed3cc0f6080de23b0e38cedc90f57a2909aaa436c819bdeee",
+    "experiments/cpa_dynamic/validation.py": "cb9034ed68561d071df334c29b21dd767e0e51f4765f548dc05cf1cdbe956b43",
+    "experiments/cpa_dynamic/targets.py": "76287e984d811b73e411c4ba162a677538f0785e2e5e7706ee1b099aedfe6ab1",
+    "experiments/cpa_dynamic/scenes.py": "338f943b02a30f5e711567ea10b6b67234c509c25de375684b0f8ad5ef16a47e",
+    "experiments/cpa_dynamic/archive.py": "3dd9ab9012c6fc430b38e375e23935a6a8b8357f62b148efa0495875990e5ddb",
+    "experiments/cpa_dynamic/witness.py": "f80cb5f7fb410ed6775e1889123722c4eb7715b03ee518710f96ed7e52331f3a",
+    "experiments/cpa_dynamic/common.py": "36a9f9c0dee5a98928c6ff30fbdb70651417466cfb7076a81c99b1274dab8705",
+    "experiments/cpa_dynamic/pilot.py": "6ffe320c1327f090563eb704fe829983b6c27263f760c121c78f74958e9e5153",
+    "src/mh_peira_svreg/dynamic.py": "5e04bb25698a62bfdd5dd73f4d5ecb2fb70c08d3c50d5a0a7ba7d1ec75922739"
+  }
+}

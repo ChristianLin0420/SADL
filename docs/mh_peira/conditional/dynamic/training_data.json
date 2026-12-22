@@ -1,0 +1,16 @@
+{
+  "episodes": 512,
+  "candidates": 32,
+  "commands": 25,
+  "observations": 16384,
+  "motion": 0.8787841796875,
+  "hit": 0.27667236328125,
+  "object_hit": 0.28936767578125,
+  "motion_support": 509,
+  "fallback": 14,
+  "hashes": {
+    "runs/dynamic/aux.npz": "59a60958046baa1aa58e833587051ee5ef103cbb97ec2859e17c268620572219",
+    "runs/dynamic/visual.npy": "0c70d0709bfe0f04abc3e9262fdba2c1fa41c9a4d6514248925a19474dabd752",
+    "runs/dynamic/sweeps.npz": "73a22e5b92b33ce5073ea3949b51051e2cdfabe3c50d17afdefb095c117deef6"
+  }
+}
