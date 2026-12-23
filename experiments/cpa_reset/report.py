@@ -131,7 +131,7 @@ long = []
 spl = np.load(root / "split.npz")
 for file in sorted((root / "out").glob("*.json")):
     tag = file.stem
-    if "smoke" in tag:
+    if "smoke" in tag or " " in tag:
         continue
     raw = json.loads(file.read_text())
     side = json.loads(
@@ -191,7 +191,11 @@ for p, group in L.groupby("panel"):
 if paired:
     write(pd.DataFrame(paired), "paired")
 pr = pd.DataFrame(
-    [json.loads(f.read_text()) for f in (root / "probes").glob("*.json")]
+    [
+        json.loads(f.read_text())
+        for f in (root / "probes").glob("*.json")
+        if " " not in f.name
+    ]
 ).sort_values(["name", "step"])
 write(pr, "probes")
 fig, ax = plt.subplots(1, 3, figsize=(13.5, 4.55))
@@ -239,3 +243,312 @@ save(
 print(small.to_string(index=False))
 print(runs.tail(8).to_string(index=False))
 print("Max profile gradient FD difference", abs(a.grad - a.fd).max())
+# Cluster physical twins. Never treat the 4,096 rollouts as independent scenes.
+rows = []
+byroot = []
+bank = None
+for path in sorted(root.glob("cross_*.npz")):
+    if " " in path.name:
+        continue
+    name = path.stem[6:]
+    v = np.load(path)
+    hit = (v["hits"] > 0).astype(float)
+    if bank is None:
+        bank = hit
+    else:
+        np.testing.assert_array_equal(bank, hit)
+    assert hit.shape == (128, 2, 16)
+    reach = hit.max(-1)
+    conflicts = (reach.min(1) > 0) & ((hit[:, 0] * hit[:, 1]).sum(1) == 0)
+    r = dict(
+        name=name,
+        oracle=reach.mean(),
+        uniform=hit.mean(),
+        conflicts=int(conflicts.sum()),
+        sensitivity=v["sensitivity"].mean(),
+        action_r2=1 - v["mse"].sum() / v["effect"].sum(),
+        interaction_r2=1 - v["residual"].sum() / v["interaction"].sum(),
+    )
+    vals = {}
+    for key in ["pred", "realized", "swap", "action"]:
+        score = v[key]
+        chosen = score.argmin(-1)
+        got = np.take_along_axis(hit, chosen[..., None], axis=2)[..., 0]
+        vals[key] = got
+        r[key] = got.mean()
+        r[key + "_conflict"] = got[conflicts].mean() if conflicts.any() else np.nan
+        pos = hit[:, :, :, None] * (1 - hit[:, :, None, :])
+        order = score[:, :, :, None] - score[:, :, None, :]
+        denom = pos.sum((2, 3))
+        mask = denom > 0
+        r[key + "_auc"] = (
+            (pos * ((order < 0) + 0.5 * (order == 0))).sum((2, 3))[mask] / denom[mask]
+        ).mean()
+    rows.append(r)
+    for j in range(128):
+        for p in (0, 1):
+            byroot.append(
+                dict(
+                    name=name,
+                    root=j + 126000,
+                    pose=p,
+                    conflict=int(conflicts[j]),
+                    available=reach[j, p],
+                    **{k: arr[j, p] for k, arr in vals.items()},
+                )
+            )
+if rows:
+    write(pd.DataFrame(rows), "intervention")
+    write(pd.DataFrame(byroot), "intervention_roots")
+pressure = [
+    row
+    for f in root.glob("pressure_*.json")
+    if " " not in f.name
+    for row in json.loads(f.read_text())
+]
+if pressure:
+    write(pd.DataFrame(pressure), "pressure")
+# Compare all three paired contrasts with a shared root bootstrap across fits.
+if paired:
+    wide = []
+    for panel, group in L.groupby("panel"):
+        V = group.pivot(index=["episode", "start"], columns="name", values="success")
+        pref = "secondary_" if panel == "development" else ""
+        for which in ("normal", "lo", "hi"):
+            for mode in ("direct", "cem"):
+                for method in ["host", "J", "forward"]:
+                    diff = []
+                    for seed in (9501, 9502, 9503):
+                        name = f"{pref}{seed}_S_{which}_{mode}"
+                        other = name.replace("_S_", f"_{method}_")
+                        if name in V and other in V:
+                            diff.append((V[name] - V[other]).to_numpy())
+                    if not diff:
+                        continue
+                    a = np.stack(diff)
+                    rnd = np.random.default_rng(9535)
+                    boot = (
+                        a[
+                            rnd.integers(len(a), size=(10000, len(a), 1)),
+                            rnd.integers(a.shape[1], size=(10000, 1, a.shape[1])),
+                        ].mean((1, 2))
+                        * 100
+                    )
+                    lo, hi = np.percentile(boot, [2.5, 97.5])
+                    wide.append(
+                        dict(
+                            panel=panel,
+                            order=which,
+                            mode=mode,
+                            control=method,
+                            nfits=len(a),
+                            delta_pp=100 * a.mean(),
+                            lo=lo,
+                            hi=hi,
+                        )
+                    )
+    write(pd.DataFrame(wide), "comparisons")
+    fig, ax = plt.subplots(1, 4, figsize=(15.5, 4.6))
+    for z in ax:
+        z.grid(axis="y", alpha=0.25)
+        z.set_axisbelow(True)
+    for z, (p, m) in zip(
+        ax,
+        [
+            ("official", "direct"),
+            ("official", "cem"),
+            ("development", "direct"),
+            ("development", "cem"),
+        ],
+    ):
+        keys = ["host", "J", "forward", "S"]
+        for i in range(9501, 9504):
+            names = [
+                ("secondary_" if p == "development" else "") + f"{i}_{k}_normal_{m}"
+                for k in keys
+            ]
+            y = runs.set_index("name").success.reindex(names)
+            xx = np.arange(4) + (i - 9502) * 0.065
+            z.plot(xx, y, color="#b2b8c2", lw=1, zorder=1)
+            z.scatter(xx, y, c=[colors[k] for k in keys], s=34, zorder=3)
+        z.set_ylim(43, 94)
+        z.set(
+            title=("Public" if p == "official" else "Disjoint") + " · " + m.upper(),
+            xticks=range(4),
+            xticklabels=keys,
+            ylabel="Successes / 100",
+        )
+    save(
+        fig,
+        "controllers",
+        "PushT final checkpoints on identical starts",
+        "Each line connects one training seed. Both panels use 100 starts. Public includes training episodes. Disjoint excludes training episodes.",
+    )
+
+# Link forks to their exact parent. Evaluate the two-consecutive-log rule.
+order_rows = []
+for name, track in pr.groupby("name"):
+    seed, arm, order = name.split("_")
+    if arm == "prefix" or track.step.max() != 100:
+        continue
+    t = track
+    if order != "normal":
+        t = pd.concat([pr[pr.name == f"{seed}_prefix_{order}"], track]).sort_values(
+            "step"
+        )
+    assert list(t.step) == [0, 2, 5, 10, 20, 40, 60, 80, 100]
+    row = dict(seed=seed, arm=arm, order=order)
+    for tag, paired_tag in [("block", "arm"), ("arm", "block")]:
+        y = t["code_" + tag].to_numpy()
+        other = t["code_" + paired_tag].to_numpy()
+        ok = (y >= 0.5) & (y > t["code_" + tag + "_null"].to_numpy())
+        acq = np.flatnonzero(ok[1:] & ok[:-1]) + 1
+        row[tag + "_acquired"] = int(t.step.iloc[acq[0]]) if len(acq) else -1
+        row[tag + "_loss"] = False
+        for k in acq:
+            for j in range(k + 1, len(t) - 1):
+                if (
+                    max(y[j : j + 2]) <= y[k] - 0.15
+                    and min(other[j : j + 2]) >= other[k] - 0.03
+                ):
+                    row[tag + "_loss"] = True
+        row["pusher" if tag == "arm" else tag] = y[-1]
+    row["rank"] = t.code_rank.iloc[-1]
+    for mode in ("direct", "cem"):
+        match = runs[runs.name == name + "_" + mode]
+        if len(match):
+            row[mode] = int(match.success.iloc[0])
+    order_rows.append(row)
+summary = pd.DataFrame(order_rows)
+write(summary, "acquisition")
+freq = summary.copy()
+for col in ["block_acquired", "arm_acquired"]:
+    freq[col] = freq[col] >= 0
+write(freq.groupby(["order", "arm"]).mean(numeric_only=True).reset_index(), "means")
+keys = ["host", "J", "forward", "S"]
+fig, ax = plt.subplots(1, 3, figsize=(13.5, 4.6))
+for i, key in enumerate(["block", "pusher", "cem"]):
+    z = ax[i]
+    z.grid(axis="y", alpha=0.25)
+    z.set_axisbelow(True)
+    for j, arm in enumerate(keys):
+        for k, seed in enumerate(["9501", "9502", "9503"]):
+            v = (
+                summary[(summary.seed == seed) & (summary.arm == arm)]
+                .set_index("order")[key]
+                .reindex(["hi", "lo"])
+            )
+            xx = j + np.array([-0.17, 0.17]) + (k - 1) * 0.027
+            z.plot(xx, v, color=colors[arm], alpha=0.65)
+            z.scatter(xx[0], v.iloc[0], color=colors[arm], s=24)
+            z.scatter(
+                xx[1], v.iloc[1], color="white", edgecolor=colors[arm], s=24, zorder=3
+            )
+    z.set(
+        title=["A   Block readout", "B   Pusher readout", "C   Public CEM"][i],
+        ylabel="Conditional R²" if i < 2 else "Successes / 100",
+        xticks=range(4),
+        xticklabels=keys,
+    )
+save(
+    fig,
+    "orders",
+    "Identical examples, reversed exposure during the first 20%",
+    "Filled points start with predictable commands. Open points start with less predictable commands. Lines pair the same training seed. Each fork shares the last 80% of examples.",
+)
+if len(pressure):
+    fig, ax = plt.subplots(1, 3, figsize=(13.5, 4.6))
+    q = pd.DataFrame(pressure)
+    q["arm"] = q.fit.str.split("_").str[1]
+    for z in ax:
+        z.grid(axis="y", alpha=0.25)
+        z.set_axisbelow(True)
+    for arm in ["J", "forward", "S"]:
+        agg = q[q.arm == arm].groupby("mark")
+        for j, key in enumerate(["ratio", "cosine"]):
+            t = agg[key].median()
+            ax[j].plot(t.index, t.values, ".-", label=arm, color=colors[arm])
+            ax[j].fill_between(
+                t.index,
+                agg[key].quantile(0.25).values,
+                agg[key].quantile(0.75).values,
+                color=colors[arm],
+                alpha=0.1,
+            )
+    ax[0].axhline(1, color="gray", ls=":")
+    ax[0].set(
+        title="A   Relative encoder gradient",
+        xlabel="One epoch completed (%)",
+        ylabel="Auxiliary norm / host norm",
+        yscale="log",
+    )
+    ax[0].legend(frameon=False)
+    ax[1].axhline(0, color="gray", ls=":")
+    ax[1].set(
+        title="B   Alignment with host",
+        xlabel="One epoch completed (%)",
+        ylabel="Gradient cosine",
+    )
+    inter = pd.DataFrame(rows)
+    normal = summary[summary.order == "normal"]
+    for arm in keys:
+        f = normal[normal.arm == arm]
+        ax[2].scatter(f.block, f.cem, s=36, color=colors[arm], label=arm)
+    ax[2].set(
+        title="C   Decodability and planning",
+        xlabel="T-block conditional R²",
+        ylabel="CEM successes / 100",
+    )
+    ax[2].legend(frameon=False, ncol=2, fontsize=8, loc="upper left")
+    ax[2].set_ylim(48, 95)
+    save(
+        fig,
+        "gradients",
+        "An initial gradient match does not persist",
+        "Median and interquartile range across three seeds and three diagnostic batches per seed. Each point in C is a final model. Relationships are descriptive.",
+    )
+components = pd.concat(
+    [pd.read_csv(root / f"components{i}.csv") for i in range(2)], ignore_index=True
+)
+write(components, "components")
+fig, ax = plt.subplots(1, 3, figsize=(13.5, 4.6))
+for z in ax:
+    z.grid(axis="y", alpha=0.25)
+    z.set_axisbelow(True)
+for i, arm in enumerate(keys):
+    c = components[
+        (components.score == "S") & components.fit.str.contains("_" + arm + "_")
+    ]
+    means = c.groupby("fit")[["passive", "action"]].mean()
+    ax[0].bar(
+        i,
+        means.passive.mean() * 1e3,
+        color="#51667e",
+        label="Constant" if i == 0 else None,
+    )
+    ax[0].bar(
+        i,
+        means.action.mean() * 1e3,
+        bottom=means.passive.mean() * 1e3,
+        color="#007c72",
+        label="Action" if i == 0 else None,
+    )
+    t = inter[inter.name.str.contains("_" + arm + "_normal")]
+    for j, key in enumerate(["action_r2", "interaction_r2"]):
+        z = ax[j + 1]
+        z.axhline(0, color="#aaaaaa", ls=":", lw=0.5)
+        z.scatter(i + np.linspace(-0.08, 0.08, len(t)), t[key], s=34, color=colors[arm])
+        z.hlines(t[key].mean(), i - 0.22, i + 0.22, color=colors[arm])
+ax[0].legend(frameon=False, fontsize=8)
+for z, label, axis in zip(
+    ax,
+    ["A   Exposed score", "B   Action effect", "C   Pose × command effect"],
+    ["Mean score × 1,000", "Centered prediction R²", "Interaction R²"],
+):
+    z.set(title=label, ylabel=axis, xticks=range(4), xticklabels=keys)
+save(
+    fig,
+    "effects",
+    "Higher alignment did not improve action-conditioned prediction",
+    "A uses the same score on all final models. B and C use cloned scenes with the same commands. Each point is a training seed. Zero predicts no variation.",
+)

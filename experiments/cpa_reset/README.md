@@ -51,3 +51,25 @@ python3 experiments/cpa_reset/report.py ../CPA-review/Feedback/reset docs/mh_pei
 ~~~
 
 The mirror excludes the raw frames and live optimizer snapshots. The compact tables and figures belong in Git. The full per-episode JSON, per-seed synthetic rows and binary model files remain outside the repository.
+
+## Additional audits
+
+The extra workers can run alongside the queue. Run each watcher once per device. Pressure requires secondary results, and cross requires the completed panel. The final verification waits for the observer and panel output before invocation.
+
+~~~bash
+bash "$J/group.sh" panel 4
+for g in 0 1; do
+  for role in secondary cross pressure; do
+    name=agent2_${role}$g
+    tmux has-session -t "=$name" 2>/dev/null || tmux new-session -d -s "$name" "bash $J/$role.sh $g >>$T/logs/$role$g 2>&1"
+  done
+done
+bash "$J/gpu.sh" 0 rotation
+bash "$J/gpu.sh" 1 directional
+bash "$J/group.sh" decompose 2
+bash "$J/gpu.sh" 0 verify
+~~~
+
+The last four commands require the ordinary host checkpoints, all ordinary final models for decompose and all observations for verify. The final review archive also contains the command arrays, cloned poses and all physical endpoints. Cross compares a native five-block prediction to an encoded realized endpoint. Both scores use exactly the same paired batch for encoding goals. A first implementation compared different goal batch shapes and failed the numerical check. It was corrected before scoring. Each candidate is counted as successful on its first hit within the 25-step open loop. No action in this analysis goes into the deployment policy.
+
+The host pressure diagnostic evaluates the S gradient at the host checkpoint without applying it. All other fits use their actual auxiliary. Each checkpoint uses three matched batches with a fresh regularizer and reset RNG, before the optimizer. The directional diagnostic freezes the fitted network except the final projector matrix and uses an additive tangent defined by orthogonal probe axes. It computes centered finite differences of the gradient field in the actual precision. The terminal-goal stop gradient makes a scalar Hessian interpretation inappropriate. All conditional channel sensitivity checks are retrospective and excluded from model selection.

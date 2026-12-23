@@ -3,13 +3,7 @@ from torch.utils.checkpoint import checkpoint
 from types import SimpleNamespace
 
 
-def calibrate():
-    receive("calibration")
-    torch.cuda.set_per_process_memory_fraction(0.26)
-    d = Data()
-    m = model(9500)
-    reg = regularizer()
-    aux = Auxiliary(d)
+def compact_encoder(m):
     # Recompute the independent ViT rows to fit alongside two full host runs.
     original = m.encoder.forward
 
@@ -24,6 +18,16 @@ def calibrate():
         )
 
     m.encoder.forward = compact
+
+
+def calibrate():
+    receive("calibration")
+    torch.cuda.set_per_process_memory_fraction(0.26)
+    d = Data()
+    m = model(9500)
+    reg = regularizer()
+    aux = Auxiliary(d)
+    compact_encoder(m)
     params = [p for p in m.encoder.parameters() if p.requires_grad]
     rng = np.random.default_rng(9500)
     ratios = []
