@@ -1,0 +1,6 @@
+{
+  "container_pid": 3946132,
+  "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+  "physical_gpu": 0,
+  "torch": "2.6.0+cu124"
+}

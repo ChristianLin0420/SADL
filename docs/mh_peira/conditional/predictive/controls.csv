@@ -1,0 +1,13 @@
+test,observed,expected
+pure nuisance,3.0814879110195774e-33,0.0
+duplicated feature,0.9999999999999993,1.0
+erased direction,0.0,0.0
+rescaled span,1.9999999999999987,2.0
+vanishing amplitude raw MSE,1e-06,1e-06
+wrong correspondence,3.0814879110195774e-33,0.0
+equal means hide modes,0.0,0.0
+second moment distinguishes modes,1.0,1.0
+unseen command not identified,1,1
+zero target,-0.02,-0.02
+insufficient single slot,-0.005000000000000001,-0.005
+finite stationary escape,0.01,0.01
