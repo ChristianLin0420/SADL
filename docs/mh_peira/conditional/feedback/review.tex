@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in,top=0.93in,bottom=.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,tabularx,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{142C41}
+\definecolor{aqua}{HTML}{007E72}
+\definecolor{muted}{HTML}{506578}
+\hypersetup{colorlinks=true,urlcolor=aqua,linkcolor=aqua,pdftitle={Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted} PUSHT \quad / \quad Conditional Predictive Alignment}
+\fancyhead[R]{\small\color{aqua} DEVELOPMENT STUDY}
+\fancyfoot[L]{\footnotesize\color{muted} Three released starting checkpoints \quad / \quad No independent confirmation}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\titleline}[1]{{\Large\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par{\bfseries\color{aqua}#1\par}\vspace{-4pt}}
+\newcommand{\pic}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.png}\par}
+\newcommand{\note}[1]{{\small\color{muted}#1\par}}
+\renewcommand{\arraystretch}{1.18}
+\input{numbers.tex}
+\begin{document}
+\color{ink}
+{\LARGE\bfseries Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+\sub{Decision \quad / \quad Hold Cube and retire this recovery claim on PushT}
+A pose change can require a different initial action. We found these cases in the simulator. The conditional objective improved on the starting controller in generated scenes. Conflict-weighted imitation did at least as well on average, and the improvement did not establish better native control. The paper's proposed mechanism remains unproven.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Controller & Direct & Pure CEM & Fresh poses & Both poses & Cross-goal\\
+\midrule
+\mainrows
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{Success in percent. Native Direct uses 300 starts per checkpoint. Pure CEM uses the same 100 seed-0 starts for all five rows. The other tests replan every five actions. Comparisons are within columns.}
+\pic{decisions}
+\sub{How to read the evidence}
+The principal falsification is the comparison against the same 40 training conflicts and the same teacher. A difference from the initial controller includes continued training, extra simulation data and the conditional loss. No comparison was selected for an independent test.
+
+\newpage
+\titleline{01 \quad Establish the incumbent before changing it}
+\sub{Released weights in the common native evaluator}
+The native configuration uses a 25-step goal offset and 50 primitive actions. Traces verify two solves per episode batch. Five planned blocks and a receding horizon of five blocks mean 25 executed primitives before replanning. Direct scored zero candidates. CEM used 300 samples, 30 iterations and 30 elites, with the actor disabled.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Release & Controller & Training seeds & Total hits & Rate \\
+\midrule
+INTACT & Direct & 3 & 779 / 900 & 86.56\\
+INTACT + SADL & Direct & 3 & 766 / 900 & 85.11\\
+LeWM + SADL & Pure CEM & 3 & 751 / 900 & 83.44\\
+INTACT + SADL & Pure CEM & 3 & 249 / 300 & 83.00\\
+LeWM original & Pure CEM & 1 & 88 / 100 & 88.00\\
+\bottomrule
+\end{tabular*}
+\end{center}
+These are our measurements with the common evaluator. Training schedules and architectures differ. The standalone INTACT export required configuration reconstruction and the original LeWM required a ViT key conversion. Strict tensor loading succeeded. The INTACT pack has its own audited results. Its nine cells need not coincide with the paper's headline or this evaluation.
+
+\sub{Do the starting models lose something they had learned?}
+\pic{pressure}
+The starting errors were 1.055, 0.985 and 0.971 against a ceiling of 0.90. Mean pusher travel rose from 280 to 387 pixels in the high-command sample and block travel fell from 64 to 55. The mean rotation error was 1.020 versus 1.005 after pressure, then 1.007 versus 0.999 after washout. The precondition failed before pressure. A poor linear rotation readout cannot establish that the model lacks every form of object information.
+
+\newpage
+\titleline{02 \quad Identify when object pose matters}
+\pic{example}
+\sub{A sharp statement for the tested actions}
+At fixed goal and history, let $W_i$ be the set of first blocks that succeed from pose $i$ after the frozen controller resumes. Let $V_i$ be the best attainable binary outcome. For pairs of commands in the common bank $B$, define the cost of requiring closeness by
+\[
+\Gamma(r)=\min_{b,c\in B,\ d(b,c)\le r}
+\frac{V_0-Q_0(b)+V_1-Q_1(c)}{2}.
+\]
+If either set is empty or they intersect, one common action attains both row optima. Otherwise define $d^*$ as the minimum RMS distance between their members. Below $d^*$ at least one row fails and repeating a winner attains that lower bound. At or above $d^*$ both can win. Thus on conflicts $\Gamma(r)=\frac12\mathbf{1}\{r<d^*\}$.
+
+Any deterministic bank policy has regret at least $\Gamma$ of its actual action separation by feasibility. If the composed policy is $L$-Lipschitz with all varying inputs represented by $z$, the bound is at least $\Gamma(L\|z_1-z_0\|)$. No global Lipschitz constant was fit. This theorem concerns the common finite bank. A learned policy may leave that bank.
+\sub{Fresh replication}
+In 19 of 256 fresh pairs, the winning sets were nonempty and disjoint. In 17 of those, even the reference's action separation was below $d^*$. Median required and actual separation on conflicts were 0.136 and 0.077. The bound identifies a local failure of first-action discrimination. It cannot identify its training cause.
+
+\newpage
+\titleline{03 \quad How much headroom belongs to conditioning?}
+\pic{support}
+\sub{A large choice problem and a smaller pose-dependent component}
+In the pilot the per-pose oracle exceeded the reference by 36.52 points. Constraining an oracle to one common first action cost 5.08 points. In the fresh replication these quantities were 35.55 and 3.71 points. The latter had a paired root-bootstrap interval of 2.15 to 5.47. Only the first five actions are tied. Later feedback can use the actual pose in either oracle.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+First block & Development & Training & Fresh \\
+\midrule
+Reference & 31.25 & 33.01 & 32.62\\
+Partner's reference & 31.05 & 32.91 & 33.20\\
+Nearest candidate to bank mean & 38.87 & 37.11 & 38.09\\
+Best common choice & 62.70 & 61.23 & 64.45\\
+Best pose-specific choice & 67.77 & 65.14 & 68.16\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The bank contains both visual policies' initial proposals for the paired poses, idle, seven approaches and six perturbations. Proposals use the scene's approach direction. A simple bank rule can exploit that structure. It cannot be substituted for a policy that sees only images. The hidden trajectory used to generate the common goal can also make one pose easier. The fresh set uses independent draws from the same generator family.
+
+\newpage
+\titleline{04 \quad What the conditional loss actually changes}
+\sub{The algebra gives a strong imitation control}
+Choose the nearest successful prefix in standardized coordinates, retaining the original action if no prefix wins. Let $e_i$ be prediction minus target. With coordinate-mean squared norms, define $M=\|(e_0+e_1)/2\|^2$ and $C=\|e_1-e_0\|^2$. The parallelogram identity gives
+\[
+ I=\frac{\|e_0\|^2+\|e_1\|^2}{2}=M+\frac14 C,
+ \qquad L_{CPA}=\frac12 I+\frac14 C=\frac12 M+\frac38 C .
+\]
+CPA halves the coefficient of the common error and raises the contrast coefficient by 50 percent. The two objectives have the same unconstrained zero-error solution. Any benefit must come from optimization or capacity allocation. The exact balanced implementation was checked against $I$ on every batch.
+\sub{A gradient path is necessary and insufficient}
+At equal predictions the contrast gradient is $-2(J_1-J_0)^\top(b_1-b_0)/10$ for target blocks $b_i$ and output Jacobians $J_i$. A shared additive bias cancels. We observed nonzero gradients in both the visual encoder and the actor net at all nine logged CPA checkpoints. We did not force equality for that measurement.
+\pic{allocation}
+The intervention changes the mean of the two commands far more than their difference. This fraction is a decomposition of squared command displacement. It cannot be interpreted as a percentage of return. The visual swap uses the encoder and projector and their stored normalization buffers. It is a compatibility test.
+
+\newpage
+\titleline{05 \quad Separate the initial decision from its consequences}
+\pic{switch}
+\sub{A directly testable return identity}
+Use $H(\mu,\pi)$ for the hybrid that takes the first five actions from $\mu$ and continues with $\pi$ on the observed state and executed history. Then
+\[
+ J(\mu)-J(\pi)=
+ [J(H(\mu,\pi))-J(\pi)]+[J(\mu)-J(H(\mu,\pi))].
+\]
+The same 3072 reference always resumes. For transfer to another checkpoint, subtract the hybrid with that checkpoint's unadapted prefix to isolate the effect of updating its first block. This order of substitution matters.
+\prefixtext
+\sub{Why success on selected training states cannot guarantee improvement}
+Make success absorbing and pay a unit reward once. Conditional on each history and executed action, the reward plus next reference value minus current reference value has expectation equal to the reference advantage. Summing telescopes to candidate return minus reference return. The expectation follows histories visited by the candidate. Choosing winners under frozen continuation gives no bound on the advantages at later candidate histories.
+
+\sub{Preservation and transfer}
+Under five-step feedback, expert continuation fell from 90.36 to 88.54 percent. The paired change was $-1.82$ points with interval $[-4.17,0.39]$. This cannot certify a two-point preservation margin. Cross-trajectory success was 2.34 percent for both. Reachability of randomly exchanged goals is unverified.
+
+\newpage
+\titleline{06 \quad Separate model error from the choice of score}
+\pic{forward}
+\sub{Measure the same commands in two ways}
+For each start, center features across the 16 actions. The effect score is one minus total squared error of centered predictions divided by total centered endpoint energy. Separately, select the closest predicted or encoded realized first endpoint to the same goal. Use the actual 50-action success of the selected prefix.
+\[
+ \|p-g\|^2-\|t-g\|^2=2\langle t-g,p-t\rangle+\|p-t\|^2 .
+\]
+An action-independent shift can change rankings while leaving all differences intact. Further, the true five-action endpoint closest to a future goal need not set up the best continuation.
+
+In development, replacing predicted with encoded realized endpoints changed success by $-0.39$ points, interval $[-2.93,2.15]$. The fresh change was $+0.39$ points, interval $[-2.54,3.32]$. Corrected and newly lost wins offset each other. For checkpoint 3072 the Fork-inspired loss raised centered effect $R^2$ from 0.805 to 0.818 while selected-prefix success moved from 35.16 to 34.18 percent. This comparison holds continuation fixed.
+
+\sub{Scope of the forward controls}
+The full table includes released models, historical SVReg and early H1 models, adapted checkpoints and four short matched objectives. The latter ran only 256 updates from the same initial weights. None reached positive centered effect $R^2$. Slow SVReg includes both the learned gate and normalized slowness. These are objective controls, not replications of the full training schedules.
+
+\newpage
+\titleline{07 \quad What can be claimed}
+\sub{Primary comparison and robustness}
+\resulttext
+\sub{Capacity loss, conditioning and control are different claims}
+A useful first-action distinction exists on some scenes. A controller can fail to use that distinction while the information is still in the encoder. Losing a previously acquired representation is stronger. The three checkpoints did not meet the predeclared acquisition criterion. Matched imitation and swaps explain enough of the apparent gain to prevent attribution to conditional representation recovery.
+
+\sub{Resource and design limits}
+The experiment used 1,024 pairs, 32 branches per pair and 50 actions per branch, for 1,638,400 branch actions. Goal generation, native evaluation and policy rollouts are additional. The 40 training conflicts provide limited supervision. The same teacher served all three checkpoints. The 19 fresh conflict contexts explain the wide intervals. The 26 development conflicts are a separate, reused diagnostic. Paired intervals use 10,000 resamples and are descriptive. No independent validation-selected winner was frozen for confirmation.
+
+\sub{Recommendation}
+Keep the finite-bank result, counterfactual action audit and failure analysis. Drop the claim of breaking acquired object lock-in on this evidence. No additional seed expansion or Cube experiment is warranted under the stated criteria. A future method would need to improve outcomes on fresh conflicts beyond matched imitation while preserving native performance and demonstrating a necessary visual contribution.
+
+\sub{Sources of the analytical tests}
+\small
+\href{https://arxiv.org/abs/2607.26056}{INTACT} and \href{https://arxiv.org/abs/2611.21596}{SADL} motivate separate Direct and search tracks.
+\href{https://arxiv.org/abs/2603.19312}{LeWorldModel} provides the latent-distance baseline.
+\href{https://arxiv.org/abs/2605.17671}{PEIRA} motivates the historical H1 control.
+\href{https://arxiv.org/abs/2611.35007}{Slow SVReg} motivates the acquisition and content checks.
+\href{https://arxiv.org/abs/2611.28350}{Fork-JEPA} motivates action-effect measurements.
+\href{https://arxiv.org/abs/2612.32755}{How World Models Misjudge Actions} motivates substituting realized endpoints.
+\href{https://arxiv.org/abs/2612.22322}{Planning from Imitation} motivates cross-trajectory evaluation. Our protocols and measurements are documented separately in the accompanying tables, proofs and reproduction guide.
+\end{document}
