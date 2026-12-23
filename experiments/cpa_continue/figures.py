@@ -322,31 +322,64 @@ end(
     "The reference predicts both responses directly. Conditional models use a separately fitted baseline.\nThese small, shared pilot splits are exploratory and cannot support claims about independent visual training.",
     "128 fit, 64 calibration and 64 evaluation roots per domain  ·  mean ± 1 SD over 6 reader seeds  ·  all within original training data",
 )
-a,b=page(9,"When does an improved transition change the winner?","Early + late scoring on the same first commands. The original model is the reference for every switch.")
-rows=[];names=[]
-for dmn in ["native","paired"]:
- for method,title in [("mse","MSE"),("effects","Centered")]:
-    x=t.query("split=='validation' and domain==@dmn and reader=='factor' and method==@method")
-    rows.append(x);names.append(dmn.title()+" / "+title)
-a.set_title("Rescues and lost wins",pad=12,loc="left")
-for i,x in enumerate(rows):
-    for name,col,scale in [("rescues",green,1),("harm",red,-1)]:
-        changes=x[name].values*scale
-        a.barh(i,changes.mean(),height=.45,color=col,alpha=.7)
-        a.scatter(changes,i+np.linspace(-.12,.12,3),s=15,c=col)
-a.axvline(0,color=grey,lw=1)
-a.set(yticks=range(4),yticklabels=names,xlabel="Lost wins  ←   starts per fit   →  Rescues",ylim=(3.6,-.6))
-a.margins(x=.08)
-z=get("switches").query("reader=='factor'").reset_index(drop=True)
-b.set_title("First rescue and loss per domain",loc="left",pad=12)
-labels=[]
-for i,r in z.iterrows():
-    labels.append(r.domain.title()+"  "+("+" if r.change>0 else "−")+"\nRow "+str(r.row))
-    for j,y in enumerate(str(r.outcomes).zfill(8)):
-        b.scatter(j,i,s=465,marker="s",c=green if y=="1" else "#f3dbce")
-        b.text(j,i,"B" if j==r.before else "C" if j==r.after else "",color="white" if y=="1" else ink,ha="center",va="center",weight="bold")
-b.set(xticks=range(8),yticks=range(4),yticklabels=labels,xlabel="Candidate index  ·  0 is release",xlim=(-.5,7.5),ylim=(3.55,-.55))
-b.tick_params(length=0,pad=6)
-end("decisions","Green cells succeeded. B is the original decision and C uses the centered correction. Both corrections rescue more
-paired starts than they lose. Native scenes show the opposite pattern, with a smaller net loss for ordinary MSE.","256 native starts and 512 paired poses  ·  bars are means and dots show 3 fits  ·  first examples in validation order from seed 3072")
+a, b = page(
+    9,
+    "When does an improved transition change the winner?",
+    "Early + late scoring on the same first commands. The original model is the reference for every switch.",
+)
+rows = []
+names = []
+for dmn in ["native", "paired"]:
+    for method, title in [("mse", "MSE"), ("effects", "Centered")]:
+        x = t.query(
+            "split=='validation' and domain==@dmn and reader=='factor' and method==@method"
+        )
+        rows.append(x)
+        names.append(dmn.title() + " / " + title)
+a.set_title("Rescues and lost wins", pad=12, loc="left")
+for i, x in enumerate(rows):
+    for name, col, scale in [("rescues", green, 1), ("harm", red, -1)]:
+        changes = x[name].values * scale
+        a.barh(i, changes.mean(), height=0.45, color=col, alpha=0.7)
+        a.scatter(changes, i + np.linspace(-0.12, 0.12, 3), s=15, c=col)
+a.axvline(0, color=grey, lw=1)
+a.set(
+    yticks=range(4),
+    yticklabels=names,
+    xlabel="Lost wins  ←   starts per fit   →  Rescues",
+    ylim=(3.6, -0.6),
+)
+a.margins(x=0.08)
+z = get("switches").query("reader=='factor'").reset_index(drop=True)
+b.set_title("First rescue and loss per domain", loc="left", pad=12)
+labels = []
+for i, r in z.iterrows():
+    labels.append(
+        r.domain.title() + "  " + ("+" if r.change > 0 else "−") + "\nRow " + str(r.row)
+    )
+    for j, y in enumerate(str(r.outcomes).zfill(8)):
+        b.scatter(j, i, s=465, marker="s", c=green if y == "1" else "#f3dbce")
+        b.text(
+            j,
+            i,
+            "B" if j == r.before else "C" if j == r.after else "",
+            color="white" if y == "1" else ink,
+            ha="center",
+            va="center",
+            weight="bold",
+        )
+b.set(
+    xticks=range(8),
+    yticks=range(4),
+    yticklabels=labels,
+    xlabel="Candidate index  ·  0 is release",
+    xlim=(-0.5, 7.5),
+    ylim=(3.55, -0.55),
+)
+b.tick_params(length=0, pad=6)
+end(
+    "decisions",
+    "Green cells succeeded. B is the original decision and C uses the centered correction. Both corrections rescue more\npaired starts than they lose. Native scenes show the opposite pattern, with a smaller net loss for ordinary MSE.",
+    "256 native starts and 512 paired poses  ·  bars are means and dots show 3 fits  ·  first examples in validation order from seed 3072",
+)
 pdf.close()
