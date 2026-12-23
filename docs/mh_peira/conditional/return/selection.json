@@ -1,0 +1,148 @@
+{
+  "paired": {
+    "best": "mse",
+    "decision": {
+      "action": {
+        "value": 0.25390625,
+        "margin": 1e+20
+      },
+      "bc": {
+        "value": 0.25390625,
+        "margin": 1e+20
+      },
+      "common": {
+        "value": 0.3229166666666667,
+        "margin": 0
+      },
+      "conditional": {
+        "value": 0.3391927083333333,
+        "margin": 0
+      },
+      "cpa": {
+        "value": 0.3235677083333333,
+        "margin": 0
+      },
+      "fork": {
+        "value": 0.33984375,
+        "margin": 0
+      },
+      "frozen": {
+        "value": 0.3326822916666667,
+        "margin": 0
+      },
+      "mse": {
+        "value": 0.33984375,
+        "margin": 0
+      },
+      "prior": {
+        "value": 0.25390625,
+        "margin": 1e+20
+      },
+      "rank": {
+        "value": 0.330078125,
+        "margin": 0.1
+      },
+      "score": {
+        "value": 0.2623697916666667,
+        "margin": 0
+      },
+      "setloss": {
+        "value": 0.3352864583333333,
+        "margin": 0
+      },
+      "shuffle": {
+        "value": 0.2897135416666667,
+        "margin": 0
+      },
+      "smooth": {
+        "value": 0.33984375,
+        "margin": 0
+      },
+      "state": {
+        "value": 0.2578125,
+        "margin": 0.05
+      },
+      "weighted": {
+        "value": 0.25390625,
+        "margin": 1e+20
+      },
+      "worst": {
+        "value": 0.306640625,
+        "margin": 0
+      }
+    }
+  },
+  "native": {
+    "best": "setloss",
+    "decision": {
+      "action": {
+        "value": 0.8997395833333334,
+        "margin": 1e+20
+      },
+      "bc": {
+        "value": 0.8997395833333334,
+        "margin": 1e+20
+      },
+      "common": {
+        "value": 0.90234375,
+        "margin": 0.2
+      },
+      "conditional": {
+        "value": 0.9036458333333334,
+        "margin": 0.4
+      },
+      "cpa": {
+        "value": 0.8997395833333334,
+        "margin": 1e+20
+      },
+      "fork": {
+        "value": 0.9036458333333334,
+        "margin": 0.4
+      },
+      "frozen": {
+        "value": 0.90234375,
+        "margin": 0.2
+      },
+      "mse": {
+        "value": 0.9036458333333334,
+        "margin": 0.4
+      },
+      "prior": {
+        "value": 0.8997395833333334,
+        "margin": 1e+20
+      },
+      "rank": {
+        "value": 0.8997395833333334,
+        "margin": 1e+20
+      },
+      "score": {
+        "value": 0.8997395833333334,
+        "margin": 1e+20
+      },
+      "setloss": {
+        "value": 0.9049479166666666,
+        "margin": 0.4
+      },
+      "shuffle": {
+        "value": 0.90234375,
+        "margin": 0.2
+      },
+      "smooth": {
+        "value": 0.9036458333333334,
+        "margin": 0.4
+      },
+      "state": {
+        "value": 0.8997395833333334,
+        "margin": 1e+20
+      },
+      "weighted": {
+        "value": 0.8997395833333334,
+        "margin": 1e+20
+      },
+      "worst": {
+        "value": 0.90234375,
+        "margin": 0.2
+      }
+    }
+  }
+}

@@ -67,3 +67,14 @@ assert all(
 print(
     "Verified 1024 common banks, 64 repeated banks, 51 models, 896 synthetic fits and 3600 online decisions."
 )
+assert len(read("learned")) == 60
+for row in read("learned"):
+    assert int(row["ref_mismatch"]) == 0
+    assert (
+        abs(
+            (float(row["success"]) - float(row["ref"])) * 512
+            - (int(row["gained"]) - int(row["lost"]))
+        )
+        < 1e-4
+    )
+print("Verified 8192 learned proposals and matching reference outcomes.")

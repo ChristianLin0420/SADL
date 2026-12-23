@@ -1,0 +1,4 @@
+split,common_conflict,both_solvable,also_transform_conflict,transform_conflicts,deployable,shared_transform,shared_sequence,all_actions
+train,38,23,11,17,0.50292969,0.48632812,0.53808594,0.57519531
+selection,15,13,6,8,0.45117188,0.43554688,0.4921875,0.52148438
+shift,11,8,5,7,0.42382812,0.41015625,0.47070312,0.4921875

@@ -365,4 +365,35 @@ save(
     "The release won 766 of 900 trials. CPA search won 689 and its single-pass student won 615. Search scores eight actions.\nThe student predicts a transform directly. Across the four policies, online and cached choices differed twice in 3,600 trials.",
     "Archived PushT  ·  100 slots each for evaluation seeds 0, 1 and 42  ·  dots show 3 checkpoint rates  ·  dashed release  ·  fixed continuation",
 )
+f = fig(
+    8,
+    "Learned proposals helped several scorers together",
+    "A different pool of eight plans from archived learned actors, holding the reference, scorer weights and continuation fixed.",
+)
+l, r = axes(f)
+bank = read("learned")
+for dom, ax, title in [
+    ("paired", l, "Shifted pairs"),
+    ("native", r, "New native starts"),
+]:
+    b = bank[(bank.domain == dom) & (bank["mode"] == "raw")]
+    y = np.load(W / ("bank0.npz" if dom == "paired" else "bank1.npz"))["y"]
+    groups = [
+        b[b.method == k].success.values
+        for k in ["cpa", "mse", "frozen", "rank", "setloss"]
+    ] + [[y.mean(0).max()], [y.max(1).mean()]]
+    dots(
+        ax,
+        groups,
+        ["CPA", "MSE", "Frozen CPA", "Rank", "Set loss", "Best fixed", "Oracle"],
+        title,
+        "Success (%)",
+        y[:, 0].mean() * 100,
+    )
+save(
+    f,
+    "learned",
+    "On shifted pairs CPA reached 30.60%, with set loss at 31.18%. On ordinary starts CPA rescued 41 and lost 40 across\nthree fits. MSE and frozen CPA each reached 87.43%. This comparison uses one generator family and remains exploratory.",
+    "512 rows per panel  ·  release 3072 dashed  ·  3 raw score fits  ·  best fixed actor chosen in hindsight  ·  same 25 + 25 actions",
+)
 pdf.close()
