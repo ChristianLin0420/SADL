@@ -1,5 +1,7 @@
 # Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment
 
+[Execution report](RESULTS.md) · This page preserves the original proposal and decision rules.
+
 **One research reset for review.** Ask whether the same representation bottleneck at the two ends of a prediction prevents a useful physical factor from entering training. Intervene on that coupling during encoder learning. Keep the forward model, inverse controller, planning cost, action library and deployment budget unchanged within every causal comparison.
 
 **Decision.** I recommend a bounded PushT experiment with a real closed-loop endpoint. I would decline an open-ended training campaign on the present evidence. The paper title makes a claim about lock-in. It will need evidence of path dependence and its reversal, beyond a better average probe or task score. A method can be useful and still fail that claim.
