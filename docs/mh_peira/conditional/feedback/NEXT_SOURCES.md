@@ -1,0 +1,25 @@
+# Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment
+
+## Prior work and limits of the next claim
+
+This is a design review. No new experiments are reported here.
+
+| Primary source | Closest result | Implication for the experiment |
+|---|---|---|
+| [Li, state abstraction, p. 56](https://cs.brown.edu/people/mlittman/theses/li.pdf#page=56) | A policy-preserving state abstraction can group states sharing an optimal action. | A common winning action already has a clear abstraction interpretation. Test compatibility of whole classes when more than two contexts share a representation. |
+| [Hyeon et al., Action-Sufficient Goal Representations](https://arxiv.org/abs/2601.22496) | Goals that preserve exact value information can lose distinctions needed for action choice. | An accurate value readout cannot certify that an object state or goal is sufficient for control. Their result concerns hierarchical goal representations. Our current-state hypothesis needs a separate demonstration. |
+| [Fork-JEPA](https://arxiv.org/abs/2611.28350) | Under a local linear model, missing within-state action variation leaves unmeasured action responses unidentified. The paper collects measured alternative futures. | Include a same-state action-effect control with identical simulator calls. A change in action effect across two contexts requires crossing those contexts with the same actions. |
+| [D-JEPA](https://arxiv.org/abs/2609.24749) | The method learns relations among candidate futures using realized outcomes and can transfer them into latent-distance planning. | Compare against ordinary candidate ranking trained on the same measured outcomes. Candidate ordering and latent-distance deployment alone would be weak novelty claims. |
+| [Ross and Bagnell, AggreVaTe](https://arxiv.org/abs/1406.5979) | Cost-sensitive interactive imitation explicitly uses consequences of decisions when the learner affects its future inputs. | Include cost-sensitive learning on all candidates. Distinguish returns under the teacher continuation from those under the learned policy's future actions. |
+| [Laroche et al., SPIBB](https://proceedings.mlr.press/v97/laroche19a.html) | Baseline bootstrapping in uncertain regions is a prior approach to safe batch policy improvement. | A fallback controller has precedent. Its use with a neural confidence score does not automatically inherit the paper's guarantees. Report fallback rate and results with fallback disabled. |
+| [Angelopoulos et al., Learn then Test](https://arxiv.org/abs/2110.01052) | Risk calibration can be treated as a multiple-testing problem on held-out data. | Freeze a finite policy menu before calibration. Control multiplicity across selection and safety claims, and keep an untouched test sample. |
+
+## Two checks that prevent overclaiming
+
+**Aliasing with many acceptable actions.** The following is an elementary counterexample for this proposal. Winning sets {a,b}, {b,c}, and {a,c} intersect in every pair. No deterministic common action wins on all three. A common randomized action also succeeds on only two thirds of equally weighted rows in expectation. Pairwise compatibility therefore cannot certify sufficiency of a shared code over an entire class. For a fixed bank and continuation, measure the gap between the average per-row maximum return and the maximum average return using one action for the class. That gap is zero exactly when some action maximizes every positive-weight row, since each row's regret is nonnegative. A policy using distinct codes can still select the wrong winner.
+
+**Preserving earlier wins.** For a fixed policy and baseline, a paired rollout has gain event G when only the new policy wins and loss event L when only the baseline wins. The difference in success probabilities is exactly P(G) − P(L). Controlling P(L) bounds deterioration from below but does not establish improvement. For independent roots and zero losses in n trials, the exact one-sided upper bound is 1 − δ^(1/n), obtained by inverting the probability of zero losses. At 95% confidence, a two-point upper bound needs at least 149 independent zero-loss trials for a single fixed test. This is a best-case illustration, not a power calculation. A conditional guarantee among baseline winners uses only those winners as its denominator. For several fixed tests divide δ by their number for a conservative simultaneous bound. Multiple actions, paired poses or repeated checkpoints on one root do not create independent trials. Neither result establishes per-state safety or robustness to deployment shift.
+
+## What remains open
+
+A credible contribution would require evidence that conditioning the learned interaction between context and action repairs an identified loss of previously acquired visual information, improves decisions beyond cost-sensitive or ordinal controls, and preserves native outcomes. The same claim should face an unchanged evaluation protocol on a task with a different source of ambiguity. These sources establish nearby precedents and do not constitute an exhaustive novelty search.
