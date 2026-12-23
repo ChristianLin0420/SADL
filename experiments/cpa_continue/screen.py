@@ -105,7 +105,7 @@ def inputs(d, key):
     phys = (
         torch.cat([st, g, st - g], -1)
         if key.startswith("state")
-        else torch.zeros((n, 8, 24), device="cuda")
+        else torch.zeros((n, 8, 24), device=z.device)
     )
     sq = lambda x: x.square().mean(-1, keepdim=True)
     u = e - z0[:, 1:]
