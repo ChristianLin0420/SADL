@@ -365,4 +365,72 @@ save(
     "All methods retain the same 3072 proposals and continuation. This isolates how a fixed representation update behaves across\npreviously trained encoders. Head architecture and available actions differ from direct execution by a standalone model.",
     "3 archived checkpoint pairs  ·  1,024 native and 1,024 paired rows  ·  dots show seeds  ·  diamonds show means  ·  dashed zero",
 )
+f = fig(
+    8,
+    "Which switches changed success?",
+    "Native test  ·  left panel compares CPA with release. The right panel isolates the effect of adding CPA to the same reader.",
+)
+ax = f.add_axes([0.105, 0.31, 0.33, 0.38])
+cal = read("calibration").query("domain == 'native' and arm == 'cpa'")
+ax.axhline(0, lw=1, color=grey, ls="--")
+for m, color, name in [("transform", red, "Transforms"), ("actors", teal, "Actors")]:
+    sub = cal[cal.menu == m].groupby("bin")["observed"].mean()
+    ax.plot(sub.index, 100 * sub.values, color=color, label=name, marker="o")
+ax.set(
+    xticks=range(1, 6),
+    xlabel="Score advantage over release, low to high fifth",
+    ylabel="Success difference (pp)",
+)
+ax.set_title("Observed benefit by score margin", loc="left", pad=15)
+ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 0.07))
+ax = f.add_axes([0.63, 0.31, 0.31, 0.38])
+ax.set_title("First rescue and first loss per menu", loc="left", pad=15)
+rows = []
+eps = read("native_index").iloc[-1024:]
+with np.load(H / "decisions.npz") as data:
+    for i, name in enumerate(["Transform", "Actor"]):
+        prefix = f"{i}_native_"
+        y = data[prefix + "labels"].astype(int)
+        old = data[prefix + "base"]
+        new = data[prefix + "cpa"]
+        j = np.arange(len(y))
+        change = y[j, new] - y[j, old]
+        for sign in (1, -1):
+            k, t = np.argwhere(change == sign)[0]
+            rows.append(f"{name}  {'+' if sign==1 else '−'}\nEp. {eps.iloc[t].episode}")
+            r = len(rows) - 1
+            for col, hit in enumerate(y[t]):
+                ax.scatter(
+                    col,
+                    r,
+                    s=490,
+                    marker="s",
+                    color=teal if hit else "#f4d9d0",
+                    edgecolor="none",
+                )
+                tag = "B" if old[k, t] == col else "C" if new[k, t] == col else ""
+                ax.text(
+                    col,
+                    r,
+                    tag,
+                    ha="center",
+                    va="center",
+                    weight="bold",
+                    color="white" if hit else ink,
+                )
+ax.set(
+    yticks=range(4),
+    yticklabels=rows,
+    xticks=range(8),
+    xlabel="Candidate index  ·  0 is release",
+    ylim=(3.55, -0.55),
+    xlim=(-0.5, 7.5),
+)
+ax.tick_params(length=0, pad=6)
+save(
+    f,
+    "switches",
+    "Green cells succeeded and peach cells failed. B marks the original reader and C the updated reader. Both actor examples switched\nfrom 3 to 2 with opposite results. Among 693 actor switches across fits, 7 helped, 14 hurt and 672 preserved the outcome.",
+    "Earliest case per sign in fit and test row order  ·  bins within each fit and menu, including ties  ·  descriptive only",
+)
 pdf.close()

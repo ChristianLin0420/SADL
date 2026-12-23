@@ -1,0 +1,13 @@
+menu,seed,arm,release,wins,success,gain,lost,ref_mismatch,action_mismatch,same_action_mismatch
+transform,3072,primary,903,813,0.7939453125,39,129,0,0,0
+transform,3072,best,903,854,0.833984375,33,82,0,0,0
+transform,3073,primary,903,833,0.8134765625,33,103,0,0,0
+transform,3073,best,903,870,0.849609375,34,67,0,0,0
+transform,3074,primary,903,831,0.8115234375,31,103,0,0,0
+transform,3074,best,903,853,0.8330078125,33,83,0,0,0
+actors,3072,primary,903,912,0.890625,21,12,0,0,0
+actors,3072,best,903,906,0.884765625,16,13,0,0,0
+actors,3073,primary,903,913,0.8916015625,17,7,0,0,0
+actors,3073,best,903,905,0.8837890625,20,18,0,0,0
+actors,3074,primary,903,913,0.8916015625,22,12,0,0,0
+actors,3074,best,903,906,0.884765625,19,16,0,0,0

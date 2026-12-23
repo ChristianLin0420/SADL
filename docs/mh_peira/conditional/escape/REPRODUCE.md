@@ -1,0 +1,42 @@
+# Reproduction guide
+
+## Rebuild from the archive
+
+In the SADL review checkout, with Python, NumPy, pandas, SciPy and Matplotlib available, run
+
+```bash
+w=../CPA-review/Feedback/escape
+bash experiments/cpa_escape/rebuild.sh "$w"
+```
+
+The associated archived reference sidecar is at ../CPA-review/Feedback/verified/run/sadl3072_seed0/evaluation.txt.json. The previously used episode list is at ../CPA-review/Feedback/return/index.npy. Keep these sibling paths or mirror the same directory layout. The [server manifest](manifest.sha256) records the 708 files checked against the local backup. It excludes temporary frame/feature caches, solver installations and general worker logs. Training anew can produce different weights and timings. Use a fresh manifest to verify a new run. The saved decision arrays and summaries in this directory travel with the research branch. The 205 MB raw archive and weights are separate.
+
+- [decisions.npz](decisions.npz) uses keys menu_domain_method with 0 for transforms and 1 for learned actors. Arrays are selected indices for fits 3072–3074 on the same episodes. Keys ending in labels contain measured success for all eight actions. Index zero always denotes release. Paired rows alternate poses. The easy mask uses the training quartile of frozen initial-goal squared distance.
+- [online.npz](online.npz) records 1,024 starts in the same order as native labels. Column zero is release, then transform and actor groups, each in fit order with primary followed by validation control. The raw action index is on the shared 15-candidate bank. Actor indices 8–14 map to local indices 1–7. Only identical choices within one start reused a simulation.
+- [native_index.csv](native_index.csv) contains episode and initial step for 3,072 unique dataset episodes. Order is 1,024 fit, 256 validation, 768 certification, 1,024 test. For paired blocks the four sizes are 1,024, 256, 512, 512. Each file in blocks has 16 rows. Filenames start with 0 for native or 1 for paired. Paired rows have both sets of 15 physical commands with the same ordering on both sides, including a single release within each half.
+- The two banks have one common release plan. The seven learned alternatives are historical continued-training, actor, behavior-cloning, CPA, Fork-inspired, weighted and replay adaptations of 3072. Each uses its own weights to generate a plan. Neither test states nor test outcomes inform that bank. The other alternatives are scales, turns and bends of the release. The bank affects costs. The actor bank requires inference with multiple policies. It cannot be called a search-free result.
+- [selection.json](selection.json) records pooled validation choice. All success and regret metrics use fractions. Gains, losses and switches in the means table are means of counts across three fits. Sum the per-fit table to recover checkpoint-slot totals. Intervals are crossed seed and root bootstrap percentiles with 10,000 draws. The lower6 column is a one-sided 5%/6 percentile, provided descriptively given only three fits and possible repeated development. No test rows were used for selection.
+
+## Rerun on the prepared two-GPU staging machine
+
+The staging tree is /root/workspaces/agent2_mh_peira_svreg/interaction_6c10218. It uses /root/envs/mh_peira_svreg, the original PushT expert HDF5 archive, the visual episode split in runs/visual/data.npz, the archived teacher and seven adaptation weights in /dev/shm/agent2_fb14/hf, and the previous IDs in /dev/shm/agent2_fb14/ret/index.npy. The sibling repo_sadl provides the original evaluator and earlier 4200–4202 A/E exports in runs/gate2af. The [previous setup](../return/REPRODUCE.md) describes the dependencies. Copy the current experiments/cpa_escape package into the prepared tree. Use fresh scratch for the escape subdirectory. The reproducibility driver refuses to overwrite existing evidence.
+
+```bash
+cd /root/workspaces/agent2_mh_peira_svreg/interaction_6c10218
+source /root/envs/mh_peira_svreg/bin/activate
+bash experiments/cpa_escape/reproduce.sh
+```
+
+The driver serializes some independent groups for clarity. The executed study overlapped collection with caching, analytical checks and reader training as dependencies became available. Eight collectors, two cache workers, six reader workers, six gradient workers, six official evaluation workers, four independent live workers, six probe workers and six historical model workers ran in groups. Each training process checked one logical device against the NVIDIA UUID of its assigned physical GPU. This is a concurrency report, not a claim of continuous saturation.
+
+## Model specification and limits
+
+For the base reader, train on the first 512 roots per domain, 256 AdamW steps with step size 0.001, weight decay .01, clip 1, batches of 32 native starts and both poses of 32 paired roots. Remaining training halves estimate the three gradients. The update uses exactly the same reader and frozen predictor. Six privileged training readouts use standardized arm x/y, object x/y, sine and cosine of angle. Candidate directions lie in the first 32 latent covariance directions after projecting out those readouts. The 64 extra features are normalized principal coordinates of a 16×16 image thumbnail fitted on training inputs, not a learned early transformer layer. The fitted readouts and input bases use all training covariates, including training state, but never test outcomes.
+
+Full-data controls receive all training rows at the same number of updates. They comprise all-return regression, ordinal and set-aware comparisons, advantage regression, direct image access, successor contrasts, score-only fitting and a prior span approximation on aligned indices. The last is not the identical old physical-plan training loss. For the actual shared-support test use [probes.csv](probes.csv). The MGDA comparator uses a minimum Frobenius norm mixture rescaled to the nuclear budget. The score-only direction updates logits using action index instead of changing the latent. The shuffled direction reverses the training correspondence. Step zero names the original reader. The probe row called swap in the general test table uses step one. Use the separate probe table for substitutions at the actual selected step. The extras affect the current image only. The old model's goals, proposals and other features stay fixed.
+
+All comparisons are depth-one policy interventions with a 25-primitive commitment and another 25 under the frozen continuation. Each native row has 15 distinct proposal slots and each paired row has 30. The new table simulated 184,320 branches or 9,216,000 primitive steps including steps after an early hit. The official audit used an isolated copy of the original evaluation entry and protocol, with a temporary model subclass. It transports eight-action search through the Direct interface. This is search. Only evaluation seed 0 was used in this supplemental audit. Its 100 earlier slots are distinct from the fresh 1,024 native starts. Historical comparisons use each backbone's own action normalization, negative predicted latent goal error scaled by six, a fixed step of one and the same reference plans and continuation. They isolate a change of prediction backbone, and do not measure standalone H1 control.
+
+Synthetic runs use controlled features with an imposed missing coordinate, except the separate adaptive reduced-rank predictor trajectory. The ten surfaces vary action count (5 or 11), width (3 or 8), 20 matched seeds and saturation by seed parity. The seven compared rows are solutions or controls sharing generated data, not 5,600 separate neural training jobs. The history and visible cases intentionally share identical signal after coordinate relocation. The four-context swap is cyclic. The structured ridge baseline fits action-centered outcomes with a normalized nuclear budget. The reported synthetic unit step is exploratory. The adaptive trajectory changes training variance across arm, object and nuisance together, so selective loss cannot be attributed solely to arm movement. Its probe is independently refitted. Neither experiment proves acquired loss in a visual JEPA.
+
+The primary criterion failed. No powered training expansion, new policy iteration, repeated-intervention proof, Cube or non-contact visual transfer was run. Candidate comparisons supply measured success feedback. This is not a self-supervised-only improvement.
