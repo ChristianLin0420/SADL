@@ -1,0 +1,7 @@
+{
+  "object": true,
+  "arm": false,
+  "joint": true,
+  "higher_k": true,
+  "scale": false
+}

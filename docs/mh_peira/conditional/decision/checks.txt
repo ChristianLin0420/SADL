@@ -1,0 +1,7 @@
+.....                                                                    [100%]
+5 passed in 2.14s
+Verified 70 weight hashes, one GPU 0 UUID, 1024 distinct source episodes
+Verified 40960 simulator outcomes, paired zero commands and proxy events
+Replayed 69120 decisions, all 200 calibration comparisons
+Simultaneous contrasts 229 critical 3.854662561736636
+Verified 50 feature arrays, 70 joint heads, all three H1 fallback score tensors

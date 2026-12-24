@@ -1,0 +1,8 @@
+confirm none             arm      obj  hit     free  regret  success  stalled
+method
+H1      0.99650  0.27648  NaN  0.00097     0.0      0.0      0.0
+KeepC   0.99636  0.27686  NaN  0.00099     0.0      0.0      0.0
+KeepH   0.99650  0.27648  NaN  0.00097     0.0      0.0      0.0
+RC      0.99594 -0.19230  NaN  0.00156     0.0      0.0      0.0
+RH      0.99614 -0.19041  NaN  0.00160     0.0      0.0      0.0
+Identical_tables

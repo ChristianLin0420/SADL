@@ -1,0 +1,7 @@
+buffered 16 data ready
+buffered rank [ 0  0 16]
+buffered CheckCPA [0.95383 0.35727 0.28758 0.76721 0.0147  0.01369] bad 0 reject 0.0 11.05
+buffered CheckResCPA [0.98487 0.32404 0.27174 0.84958 0.00712 0.00692] bad 0 reject 0.0 11.42
+buffered CheckResH1 [0.98519 0.32176 0.26865 0.84938 0.00718 0.00706] bad 0 reject 0.0 10.43
+buffered All [0.95602 0.3883  0.31718 0.76974 0.0147  0.01371] bad 0 reject 0.0 11.04
+buffered CheckH1 [0.97305 0.33936 0.27862 0.78615 0.00884 0.00832] bad 0 reject 0.0 10.08

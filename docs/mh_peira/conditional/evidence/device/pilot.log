@@ -1,0 +1,19 @@
+{"container_pid": 2525699, "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d", "physical_gpu": 0}
+scarce SV 0.1 arm,obj,joint [0.9899 0.3655 0.    ] 1.45
+scarce H1 0.03 arm,obj,joint [0.9881 0.3572 0.    ] 2.11
+scarce H1 0.1 arm,obj,joint [0.9825 0.358  0.    ] 2.1
+scarce H1 0.3 arm,obj,joint [0.9576 0.3936 0.    ] 2.13
+scarce CPA 0.03 arm,obj,joint [0.9651 0.3882 0.    ] 6.25
+scarce CPA 0.1 arm,obj,joint [0.6879 0.692  0.25  ] 6.2
+scarce CPA 0.3 arm,obj,joint [0.4868 0.9879 0.    ] 6.15
+scarce HistoryShuffle 0.1 arm,obj,joint [0.9828 0.3566 0.    ] 6.14
+sha256 scarce 568d4d611e380214a5bd0182a8dea5b5932800662a1d3b8be591c249b8d7db9a
+joint SV 0.1 arm,obj,joint [0.9924 0.5294 0.25  ] 1.16
+joint H1 0.03 arm,obj,joint [0.9967 0.9944 1.    ] 2.16
+joint H1 0.1 arm,obj,joint [0.9967 0.9944 1.    ] 2.1
+joint H1 0.3 arm,obj,joint [0.9966 0.9943 1.    ] 2.05
+joint CPA 0.03 arm,obj,joint [0.9967 0.9944 1.    ] 6.25
+joint CPA 0.1 arm,obj,joint [0.9966 0.9944 1.    ] 6.26
+joint CPA 0.3 arm,obj,joint [0.9964 0.9943 1.    ] 6.29
+joint HistoryShuffle 0.1 arm,obj,joint [0.9967 0.9943 1.    ] 13.81
+sha256 joint 803d53b746f02f74bace2129b9ea24492ed04e822f012ff4a38e85c8af74ec46

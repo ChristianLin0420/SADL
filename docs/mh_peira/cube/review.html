@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cube | Object information research review</title>
+<style>
+body{margin:0;color:#172838;font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{border-top:6px solid #24577e;border-bottom:1px solid #ccd8df;padding:15px 5%;font-size:14px;letter-spacing:.05em}
+main{max-width:1040px;margin:0 auto;padding:12px 5% 65px}
+h1,h2{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(32px,4vw,49px)}h2{font-size:30px;border-top:1px solid #c4d2da;padding-top:30px;margin:40px 0 20px}
+a{color:#155988;text-underline-offset:3px}img{max-width:100%;height:auto}
+p,li{max-width:88ch}li{margin:.65em 0}p:has(img){max-width:none}
+table{font-size:15px;font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%}
+.scroll{overflow:auto;margin:1em 0}td,th{padding:9px;border-bottom:1px solid #d9e2e8}th{color:#1c4b6e;background:#edf3f7}tr:nth-child(even){background:#f7f9fa}
+details{margin:10px 0;padding:12px 18px;background:#f4f7f9}summary{cursor:pointer;font-weight:bold}details a{display:block;margin:4px 0}
+@media print{header,details{display:none}table,img{break-inside:avoid}h1,h2{break-after:avoid}body{font-size:11pt}.scroll{overflow:visible}}
+</style><header>CUBE &nbsp; / &nbsp; RESEARCH REVIEW &nbsp; / &nbsp; 16 DEC 2026</header>
+<main><details><summary>Contents</summary><a href="#section-0">1. What the object-information hypothesis predicts</a><a href="#section-1">2. The paired experiment and primary decision</a><a href="#section-2">3. What was acquired, lost or learned late?</a><a href="#section-3">4. Independent object evidence and failure cases</a><a href="#section-4">5. Geometry, optimization and planning</a><a href="#section-5">6. Paper conclusion and stopping decision</a></details><h1>Cube · H1 improves acquisition, while rescue remains untested</h1>
+<p><strong>Review decision · 16 December 2026.</strong> Close the bounded Cube study. Keep a narrow acquisition result and a separate delayed-learning result. The visual experiment does not establish reversal of incumbent lock-in. All 12 baseline seeds kept the gripper readable and failed to sustain projected height readout. None had a previously readable height signal to rescue. The strongest evidence for extra cube information comes from the late intervention at an identical baseline checkpoint. Global geometry deteriorated, and planning gains are uncertain.</p>
+<p><a href="../Cube-proposal.md">Approved proposal</a> · <a href="Protocol.md">Frozen protocol</a> · <a href="decision.json">Decision record</a> · <a href="REPRODUCE.md">Reproduction</a> · <a href="comparisons.csv">All paired estimates</a></p>
+<h2 id="section-0">1. What the object-information hypothesis predicts</h2>
+<p>If the action-driven gripper comes to dominate learning, good gripper readout can coexist with poor object readout. A selective deficit alone cannot establish that the arm caused it. The crucial distinction is whether cube information once became readable, whether it is independently accessible and whether reintroducing H1 improves it beyond identical continued training. This study measures accessibility to specified probes. No probe failure proves information-theoretic erasure.</p>
+<p>The <a href="../final_gate_evidence/RESULTS.md">synthetic results</a> motivated selecting one horizon. <a href="../gate2a4/RESULTS.md">PushT</a> showed selective pusher failures, with no observed selective block loss. Cube lets the two factors vary separately. We used the content and geometry distinction in <a href="https://arxiv.org/html/2611.35007v1">Slow SVReg</a>, alongside the <a href="https://arxiv.org/html/2605.17671v2">PEIRA objective</a> and <a href="https://arxiv.org/html/2611.21596v1">SADL diagnostics</a>. The matched Slow condition adapts the predictor and loss. None of the numbers below reproduces a published leaderboard protocol.</p>
+<p><strong>Measurements.</strong> We verified 10,000 distinct 201-frame state trajectories, including episode ordering, action alignment, cube pose, single-view 224 px images and hidden goal marker. Five 5-dimensional commands form a block. Twelve development replays gave median one-step gripper and cube errors of 0.30 and 0.32 mm, with median image error 0.27 intensity units. The excluded seed 4299 checked exact resume, model export, matched starts and planner tracing. Reset settling steps were removed from instrumentation before the freeze. State and future commands were excluded from the visual loss and planner cost. Reconstructed finger-pad contact disagreed with the force proxy on 241 of 60,800 test frames. We used the simulated collision labels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Whole-episode partition</th>
+<th style="text-align:right">Episodes</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training</td>
+<td style="text-align:right">8,000</td>
+<td>1,296,000 windows, action statistics only here</td>
+</tr>
+<tr>
+<td>Probe fit</td>
+<td style="text-align:right">500</td>
+<td>32,000 observations, ridge fit and standardization</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td style="text-align:right">500</td>
+<td>32,000 observations, cohorts frozen before test</td>
+</tr>
+<tr>
+<td>Readout test</td>
+<td style="text-align:right">950</td>
+<td>60,800 observations, 25,082 contacts and 22,577 free frames</td>
+</tr>
+<tr>
+<td>Planning test</td>
+<td style="text-align:right">50</td>
+<td>Same 50 starts and targets for all 48 endpoints</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The clock confound.</strong> The initial development control failed. Even after shuffling whole episodes in the coordinate probe's fit inputs, height R² was .998. Expert demonstrations synchronize lifts. Full frame shuffle gave .002 and the episode-shuffled residual control gave −.023. The coordinate control exceeded .99. We added timing controls before production without changing the primary endpoint. On test, a probe-fit time-bin template alone reached height R² .969 and contact AUC .999. This diagnostic gets an explicit clock, whereas the frame probe sees only visual features. Raw height and contact can reward visual cues to phase. The test height SD was 8.13 cm, yet only 3.1% of total variation remained after timing.</p>
+<p><a href="data.json">Dataset and replays</a> · <a href="split.json">Splits</a> · <a href="development.json">Development controls</a> · <a href="freeze.json">Freeze</a></p>
+<h2 id="section-1">2. The paired experiment and primary decision</h2>
+<p>All conditions used the same backbone and compatible initial weights, one shuffled pass, eight frames at stride five, three-frame context, 192 channels, batch 256 and prediction without stop-gradient. SVReg weight 1, 64 directions. No SIGReg or supply penalty. A is continuous SVReg. E adds H1 only for the first 2,531 updates. L starts from A's exact model, optimizer and random state at that midpoint and adds H1 for the last 2,531. Each H1 intervention uses coefficient .003, ridge .1 and a fresh equal-length EMA schedule. S adds normalized slowness on 24 coordinates and a gated residual predictor initialized at .1. All 12 seeds 4300–4311 were included, with no endpoint selection.</p>
+<p><strong>Primary result.</strong> The first-half time average of held-out projected height R² rose from <strong>.498 to .636</strong>. E−A was <strong>+.1385</strong>, median +.1363, 95% paired bootstrap <strong>[+.0728, +.2018]</strong>, positive in <strong>11/12</strong>. The sole negative seed was 4311 (−.085). All three acquisition rules passed. Each of the following endpoint guards also passed under the prespecified mean-based rules.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>E minus A</th>
+<th style="text-align:right">Change</th>
+<th style="text-align:right">Paired 95% interval</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary height integral</td>
+<td style="text-align:right">+.1385</td>
+<td style="text-align:right">+.0728 to +.2018</td>
+<td>≥ .05, lower &gt; 0, at least 8 positive</td>
+</tr>
+<tr>
+<td>Gripper XYZ R²</td>
+<td style="text-align:right">−.0221</td>
+<td style="text-align:right">−.0490 to +.0038</td>
+<td>≥ −.05</td>
+</tr>
+<tr>
+<td>Free cube XY R²</td>
+<td style="text-align:right">+.0194</td>
+<td style="text-align:right">−.0062 to +.0400</td>
+<td>≥ −.05</td>
+</tr>
+<tr>
+<td>Controlled cube error</td>
+<td style="text-align:right">−.0476</td>
+<td style="text-align:right">−.0934 to +.0073</td>
+<td>≤ +.05</td>
+</tr>
+<tr>
+<td>Added cube XYZ R² over arm</td>
+<td style="text-align:right">+.0085</td>
+<td style="text-align:right">−.0025 to +.0184</td>
+<td>Positive mean</td>
+</tr>
+<tr>
+<td>Contact AUC</td>
+<td style="text-align:right">+.0797</td>
+<td style="text-align:right">+.0025 to +.1472</td>
+<td>Positive mean</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only one of the final two checks was required. These guards limit average deterioration. They are not equivalence tests. We integrated the 0–50% readings by trapezoids and kept negative scores. Estimates use 10,000 paired seed bootstrap samples with seed 24681. Secondary intervals are exploratory and unadjusted. Twelve seeds give limited precision. No frames or older studies were treated as extra training seeds.</p>
+<p><img src="figures/01_acquisition.png" alt="Learning curves and all primary effects" /></p>
+<p><strong>Why the distinction matters.</strong> After subtracting probe-fit time-bin means from features and target, the fraction of residual height variance explained in the first half fell from .301 to .247, E−A <strong>−.054 [−.093, −.018]</strong>. At the endpoint E−A was −.078 [−.170, +.016]. Given both time and arm controls, the final extra fraction was +.008 [−.004, +.022] relative to A. This qualifies the positive acquisition result. E makes the overall lift trajectory easier to decode. More precise within-phase height coding under E remains unestablished.</p>
+<p><img src="figures/02_timing.png" alt="Timing, arm and conditional tests" /></p>
+<h2 id="section-2">3. What was acquired, lost or learned late?</h2>
+<p>Two adjacent readings at or above .70 define sustained readability. A loss needs prior acquisition, followed by two low height observations with sustained gripper readout. Validation assigned the cohorts before test evaluation. A and L consequently have identical histories at the fork. No projected feature started above the height cutoff.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th style="text-align:right">Validation midpoint, retained / missed / lost / other</th>
+<th style="text-align:right">Test ever acquired</th>
+<th style="text-align:right">Test ever lost</th>
+<th style="text-align:right">Test both readable at end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · SVReg</td>
+<td style="text-align:right">0 / 12 / 0 / 0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>E · Early</td>
+<td style="text-align:right">5 / 5 / 2 / 0</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>L · Late</td>
+<td style="text-align:right">0 / 12 / 0 / 0</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>S · Slow</td>
+<td style="text-align:right">5 / 5 / 0 / 2</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">9</td>
+</tr>
+</tbody>
+</table></div>
+<p>The untouched test set confirmed all 12 selective midpoint deficits under A. No baseline seed acquired height even by the end. The baseline still represented free cube XY well (.806), so this is a selective height deficit, not total object loss. The adapted Slow condition retained both factors most often. The test midpoint differed from validation for S, with six misses and one indeterminate. No broad midpoint failure appeared.</p>
+<p><img src="figures/03_events.png" alt="Validation history at every scheduled snapshot" /></p>
+<p><strong>Actual histories.</strong> Under L, seeds 4300 and 4305 first sustained height at 80%, and 4308 at 60%. Final projected scores were .758, .750 and .922, versus .543, .520 and .587 for A. Nine L seeds remained below sustained readability. Zero genuine baseline loss cases qualified, so a paired recovery time is undefined. There was no spontaneous recovery cohort either.</p>
+<p>Under E, seeds 4303 and 4309 acquired by 15% and 10%, then lost by 25% while H1 was still active. Seed 4300 acquired by 15%, read .935 at midpoint and lost by 65% after withdrawal. Final scores in those three cases were .501, .463 and .312 with gripper R² .979, .975 and .942. None recovered. Each also finished below .70 with both CLS and RBF probes. Withdrawal is a possible explanation for one history only. The late run for 4300 starts from A, never from the failed early model.</p>
+<p><img src="figures/04_histories.png" alt="All three late acquisitions and three early losses" /></p>
+<p><a href="cohorts.json">Validation cohorts</a> · <a href="events.csv">All events by site and split</a> · <a href="curves.csv">All trajectories</a> · <a href="endpoints.csv">Individual endpoints</a></p>
+<h2 id="section-3">4. Independent object evidence and failure cases</h2>
+<p>The late intervention gives the clearest evidence of improved accessibility from a common starting point. Final projected height improved in 11/12 by <strong>+.155 [+.100, +.209]</strong>. Free cube XY improved in 12/12 by <strong>+.038 [+.028, +.048]</strong>. Gripper readout also rose, <strong>+.010 [+.004, +.018]</strong>. Unlike E, L improved residual height by +.073 [.043, .101], and the additional fraction beyond time and arm by +.018 [.009, .028]. These are fractions of the smaller residual variance. They cannot be added directly to raw R².</p>
+<p><img src="figures/05_tradeoffs.png" alt="Paired changes in both factors" /></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Held-out projected readout, mean</th>
+<th style="text-align:right">SVReg</th>
+<th style="text-align:right">Early</th>
+<th style="text-align:right">Late</th>
+<th style="text-align:right">Slow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Height R² at initialization</td>
+<td style="text-align:right">.340</td>
+<td style="text-align:right">.340</td>
+<td style="text-align:right">.340</td>
+<td style="text-align:right">.340</td>
+</tr>
+<tr>
+<td>Height R² through halfway</td>
+<td style="text-align:right">.498</td>
+<td style="text-align:right">.636</td>
+<td style="text-align:right">.498</td>
+<td style="text-align:right">.527</td>
+</tr>
+<tr>
+<td>Height R² at midpoint</td>
+<td style="text-align:right">.476</td>
+<td style="text-align:right">.635</td>
+<td style="text-align:right">.476</td>
+<td style="text-align:right">.616</td>
+</tr>
+<tr>
+<td>Final height R²</td>
+<td style="text-align:right">.445</td>
+<td style="text-align:right">.555</td>
+<td style="text-align:right">.599</td>
+<td style="text-align:right">.668</td>
+</tr>
+<tr>
+<td>Gripper XYZ R²</td>
+<td style="text-align:right">.975</td>
+<td style="text-align:right">.953</td>
+<td style="text-align:right">.985</td>
+<td style="text-align:right">.935</td>
+</tr>
+<tr>
+<td>Free X / Y R²</td>
+<td style="text-align:right">.730 / .883</td>
+<td style="text-align:right">.755 / .896</td>
+<td style="text-align:right">.786 / .902</td>
+<td style="text-align:right">.823 / .962</td>
+</tr>
+<tr>
+<td>Added cube XYZ R² over arm</td>
+<td style="text-align:right">.028</td>
+<td style="text-align:right">.037</td>
+<td style="text-align:right">.043</td>
+<td style="text-align:right">.062</td>
+</tr>
+<tr>
+<td>Residual height fraction</td>
+<td style="text-align:right">.318</td>
+<td style="text-align:right">.241</td>
+<td style="text-align:right">.391</td>
+<td style="text-align:right">.118</td>
+</tr>
+<tr>
+<td>Added residual fraction over arm</td>
+<td style="text-align:right">.013</td>
+<td style="text-align:right">.021</td>
+<td style="text-align:right">.031</td>
+<td style="text-align:right">.017</td>
+</tr>
+<tr>
+<td>Height error, cm</td>
+<td style="text-align:right">4.66</td>
+<td style="text-align:right">3.97</td>
+<td style="text-align:right">3.78</td>
+<td style="text-align:right">3.31</td>
+</tr>
+<tr>
+<td>Touch / released error, cm</td>
+<td style="text-align:right">5.56 / 4.09</td>
+<td style="text-align:right">4.55 / 3.65</td>
+<td style="text-align:right">4.33 / 3.47</td>
+<td style="text-align:right">3.88 / 2.97</td>
+</tr>
+<tr>
+<td>Contact AUC / AP</td>
+<td style="text-align:right">.730 / .670</td>
+<td style="text-align:right">.810 / .763</td>
+<td style="text-align:right">.815 / .773</td>
+<td style="text-align:right">.875 / .844</td>
+</tr>
+</tbody>
+</table></div>
+<p>The control with gripper XYZ, aperture and three previous actions alone achieved .871 mean cube XYZ R² and .783 height R². After time removal the controls explained .472 of residual height variance. The linear increment from adding the latent measures predictive information beyond these specific controls. Other visual cues can remain.</p>
+<p><img src="figures/06_scenes.png" alt="Independent cube and reciprocal gripper simulator paths" /></p>
+<p><strong>Interventions.</strong> The 24 fixed-arm tabletop paths and 24 fixed-cube joint sweeps each had 41 distinct renders. Minimum cube visibility was 186 and 203 pixels respectively. No representation was constant across an entire route. Some Slow cube paths had as few as 22 unique codes. Normalized displacement error uses the probe fit on regular episodes with displacement relative to the first pose. Predicting no motion yields 1. Mean projected errors for A/E/L/S were .801/.753/.735/.488 for the cube and .290/.399/.248/.456 for the gripper. L−A was −.066 [−.090, −.040] for the cube and −.042 [−.082, −.004] for the gripper. E's average gripper error <strong>increased</strong> by .109 [−.017, +.236].</p>
+<p><strong>Height matching.</strong> Of 60,800 test queries, 34,230 (56.3%) had an eligible cross-episode neighbor among 64 candidates. Mean gripper gap was .62 cm and mean absolute height gap 13.90 cm. Relative height-difference errors were .888/.679/.695/.491. E−A was −.210 [−.340, −.075] and L−A −.194 [−.280, −.115]. Matched frames can come from different phases and partners can repeat. These observations complement the time control. They cannot establish a causal height effect at fixed pose. The simulator intervention isolates XY only.</p>
+<p><img src="figures/07_routes.png" alt="Displacement, smoothness and pairwise geometry" /></p>
+<p><strong>Probe sensitivity.</strong> Final E−A height was +.111 [−.009, +.220] at projection and −.017 [−.145, +.098] at encoder CLS. With ridge .001 the projected gap shrank to .007. First-half CLS gain was +.053 [−.015, +.116]. L−A remained +.079 [.057, .097] at final CLS and +.246 [.165, .335] with the projected nonlinear dictionary. CLS sustained both factors at the end in 1/3/4/8 seeds for A/E/L/S. Accessibility depends on decoder and site.</p>
+<p><strong>Regressions.</strong> Relative to A, E lost more than .10 projected height R² in seeds 4300, 4305 and 4311. Seed 4305 also lost .102 gripper R². At CLS, four E seeds lost more than .10 in height, three in gripper and one in free XY. L had no such endpoint flags. See <a href="declines.csv">all flags including Slow, per-axis and nonlinear readouts</a>. S led free position and controlled cube readout but had poorer controlled gripper displacement. Its predictor also differs.</p>
+<p><img src="figures/08_probes.png" alt="Ridge and nonlinear probes at both sites" /></p>
+<p><img src="figures/09_contact.png" alt="Contact precision–recall and phase errors" /></p>
+<p><a href="scenes.json">Route checks</a> · <a href="routes.csv">All route scores</a> · <a href="ridges.csv">Ridge sensitivity</a> · <a href="pr.csv">Precision–recall samples</a></p>
+<h2 id="section-4">5. Geometry, optimization and planning</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Endpoint mean</th>
+<th style="text-align:right">SVReg</th>
+<th style="text-align:right">Early</th>
+<th style="text-align:right">Late</th>
+<th style="text-align:right">Slow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct H1 energy</td>
+<td style="text-align:right">88.69</td>
+<td style="text-align:right">34.21</td>
+<td style="text-align:right">5.03</td>
+<td style="text-align:right">145.66</td>
+</tr>
+<tr>
+<td>Effective rank, projection</td>
+<td style="text-align:right">3.38</td>
+<td style="text-align:right">6.01</td>
+<td style="text-align:right">9.92</td>
+<td style="text-align:right">2.69</td>
+</tr>
+<tr>
+<td>Excitation / transmission</td>
+<td style="text-align:right">.022 / .086</td>
+<td style="text-align:right">.028 / .204</td>
+<td style="text-align:right">.031 / .260</td>
+<td style="text-align:right">.022 / .065</td>
+</tr>
+<tr>
+<td>Cube distance ρ</td>
+<td style="text-align:right">.628</td>
+<td style="text-align:right">.477</td>
+<td style="text-align:right">.460</td>
+<td style="text-align:right">.785</td>
+</tr>
+<tr>
+<td>Gripper distance ρ</td>
+<td style="text-align:right">.787</td>
+<td style="text-align:right">.642</td>
+<td style="text-align:right">.647</td>
+<td style="text-align:right">.849</td>
+</tr>
+<tr>
+<td>Joint distance ρ</td>
+<td style="text-align:right">.724</td>
+<td style="text-align:right">.569</td>
+<td style="text-align:right">.565</td>
+<td style="text-align:right">.845</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Capacity and distance diverged.</strong> Each distance correlation used the same 20,000 cross-episode frame pairs. E and L increased effective rank while joint-distance ρ dropped by .155 [.043, .263] and .159 [.072, .218] respectively in magnitude. The direct energy was recomputed on stride-five clips starting at frame 80. This fixed phase does not sample all transitions. It differs from the EMA auxiliary loss during optimization.</p>
+<p>Median within-run Spearman correlations between energy and height across 23 snapshots were +.216/+.231/−.459/−.212 for A/E/L/S. Across the 12 endpoints within each condition they were +.476/−.713/−.916/+.818. Across paired endpoint differences, energy versus height was −.322 for E−A and −.587 for L−A. Rank versus height changes were +.699 and +.881. Initial height predicted final height weakly for A/E/L (+.035/−.035/+.077), with +.322 for S. Initialization differences within pairs are identically zero, so their correlations are undefined. Ties use average ranks. The saved table records distinct counts. Within-run trends share training time and the late trajectory reuses A through midpoint. Low energy alone is unreliable as a content selector.</p>
+<p><img src="figures/10_geometry.png" alt="Direct energy and capacity during training" /></p>
+<p><strong>Roughness.</strong> Every test trajectory first contacted the cube at zero-based sampled index 8 or 9. Zero had the required 20 pre-contact observations. The planned pre-contact jaggedness comparison is undefined. The distinct controlled-route measure flagged increases above 10% on gripper paths for E (+20%) and L (+13%) and on cube paths for L (+35%). For example, L reduced cube displacement error despite increasing mean cube jaggedness from 1.98 to 2.66. This is a practical tradeoff for planning. PCA illustrates one prespecified seed and does not estimate prevalence.</p>
+<p><img src="figures/11_pca.png" alt="PCA by object and gripper state" /></p>
+<p><strong>Optimization audit.</strong> The 48 endpoints required 212,604 actual updates with shared prefixes, 128 dropped windows per full pass and 22.74 summed GPU training hours. Physical devices 0 and 1 each produced 24 endpoints. Training ran from 07:53 to 19:20 Shanghai time. All final weights and snapshots passed hash checks. No nonfinite training steps, failed runs or H1 jitter events. The sum of active learning rates was 1.0314 for E and .2341 for L. Mean per-seed median ratios of weighted auxiliary to base gradient norm at the latent were .574 and .478. Measured clipping rates were 18.1%, 51.7%, 24.8% and 22.3% (L suffix only). E saw 42 pre-clip norms above 1,000, A saw eight, L and S saw none. The maximum was 2.38×10⁸ in 4301 E at step 2,300. Clip norm 1 bounded these updates. This is a stability concern. The E–L contrast also changes total learning-rate exposure and whether the auxiliary loss remains active at evaluation.</p>
+<p><img src="figures/12_optimization.png" alt="Clipping and measured exposure" /></p>
+<p><a href="training.csv">Step summaries</a> · <a href="pairing.json">Paired starts and forks</a> · <a href="finals.json">Weight hashes and GPU records</a> · <a href="correlations.csv">Correlations</a> · <a href="spectra.csv">Spectra</a></p>
+<p><strong>Planning audit.</strong> The same 50 test starts targeted the recorded cube pose 25 primitive steps later. Pure CEM used 300 samples, 30 iterations, 30 elites, five blocks of five, replanning after one block, seed 42. This study overrides the YAML's replanning interval. No actor initialization or future action input. Success is first arrival within 4 cm of target XYZ during 50 steps. We rechecked every target against the dataset, every hit against physical positions, and every solver budget against the number of still-active tasks. Counting terminated episodes as active would overstate work. Across 480 batched solves we verified 456,120 cost calls, 136,836,000 candidate sequences, 72,526 actions and 1,056 successes in 2,400 trials.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Success</th>
+<th style="text-align:right">SVReg</th>
+<th style="text-align:right">Early</th>
+<th style="text-align:right">Late</th>
+<th style="text-align:right">Slow</th>
+<th style="text-align:right">E−A, crossed 95% interval in points</th>
+<th style="text-align:right">L−A, crossed 95% interval in points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All 50</td>
+<td style="text-align:right">43.7%</td>
+<td style="text-align:right">45.8%</td>
+<td style="text-align:right">46.2%</td>
+<td style="text-align:right">40.3%</td>
+<td style="text-align:right">+2.2 [−3.3, +7.5]</td>
+<td style="text-align:right">+2.5 [−2.7, +8.0]</td>
+</tr>
+<tr>
+<td>35 requiring movement</td>
+<td style="text-align:right">19.5%</td>
+<td style="text-align:right">23.1%</td>
+<td style="text-align:right">23.1%</td>
+<td style="text-align:right">14.8%</td>
+<td style="text-align:right">+3.6 [−4.1, +11.2]</td>
+<td style="text-align:right">+3.6 [−4.1, +11.2]</td>
+</tr>
+<tr>
+<td>18 requiring lift</td>
+<td style="text-align:right">2.8%</td>
+<td style="text-align:right">4.2%</td>
+<td style="text-align:right">4.2%</td>
+<td style="text-align:right">0.5%</td>
+<td style="text-align:right">+1.4 [−3.3, +6.5]</td>
+<td style="text-align:right">+1.4 [−1.9, +6.0]</td>
+</tr>
+<tr>
+<td>15 already within 4 cm</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">98.9%</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">−1.1 [−4.4, 0]</td>
+<td style="text-align:right">0 [0, 0]</td>
+</tr>
+</tbody>
+</table></div>
+<p>Movement-only success totals were 82/97/97/62 of 420 trials per condition. Lifting was especially difficult, with 6/9/9/1 hits of 216. The mean movement gain was compatible with a modest decline. For E−A the seed-only interval was [−1.4, +7.9] points and the task-only interval was [−.2, +7.6]. Crossed draws independently resample training seeds and goals while retaining matched outcomes. Neither H1 condition lost five points on average, but across all tasks E lost six on seed 4303 and ten on 4307. L lost twelve on 4307. S lost six on 4305 and twelve on 4307 and 4311. S trailed A by 7.4 points on the exploratory 17 movement goals without a required lift.</p>
+<p><img src="figures/13_planning.png" alt="CEM results with paired crossed intervals" /></p>
+<p>All-task terminal 3D errors were 8.57/8.33/8.63/8.55 cm and vertical errors were 6.33/6.26/6.26/6.37 cm. For movement only, these were 11.99/11.60/12.06/11.95 and 8.82/8.71/8.71/8.88 cm. Successful movement trials took a pooled mean 14.12/14.18/13.01/12.87 steps. The figure gives each seed equal weight and excludes undefined success-only averages. Conditioning on success changes the populations. The overall rate is dominated by initially easy goals and provides weak evidence about lifting.</p>
+<p><img src="figures/14_goals.png" alt="Planning errors, times and goals" /></p>
+<p><a href="planner.csv">Trial ledger</a> · <a href="planner_stats.csv">All intervals</a> · <a href="solves.csv">Solver counters</a> · <a href="audit.json">Audit</a> · <a href="plans.json">Source hashes</a> · <a href="traces.jsonl.gz">Raw traces</a></p>
+<h2 id="section-5">6. Paper conclusion and stopping decision</h2>
+<p><strong>Supported.</strong> A matched H1 intervention mitigates selective non-acquisition of projected cube height in this fixed-budget visual JEPA. Early H1 improves the prespecified trajectory score. Late H1 adds evidence of object accessibility beyond gripper correlations, including improved tabletop displacement and better prediction of deviations from the common expert schedule. Slow SVReg is a strong alternative for sustained raw readout and geometry.</p>
+<p><strong>Unresolved.</strong> Baseline height never met the sustained projected criterion. This design did not test rescue after selective loss. The early arm itself showed three losses, global distance geometry worsened under H1, and the planning contrasts span zero. There is no basis here for a strict saddle, an advantage of multiple horizons, a proven causal arm monopoly, general object erasure, or a reliable planning win.</p>
+<p><strong>Recommendation.</strong> Close Cube and report acquisition and geometry together. Use late H1 as the clearest matched intervention in the mechanism analysis, retaining early H1 as the declared primary test. Keep the synthetic rescue claim separate. No extra seed search, additional benchmark, or model selection follows from this review.</p>
+</main></html>

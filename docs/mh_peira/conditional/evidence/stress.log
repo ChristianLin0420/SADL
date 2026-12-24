@@ -1,0 +1,15 @@
+background SV 0.1 arm,obj,joint [ 0.9551 -0.1268  0.    ] 13.19
+background H1 0.1 arm,obj,joint [ 0.8509 -0.0753  0.05  ] 13.9
+background CPA 0.1 arm,obj,joint [-0.0759 -0.0235  0.    ] 20.57
+background HistoryShuffle 0.1 arm,obj,joint [ 0.8458 -0.0939  0.05  ] 14.07
+sha256 background d09f4c15dac55b1ec79b569f2c0af64fec7f1dcf2ec763369598e68241eade68
+object SV 0.1 arm,obj,joint [0.9281 0.9784 0.9   ] 9.74
+object H1 0.1 arm,obj,joint [0.9967 0.9945 1.    ] 8.32
+object CPA 0.1 arm,obj,joint [0.9968 0.9946 1.    ] 13.1
+object HistoryShuffle 0.1 arm,obj,joint [0.9967 0.9945 1.    ] 12.01
+sha256 object 6dcc7c4d352dd58176e864e7cb12cbcb70d48b0866e482934bc3770b0e04661f
+standard SV 0.1 arm,obj,joint [0.9733 0.7326 0.65  ] 7.14
+standard H1 0.1 arm,obj,joint [0.9965 0.9942 1.    ] 8.64
+standard CPA 0.1 arm,obj,joint [0.9965 0.9942 1.    ] 13.2
+standard HistoryShuffle 0.1 arm,obj,joint [0.9965 0.9941 1.    ] 12.62
+sha256 standard 1573187961dff64b9f77fd3cc8794dafbc7d29798394be9c18b6289bf1c86761

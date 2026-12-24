@@ -1,0 +1,18 @@
+275 training receipts, decision files and source files verified
+      contrast          mean       low     high
+            CL -1.367188e-02 -0.048458 0.021114
+            SE  2.929688e-03 -0.055029 0.060888
+            HC -8.007812e-03 -0.050027 0.034012
+            HE  2.539063e-03 -0.035286 0.040364
+            CS  8.398437e-03 -0.023304 0.040101
+interaction_SE -2.148438e-03 -0.074971 0.070674
+interaction_HE  8.789062e-03 -0.037887 0.055465
+   rotation_CL  5.599951e-03 -0.080776 0.091976
+      agent_CL -5.275557e-02 -0.436018 0.330506
+      small_CL -1.724138e-02 -0.069443 0.034960
+   rotation_HC -7.993223e-03 -0.095400 0.079414
+      agent_HC -7.798927e-02 -0.465410 0.309432
+      small_HC -1.387779e-18 -0.053233 0.053233
+      large_SE -6.472492e-04 -0.062792 0.061498
+      large_HC -1.326861e-02 -0.060250 0.033712
+All 11 decision and diagnostic tables replayed

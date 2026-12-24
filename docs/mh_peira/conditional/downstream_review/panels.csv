@@ -1,0 +1,4 @@
+panel,min_unique_first_blocks,roots,both_reachable,common,disjoint,oracle_pose,oracle_shared
+natural,32,512,449,449,0,0.876953125,0.876953125
+paired,32,512,227,182,45,0.721679688,0.677734375
+conflict,32,128,128,0,128,1.000000000,0.500000000

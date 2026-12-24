@@ -1,0 +1,338 @@
+{
+  "n": 68,
+  "adequate_bank": true,
+  "eligible_seeds": [
+    42,
+    43,
+    45,
+    66,
+    80,
+    87,
+    101,
+    104,
+    112,
+    118,
+    122,
+    126,
+    128,
+    140,
+    141,
+    143,
+    147,
+    149,
+    150,
+    152,
+    163,
+    168,
+    175,
+    177,
+    178,
+    179,
+    194,
+    197,
+    198,
+    202,
+    203,
+    204,
+    208,
+    211,
+    213,
+    214,
+    222,
+    231,
+    239,
+    246,
+    249,
+    252,
+    254,
+    272,
+    276,
+    279,
+    280,
+    282,
+    285,
+    287,
+    290,
+    293,
+    297,
+    311,
+    320,
+    327,
+    334,
+    342,
+    367,
+    370,
+    382,
+    383,
+    391,
+    401,
+    408,
+    412,
+    427,
+    439
+  ],
+  "groups": [
+    {
+      "method": "svreg",
+      "n": 68,
+      "final_test_readable_with_arm": 25,
+      "validation_recovered": 33,
+      "object_r2": {
+        "n": 68,
+        "mean": 0.5644735720204137,
+        "coverage": 0.95,
+        "interval": [
+          0.4854216758834625,
+          0.6407314644419818
+        ]
+      },
+      "arm_r2": {
+        "n": 68,
+        "mean": 0.9958504724555132,
+        "coverage": 0.95,
+        "interval": [
+          0.9955624686715951,
+          0.996113474494561
+        ]
+      },
+      "effective_rank": {
+        "n": 68,
+        "mean": 2.811525263345979,
+        "coverage": 0.95,
+        "interval": [
+          2.7452109302066567,
+          2.8880099414801994
+        ]
+      },
+      "jaggedness": {
+        "n": 68,
+        "mean": 3.6047846197205433,
+        "coverage": 0.95,
+        "interval": [
+          3.572783998728675,
+          3.6370415982078104
+        ]
+      },
+      "arm_distance_rho": {
+        "n": 68,
+        "mean": 0.9051286043819964,
+        "coverage": 0.95,
+        "interval": [
+          0.8911748587913045,
+          0.9186046853105782
+        ]
+      },
+      "restricted_recovery_time": {
+        "n": 68,
+        "mean": 1392.6470588235295,
+        "coverage": 0.95,
+        "interval": [
+          1214.7058823529412,
+          1561.8014705882347
+        ]
+      }
+    },
+    {
+      "method": "h1_svreg",
+      "n": 68,
+      "final_test_readable_with_arm": 68,
+      "validation_recovered": 68,
+      "object_r2": {
+        "n": 68,
+        "mean": 0.9938639189236039,
+        "coverage": 0.95,
+        "interval": [
+          0.9933281404428316,
+          0.9943496812690703
+        ]
+      },
+      "arm_r2": {
+        "n": 68,
+        "mean": 0.9967409120479772,
+        "coverage": 0.95,
+        "interval": [
+          0.9966534500644414,
+          0.9968297983114213
+        ]
+      },
+      "effective_rank": {
+        "n": 68,
+        "mean": 3.6656880686578495,
+        "coverage": 0.95,
+        "interval": [
+          3.635816464613945,
+          3.6941189794019698
+        ]
+      },
+      "jaggedness": {
+        "n": 68,
+        "mean": 3.6399334980284466,
+        "coverage": 0.95,
+        "interval": [
+          3.607529242676409,
+          3.6717227494672815
+        ]
+      },
+      "arm_distance_rho": {
+        "n": 68,
+        "mean": 0.7220303298597139,
+        "coverage": 0.95,
+        "interval": [
+          0.7043924826292847,
+          0.7391228686792687
+        ]
+      },
+      "restricted_recovery_time": {
+        "n": 68,
+        "mean": 200.0,
+        "coverage": 0.95,
+        "interval": [
+          200.0,
+          200.0
+        ]
+      }
+    },
+    {
+      "method": "mh_svreg",
+      "n": 68,
+      "final_test_readable_with_arm": 68,
+      "validation_recovered": 68,
+      "object_r2": {
+        "n": 68,
+        "mean": 0.9938674103686578,
+        "coverage": 0.95,
+        "interval": [
+          0.9933327181594446,
+          0.9943523935735399
+        ]
+      },
+      "arm_r2": {
+        "n": 68,
+        "mean": 0.9967360986066531,
+        "coverage": 0.95,
+        "interval": [
+          0.9966488100507651,
+          0.9968243406727082
+        ]
+      },
+      "effective_rank": {
+        "n": 68,
+        "mean": 3.6669604897779293,
+        "coverage": 0.95,
+        "interval": [
+          3.636889239906222,
+          3.695399601281837
+        ]
+      },
+      "jaggedness": {
+        "n": 68,
+        "mean": 3.6405435612096504,
+        "coverage": 0.95,
+        "interval": [
+          3.6081453751553507,
+          3.67232966841582
+        ]
+      },
+      "arm_distance_rho": {
+        "n": 68,
+        "mean": 0.7190705051537123,
+        "coverage": 0.95,
+        "interval": [
+          0.701384791415218,
+          0.7362508713077497
+        ]
+      },
+      "restricted_recovery_time": {
+        "n": 68,
+        "mean": 200.0,
+        "coverage": 0.95,
+        "interval": [
+          200.0,
+          200.0
+        ]
+      }
+    }
+  ],
+  "primary_mh_minus_h1": {
+    "object_r2": {
+      "n": 68,
+      "mean": 3.4914450539602626e-06,
+      "coverage": 0.9833333333333333,
+      "interval": [
+        -3.064886342316838e-08,
+        6.990230961151699e-06
+      ]
+    },
+    "time_advantage": {
+      "n": 68,
+      "mean": 0.0,
+      "coverage": 0.9833333333333333,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "arm_r2": {
+      "n": 68,
+      "mean": -4.813441324270182e-06,
+      "coverage": 0.9833333333333333,
+      "interval": [
+        -9.443629955594173e-06,
+        -2.7269452978357716e-07
+      ]
+    }
+  },
+  "h1_minus_svreg": {
+    "object_r2": {
+      "n": 68,
+      "mean": 0.42939034690319045,
+      "coverage": 0.95,
+      "interval": [
+        0.353124562042889,
+        0.5084085164486766
+      ]
+    },
+    "arm_r2": {
+      "n": 68,
+      "mean": 0.0008904395924643221,
+      "coverage": 0.95,
+      "interval": [
+        0.000661588291972869,
+        0.0011465171940067645
+      ]
+    }
+  },
+  "mh_minus_svreg": {
+    "object_r2": {
+      "n": 68,
+      "mean": 0.4293938383482444,
+      "coverage": 0.95,
+      "interval": [
+        0.35312915611609913,
+        0.5084121121242114
+      ]
+    },
+    "arm_r2": {
+      "n": 68,
+      "mean": 0.0008856261511400519,
+      "coverage": 0.95,
+      "interval": [
+        0.000657087269953425,
+        0.0011408905008578204
+      ]
+    },
+    "time_advantage": {
+      "n": 68,
+      "mean": 1192.6470588235295,
+      "coverage": 0.95,
+      "interval": [
+        1014.7058823529412,
+        1361.8014705882347
+      ]
+    }
+  },
+  "meaningful_mh_benefit": false,
+  "peira_rescue_supported": true,
+  "visual_training_authorized": false,
+  "inference": "Paired donor-seed bootstrap; primary three-endpoint family uses Bonferroni-adjusted intervals. Selection is conditional on validation collapse."
+}

@@ -1,0 +1,14 @@
+{
+  "interventions": 120,
+  "donors": 40,
+  "eligible_by_dimension": {
+    "4": 2,
+    "6": 0
+  },
+  "stationarity_candidates": 40,
+  "start_parameters_matched": true,
+  "donor_optimizer_rng_contracts_matched": true,
+  "terminal_sampling_projection_streams_matched": true,
+  "stationarity_labels_recomputed": true,
+  "source_digest": "d942aa27c22337357e42c19212f671983e51e1140d5362fad2a6aa0cb094b17d"
+}

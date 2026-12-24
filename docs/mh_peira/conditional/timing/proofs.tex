@@ -1,0 +1,113 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.85in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,graphicx,hyperref}
+\definecolor{ink}{HTML}{16324A}\definecolor{teal}{HTML}{00776B}
+\hypersetup{colorlinks,urlcolor=teal,pdftitle={Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\small\color{teal}CONDITIONAL PREDICTIVE ALIGNMENT}\rhead{\sffamily\small PUSHT TIMING PROOFS \quad / \quad FOR REVIEW}
+\lfoot{\sffamily\small\color{teal}Theory and validation \quad / \quad Analytical appendix \quad / \quad Cube on hold}\rfoot{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sub}[1]{\par{\large\bfseries\sffamily\color{teal}#1\par}}
+\newcommand{\hd}[1]{\clearpage{\LARGE\bfseries\sffamily\color{ink}#1\par}\medskip}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\tr}{\operatorname{tr}}\newcommand{\op}{\mathrm{op}}\newcommand{\norm}[1]{\lVert#1\rVert}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+
+
+\sub{When can earlier conditioning help?}
+The research question is whether a previously dominant signal displaces object information that matters for action selection. A conditional intervention can reduce this competition. The timing theorem requires a signed drive in the direction of the missing factor and a reinforcing drift. A third assumption connects the resulting representation to decisions. We separate these assumptions because better downstream performance alone cannot identify the mechanism.
+
+\includegraphics[width=\linewidth]{timing.pdf}
+
+\sub{Analytical checks}
+This figure plots controlled differential equations. The conditioning windows have equal length six, and the final four time units use zero external drive. The rows below give final object shares. Values are theoretical examples, never visual measurements.
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Dynamics & Early & Late & No pulse\\\midrule
+Reinforcing & .81523 & .07778 & .02367\\
+State independent & .59146 & .59146 & .41338\\
+Corrective & .51335 & .54889 & .49506\\\bottomrule
+\end{tabular}
+\end{center}
+The automatic derivative check over 201 angles for each of three mask settings had maximum absolute error $1.95\times10^{-16}$ or less. All 500 discrete checks agreed with the expected order. Gaussian sign errors for object shares .1, .5 and .9 were .3983, .2509 and .1041 in 200,000 simulated draws. Equations and reproducible tests accompany the visual study.
+\hd{1 \quad Derive the timing rule}
+\sub{General comparison principle}
+Let $q$ be the log odds of capacity assigned to the object. In a reduced model with absolutely continuous solutions, suppose
+\[
+ \dot q_i=b(t,q_i)+u_i(t),\qquad i\in\{E,L\},\qquad q_E(0)=q_L(0).
+\]
+Assume $b$ is Lipschitz in $q$ with integrable Lipschitz modulus. Define $D(t)=\int_0^t(u_E-u_L)\,ds$. Front-loading means $D(t)\ge0$ for every $t$ and $D(T)=0$. These are conditions on effective drive. Equal update counts or mask traces alone do not imply them.
+
+\textbf{Theorem.} If $b(t,\cdot)$ is nondecreasing, $q_E(T)\ge q_L(T)$. If it is nonincreasing, the conclusion reverses. With state-independent drift the final states agree. Among schedules with $0\le u\le U$ and fixed integral $B$, earliest feasible spending is optimal in the nondecreasing case.
+
+\textbf{Proof.} Let $a(t)$ be the divided difference of $b$ between the two solutions, zero at ties. Then $w=q_E-q_L$ satisfies $\dot w=aw+\dot D$. Variation of constants and integration by parts yield
+\[
+ w(T)=\int_0^T a(s)\exp\!\left(\int_s^T a(r)\,dr\right) D(s)\,ds .
+\]
+The endpoints vanish. The sign follows from monotonicity, and the inequality is strict if $aD$ has strict sign on a set of positive measure. Earliest spending has cumulative drive $\min(Ut,B)$, which dominates every feasible alternative. For a time-varying cap replace $Ut$ by its cumulative integral. This proves the rule.
+
+\sub{Perturbations and a discrete falsification test}
+If actual dynamics add errors $e_i$ with $|a|\le K$, the difference from the displayed signed integral, evaluated along the actual paths, is bounded by $\int_0^T e^{K(T-s)}|e_E-e_L|ds$ by the same integrating factor. A positive signed integral larger than this term still certifies the ordering. Without a valid error bound this remains a diagnostic.
+
+For a discrete trajectory $q_{k+1}=F_k(q_k)+v_k$, let $A_k$ be the slope of $F_k$ between the paired states, $P_j=\prod_{l=j+1}^{n-1}A_l$ and $D_j=\sum_{l=0}^j(v_{E,l}-v_{L,l})$. Iterating the difference equation and summing by parts gives $w_n=P_{n-1}D_{n-1}+\sum_{j=0}^{n-2}(P_j-P_{j+1})D_j$. When $A_k\ge1$, the weights are nonincreasing, proving the same result. For $0\le A_k\le1$ the order reverses. AdamW moments, EMA and feature drift can violate this scalar reduction.
+
+\hd{2 \quad Connect the rule to the CPA loss}
+\sub{An exact two-mode calculation}
+Let independent unit Gaussian factors $F,O$ encode incumbent and object. Consider stationary transitions $F'=\rho_f F+\xi_f$ and $O'=\rho_o O+\sqrt{a}\,U+\xi_o$ with independent unit Gaussian action $U$, and independent zero-mean Gaussian noise with variances $1-\rho_f^2$ and $1-\rho_o^2-a\ge0$. Let $z=\cos\theta F+\sin\theta O$, $x=\sin^2\theta\in(0,1)$, $d=\rho_f-\rho_o>0$, and $\rho(x)=\rho_f-dx$. Use an optimal linear predictor from $(z,U)$.
+
+The two predictors are uncorrelated unit variables. Their covariances with $z'$ are $\rho(x)$ and $\sqrt{ax}$. Hence the profiled prediction risk is $1-\rho(x)^2-ax$. The marginal variance is fixed, so a population variance floor is constant. Suppose the fixed history mask removes diagonal cross-moment amounts $r_f,r_o$ in the two factors, with zero mixed terms. For the project's symmetrized H1 energy the marginal moment is 2, so with $c=\alpha/(2+\lambda)$ the loss up to constants is
+\[
+ L=1-\rho(x)^2-ax-c\{\rho(x)-r_f(1-x)-r_o x\}.
+\]
+For gradient flow in $\theta$, $\dot x=-4x(1-x)L_x$. Writing $q=\log(x/(1-x))$, $x=\sigma(q)$, we obtain
+\[
+ \dot q=\underbrace{4[a-d(2\rho_f+c)+2d^2\sigma(q)]}_{b(q)}
+       +\underbrace{4c(r_f-r_o)}_{u(t)},\quad
+ b'(q)=8d^2\sigma(q)(1-\sigma(q))>0.
+\]
+This supplies the reinforcement condition for a shared unconditional H1 background. For the full 192-dimensional model this is a hypothesis about an occupied direction, with the other directions held fixed. A mask that suppresses the object more strongly gives negative drive. Exact zero object weight is invariant in this idealization. The result concerns small nonzero directions.
+
+\sub{A finite escape condition}
+If $0<x_*=[d(2\rho_f+c)-a]/(2d^2)<1$, $q_*=\operatorname{logit}(x_*)$ separates the two basins. Start at $q_0<q_*$. If $b(q_0)+U\le0$, even maximal allowed drive cannot cross: the constant maximal solution is stationary or decreasing and dominates all others by comparison. Otherwise the exact time to the boundary under constant maximal drive is $\int_{q_0}^{q_*}dq/(b(q)+U)$ by separation of variables. Exceed that duration to stay above the boundary after switching off. Delaying lowers $q_0$ and increases the required duration, potentially to infinity.
+
+{\small Illustration on page 1 uses $q_0=-.35$, $\rho_f=.8,\rho_o=.5,c=.1,a=.42,r_f-r_o=.3$. Then $b=.36\tanh(q/2)$ and $U=.12$. The escape time is 4.124. With the same toy parameters except $c=.003/2.1$ and $a=.3(1.3+c)$, the start drift is negative even with maximal drive. The other two panels set the drift to zero or reverse its sign as independent controls. These coefficients are illustrative, never estimates of visual training dynamics.}
+
+\hd{3 \quad When does recovery improve decisions?}
+\sub{Information ordering under an explicit channel assumption}
+Let $W$ include common context, goals, candidate commands and any incumbent information already preserved elsewhere. Let $O$ be residual object information. Suppose the only difference in the decision signals after conditioning on $W$ is
+\[
+ Z_x=\sqrt{x}O+\sqrt{1-x}\,\epsilon,\qquad \epsilon\sim N(0,I)
+\]
+with noise independent of $(O,W)$ and all potential action outcomes. For $0<x_L\le x_E\le1$, the best expected utility achievable with $Z_E,W$ is at least that with $Z_L,W$, for every bounded utility on the same finite bank.
+
+\textbf{Proof.} Simulate $\tilde Z_L=\sqrt{x_L/x_E}\,Z_E+\sqrt{1-x_L/x_E}\,\epsilon'$ with fresh independent standard Gaussian noise. Its conditional mean is $\sqrt{x_L}O$ and its noise variance is $(x_L/x_E)(1-x_E)+1-x_L/x_E=1-x_L$. The conditional joint law with the outcomes is therefore correct. A decision maker can implement any late policy by adding this noise and invoking the late policy. Maximizing over early policies establishes the result. Strict gains require a useful change in action ordering.
+
+\textbf{A strict example.} Take standard normal $O$, uninformative $W$, and two actions rewarded for choosing the correct sign of $O$. The optimal choice is the sign of $Z_x$ by the conditional Gaussian mean. In the isotropic $(O,\epsilon)$ plane the two decision normals have angle $\arccos\sqrt x$. The disagreement wedges occupy fraction $\arccos(\sqrt x)/\pi$ of the circle. Thus any strict increase in $x$ strictly improves Bayes success in this example.
+
+\sub{What can break the conclusion}
+If a simulated late signal matches its true joint distribution with $W$ and the entire outcome vector to total variation $\varepsilon$, the imitation cost is at most $\varepsilon$ for utilities in $[0,1]$ by integrating threshold events. If the fitted early head is $\delta_E$ below its Bayes optimum, its utility is at least the fitted late utility minus $\varepsilon+\delta_E$. A finite controller may have large approximation error. Readout scores cannot certify this channel condition.
+
+If the displaced incumbent is itself needed for the decision and absent from $W$, even exact object recovery can hurt. For the same mixture of two independent Gaussian factors, a task rewarded for the sign of $F$ has error $\arccos\sqrt{1-x}/\pi$, increasing with object share. This is why the plan tests pusher preservation and both small and large manipulations.
+
+\textbf{Scope.} The Gaussian channel argument is an application of Blackwell ordering. The candidate contribution is the derivation of timing, escape and decision consequences in the conditional alignment model. The scalar model and the decision-channel assumptions require separate tests. Neither is a theorem about general ViT training.
+
+
+
+\hd{4 \quad Boundary cases and visual interpretation}
+\sub{A feasible history model}
+Let standardized prior variables $H_f,H_o$ have mutually independent coordinates. Choose $F=\beta_f H_f+\sqrt{1-\beta_f^2}\eta_f$ and $O=\beta_o H_o+\sqrt{1-\beta_o^2}\eta_o$ with independent standard Gaussian innovations. Use fresh action and transition noises independent of these variables. Then $\mathrm{Cov}(H_i,i')=\rho_i\beta_i$ for $i\in\{F,O\}$ with corresponding subscripts. A diagonal history contraction with entries $m_i\in[0,1]$ removes $r_i=m_i\rho_i\beta_i^2$ and no cross terms, by multiplying the two covariances. Thus the diagonal case has realizable moments. Off-diagonal components in actual histories can violate it.
+
+\sub{Derivative, stability and degeneracies}
+Differentiating the profiled risk gives $L_x=2d\rho(x)-a+c(d-r_f+r_o)$, and $L_{xx}=-2d^2$. Because $(dx/d\theta)^2=4x(1-x)$ the logit formula holds for every interior point. At $\theta=0$, $L_{\theta\theta}=2L_x(0)$. A positive $b(-\infty)+u$ gives negative curvature there, even though the gradient at exactly zero vanishes. An interior critical point under constant drive with $d\ne0$ is unstable by the strictly positive logit derivative. When $d=0$, the drift equals $4a$, so integration gives $q(T)=q(0)+4aT+\int_0^T u(t)dt$. The same effective integral then yields identical endpoints. In the scalar example turning alignment off also changes the shared drift by replacing $c$ with zero. A common Lipschitz scalar tail preserves order by uniqueness. A previous separating threshold need not remain the threshold in that tail.
+
+\sub{When realized conditioning differs}
+Writing $K(s)=\exp(\int_s^T a(r)dr)$, the exact identity with unequal budget and model error is
+\[
+ w(T)=D(T)+\int_0^T a(s)K(s)D(s)ds+\int_0^T K(s)(e_E-e_L)(s)ds.
+\]
+It follows by applying the integrating factor to $w$ and using $K'=-aK$. Hence weak early drive can lose even under reinforcement. The post-clipping gradient distance is unsigned. The contrast computed in the evolving visual basis is signed but does not measure the true drive. Neither validates a bound on the error integral.
+
+\sub{Scope of the decision statement}
+For a finite action bank, take an optimal late policy, simulate its signal from the early channel, and use that policy. If this joint law is within $\varepsilon$ in total variation, its expected reward is at least $V_L^*-\varepsilon$ by integrating reward level sets. Thus $V_E^{\rm fit}\ge V_E^*-\delta_E\ge V_L^{\rm fit}-\varepsilon-\delta_E$. The visual study does not know either approximation constant. It tests the downstream prediction empirically with a fixed fitting procedure and a separate frozen-weight comparison.
+\end{document}

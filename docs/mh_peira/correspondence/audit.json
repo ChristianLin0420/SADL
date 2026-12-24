@@ -1,0 +1,11 @@
+{
+  "trials": 9000,
+  "new_trials": 7200,
+  "actions": 288965,
+  "calls": 1185060,
+  "sequences": 355518000,
+  "blocks": 1777590000,
+  "solves": 1800,
+  "successes": 3531,
+  "queries": 41248.0
+}

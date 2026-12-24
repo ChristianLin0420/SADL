@@ -1,0 +1,57 @@
+\hd{Theory I \quad From representation to decisions}
+\sub{1. What a frozen encoding can identify}
+Let $x$ contain the start history, goal and shared candidate set $\mathcal B(x)$. Write $u(x,a)$ for the probability of true terminal success under a simulator intervention that executes $a$ from the common reset. All results below refer to a fixed candidate budget. The full-information oracle achieves $\max_{a\in\mathcal B}u(x,a)$. Let $r$ be the information available to a restricted scorer, including the candidate commands. A candidate generator with goal access can itself reveal goal information.
+
+\textbf{Proposition.} For a finite bank, the loss in Bayes success due to restricting the available information is
+\[
+ \Delta(r)=\E\max_j u_j-\E\max_j\E[u_j\mid r]\ge0.
+\]
+It is zero precisely when an $r$-measurable maximizer attains the full optimum almost surely, allowing ties.
+
+\textbf{Proof.} For any measurable index $k(r)$, its expected utility equals $\E\sum_j1_{\{k=j\}}\E[u_j\mid r]$ by conditioning. The first maximizing index of the conditional means attains the restricted optimum. Subtract its full utility from the pointwise maximum. The difference is nonnegative, and its expectation vanishes exactly when the difference vanishes almost surely. This proves both claims. The gap from any fitted rule to the restricted optimum is nonnegative. Differences between fitted heads do not directly estimate $\Delta$.
+
+\sub{2. A necessary distinction for incumbent lock-in}
+Suppose two contexts give the same restricted input with the same two actions. Their success vectors are $(1,0)$ and $(0,1)$, with conditional probabilities $p$ and $1-p$. The full oracle succeeds surely. Any randomized policy choosing action one with probability $q$ succeeds with $pq+(1-p)(1-q)\le\max(p,1-p)$. The gap is at least $\min(p,1-p)$, attained by the majority choice. This applies equally when a pusher variable, orientation, or the contact geometry is missing. Predicting block XY perfectly does not exclude this construction.
+
+The previous CPA optimization protected empirical response directions and maximized their weaker contrast. A success-relevant bit independent of the history and orthogonal to both fitted directions can be omitted without changing either contrast. Appending that bit to the physical state and defining the two action outcomes as above is a counterexample to any distribution-free guarantee that those contrasts alone ensure decision sufficiency.
+
+\sub{3. Scope of interaction identification}
+Within each sampled start the simulator executes all candidate actions, so the realized paired difference is directly observed under that reset. For deterministic physics it equals the finite-bank intervention contrast. Under stochastic physics a single outcome is an unbiased draw for its action mean if reset noise has the intended law. Outcomes outside the bank remain unidentified without additional structure. Two response functions can agree on every observed pair and differ arbitrarily on an unsupported pair, producing identical data. The fitted gate describes a post-action motion event, not an independently randomized physical contact mechanism.
+
+\hd{Theory II \quad A bound for joint action ranking}
+\sub{4. Estimating joint success from movement-conditioned outcomes}
+Let $M$ be the RGB-derived block-motion indicator and $\tilde Y$ the RGB joint hit. With $t=(x,a)$, let $g(t)=P(M=1\mid t)$ and $p_j(t)=P(\tilde Y=1\mid t,M=j)$. The conditional visual success is $v=(1-g)p_0+gp_1$ by total probability. Arbitrary versions at zero-mass strata are permissible. The implementation replaces each term by a sigmoid output and ranks by $\hat v$.
+
+\textbf{Proof of population target.} For a Bernoulli label of mean $p$, expected binary cross entropy at $q$ is $-p\log q-(1-p)\log(1-q)$. Its derivative on $(0,1)$ is $(q-p)/(q(1-q))$, so the minimum is $p$, with endpoints obtained by limits. Conditioning the expert loss on $M$ weights each stratum by its mass. With unrestricted function capacity, the population optimum therefore recovers $g$ and the supported expert means. Shared finite networks, omitted variables and optimization error can prevent this. Holding the experts fixed while replacing $g$ by its average changes the score by $(g-\bar g)(p_1-p_0)$. A variable gate can help only where experts differ and ranking changes in the right direction.
+
+\sub{5. Transfer through an approximate representation}
+Assume an ideal decision feature $h(t)$ supports $g,p_j$ with Lipschitz constants $L_g,L_p$. Suppose a decoder from the retained input recovers $h$ within $\delta$ uniformly over the bank. Assume the fitted functions at the decoded feature differ from their ideal extensions by at most $e_g,e_p$. Let $\eta$ bound $P(\tilde Y\ne Y\mid t)$ uniformly and $d=\sup|p_1-p_0|$. Then
+\[
+ |\hat v-u|\ \leq\ \epsilon
+ =\eta+e_p+L_p\delta+d(e_g+L_g\delta).
+\]
+\textbf{Proof.} The true and RGB means differ by at most the disagreement probability since $|\tilde Y-Y|=1_{\tilde Y\ne Y}$. Add and subtract $(1-\hat g)p_0+\hat g p_1$. The two expert errors enter as a convex combination bounded by $e_p+L_p\delta$ by the triangle inequality. The remaining term is $(\hat g-g)(p_1-p_0)$, bounded by $d(e_g+L_g\delta)$. Summing proves the claim.
+
+For a maximizer $\hat a$ of $\hat v$ and a true bank maximizer $a^*$,
+\[
+ u(a^*)\le\hat v(a^*)+\epsilon\le\hat v(\hat a)+\epsilon
+ \le u(\hat a)+2\epsilon.
+\]
+A unique optimum with gap exceeding $2\epsilon$ is therefore selected. A score advantage greater than $2\epsilon$ over a native choice certifies a true advantage by the same sandwich. If one compares against unrestricted actions, add the oracle loss due to restricting proposals. These are conditional guarantees. Aggregate readout error or average proxy disagreement does not certify a uniform bound. The fitted CPA constraints alone do not bound $\delta$.
+
+\hd{Theory III \quad What the fallback protects}
+\sub{6. Finite-sample selection on independent calibration starts}
+For a frozen encoder and head let $a_0$ be its native proposal and $\hat a$ its highest scoring candidate. A fixed rule intervenes if $\hat v(\hat a)-\hat v(a_0)>m$ for $m\in\{0,.05,.15,.30\}$. Let $D_i=\tilde Y_i(a_m)-\tilde Y_i(a_0)$ take values $+1,-1,0$. Write $W,L$ for positive and negative counts.
+
+\textbf{Claim.} Conditional on fixed models, assume calibration starts with their banks are independent, identically distributed draws from the intended population. Across 50 encoders and four margins, the probability of accepting any rule with nonpositive population visual gain is at most .05. If no rule passes for an encoder, the fallback implements exactly its native decision.
+
+\textbf{Proof.} Let $p_+,p_-$ be probabilities of $D=+1,-1$. The null $\E D\le0$ implies $p_+\le p_-$. Conditional on $W+L=n>0$, the multinomial count law gives $W\sim\mathrm{Binomial}(n,p_+/(p_++p_-))$. This parameter is at most $1/2$ under the null. Coupling Bernoulli trials by common uniform draws shows the upper tail increases with the parameter. Thus the one-sided tail under $1/2$ is a valid conservative $p$-value, with value one for $n=0$. Accept only at $p\le .05/200$. The union bound over all true nulls proves the claim regardless of dependence between rules. Choosing the largest empirical gain among passing rules preserves the family guarantee. When none passes, a threshold of two exceeds every possible probability difference.
+
+\sub{7. Limit of preservation under proxy or distribution shift}
+Write $\Delta_Y=P(Y_m=1)-P(Y_0=1)$ and similarly for $\tilde Y$. If $\eta_j=P(\tilde Y_j\ne Y_j)$ on selected actions, then
+$\Delta_Y\ge \Delta_{\tilde Y}-\eta_m-\eta_0$ by adding and subtracting the two proxy means and bounding each signed difference by its absolute value. If calibration and deployment laws on complete episodes differ by total variation $\tau$, the expectation of a variable in $[-1,1]$ changes by at most $2\tau$. Indeed its affine rescaling into $[0,1]$ is an integral of threshold-event indicators and each event changes by at most $\tau$. This adds a $2\tau$ penalty when moving the gain between populations.
+
+No numerical upper bound on $\tau$ is available here. Source episodes are sampled without replacement, calibration comes from the historical training split and test episodes come from a previously studied pool. The exact testing argument states its sampling assumptions. It supplies neither a per-task guarantee nor unconditional protection of physical success. We report empirical gains, losses and fallback frequency directly.
+
+\sub{8. Fixed-bank failure accounting}
+For binary outcomes let $B$ indicate that the bank contains a hit and $S$ indicate a selected hit. Then $S\le B$ and $1-S=(1-B)+(B-S)$ pointwise. The fallback changes the choice without removing candidates. The first term is identical across all encoders within each bank. The second term isolates missed opportunities.

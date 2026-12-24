@@ -1,0 +1,135 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.8in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,graphicx,hyperref}
+\definecolor{ink}{HTML}{143147}\definecolor{teal}{HTML}{00776C}
+\hypersetup{colorlinks,urlcolor=teal,pdftitle={Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\small\color{teal}CPA \quad / \quad CONDITIONAL DECISION RECOVERY}\rhead{\sffamily\small PUSHT \quad / \quad 2537e8c}
+\lfoot{\sffamily\small\color{teal}Development study \quad / \quad Frozen visual encoders}\rfoot{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sub}[1]{\par{\large\bfseries\sffamily\color{teal}#1\par}}
+\newcommand{\hd}[1]{\clearpage{\LARGE\bfseries\sffamily\color{ink}#1\par}\medskip}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+\sub{Decision \quad / \quad Stop before visual retraining}
+Conditioning expanded the simultaneous recovery possible in controlled examples. On new PushT scenes, the learned conditional model allocated 21.6\% of its update budget to context. It made almost the same choices as a contextual scorer trained without the paired predictive loss. Neither method robustly solved both poses of any conflict scene. The evidence does not support a CPA-specific decision gain or a claim of visual lock-in recovery.
+
+\begin{center}\includegraphics[width=\linewidth]{visual.pdf}\end{center}
+{\small A counts robust two-pose decisions with a .02 score margin. Individual feasibility allows a separate update per scene. The two shared bounds bracket the optimum with one map per seed. The lower bound uses evaluation labels. B shows open-loop success against the same 32 proposals. C counts changes in success from the generic contextual ranker to scene CPA, with each pose counted separately.}
+
+\sub{The critical comparison}
+Each of eight earlier encoders faced the same 512 natural starts, 512 unfiltered two-pose scenes and 128 additional conflicts. On natural starts CPA selected a different action from the generic ranker in 15 of 4,096 decisions. It gained zero successes and lost three. On unfiltered pairs it changed 46 of 8,192 decisions, gaining five successes and losing four. No trained contextual advantage appeared on the prespecified robust endpoint. One should not interpret a paired bootstrap interval of zero width with no observed events as proof of population equivalence.
+
+\sub{What was preserved and what was learned}
+The largest protected coefficient residual was $6.61\times10^{-10}$. Pusher displacement error was .20055 for conditional CPA versus .20057 for the frozen incumbent. Orientation error changed from .37047 to .37023. Removing the goal-dependent block left orientation error at .37027. The previous eight encoders never met the prespecified .10 selective-loss criterion. These measurements support preservation of particular readouts. They cannot demonstrate recovery after a verified loss of object content.
+
+\sub{Scope of the review}
+We used two NVIDIA L20Y GPUs with four concurrent encoder jobs per device and vectorized the 13 residual treatments within each fit. All eight models used new development scenes. Confirmation, closed-loop control, new backbone training and Cube remain closed. The theoretical statements on pages 2--3 concern restricted function classes and fixed candidate banks.
+
+\hd{When does conditioning increase capacity?}
+\sub{1 \quad Preservation and equality of local feasible sets}
+Let $h$ be the standardized preprojection feature and $z$ the deployed representation. Use column notation, a context $c$ shared by both poses and a frozen unit embedding $\psi$. Let $C$ contain specified incumbent readouts. Define
+\[
+ z'=z+W_0h+W_1(\psi(c)\otimes h),\qquad
+ CW_0=CW_1=0,\qquad \|W_0\|_F+\|W_1\|_F\le R.
+\]
+Linearity gives $Cz'=Cz$ for every input. For fixed $c$, the lift $L_c=\psi(c)\otimes I$ is an isometry since $L_c^\top L_c=I$. Hence $W_c=W_0+W_1L_c$ satisfies $CW_c=0$ and
+$\|W_c\|_F\le\|W_0\|_F+\|W_1\|_F\|L_c\|_2\le R$. Conversely any protected global map of radius $R$ is realized with $W_1=0$. The local feasible sets therefore coincide for every fixed context, including all commands and both poses. Global nesting also implies that the exact joint optimum cannot worsen. No such comparison is guaranteed for fitted solutions on new contexts.
+
+\sub{2 \quad Opposing requirements yield a strict separation}
+Consider two affine constraints with zero offsets and opposite protected unit normals $A,-A$. A global map achieves at most zero minimum margin by averaging, and zero is attainable. Let the lifted normals be $B_1=\psi_1\otimes A$, $B_2=-\psi_2\otimes A$ up to index order. Write $\rho=\psi_1^\top\psi_2$. Their sum has squared norm $2-2\rho$. The smaller margin is bounded above by the average. The global terms cancel and the average is bounded by $R\|B_1+B_2\|_F/2$. Assigning the entire budget to $W_1$ in the direction of this sum attains equality since both normals have equal norm. For $\rho=1$ use zero. Thus
+\[
+ \gamma^* = R\sqrt{(1-\rho)/2}.
+\]
+For coincident requirements the global unit-normal bound $R$ is attained by the global map alone. Projection or feature attenuation multiplies these values by the remaining normal length. Neither conditioning nor the norm argument reconstructs an erased direction.
+
+\sub{3 \quad Dual for any fixed assignment of winning actions}
+Write signed margins as $b_j+\langle A_{0j},W_0\rangle+\langle A_{1j},W_1\rangle$ with normals projected onto the null space of $C$. For any fixed list of such constraints, the maximum minimum margin equals
+\[
+ \min_{\lambda\in\Delta}\left\{\lambda^\top b+
+ R\max_{k=0,1}\left\|\sum_j\lambda_j A_{kj}\right\|_F\right\}.
+\]
+Indeed the minimum over rows is a simplex minimum. Both domains are compact and convex and the expression is bilinear apart from a linear term, so minimax exchange holds. Cauchy--Schwarz bounds the remaining support function by the largest block norm times $R$. Allocating the full budget to that block along its normal attains equality. Winning assignments must still be handled separately. Optimizing the number of solved scenes is a different, discrete problem.
+
+\hd{From score gaps to actual decisions}
+\sub{4 \quad Correctness against all proposed commands}
+For each pose let $G$ be its successful actions and $B$ its failures. Use the frozen raw score $S$ and define
+\[
+ m_p=\max_{a\in G_p}S_{pa}-\max_{b\in B_p}S_{pb},\qquad M=\min_p m_p .
+\]
+With independent score perturbations bounded by $r$, both winners succeed under every perturbation iff $M>2r$, counting ties adversely. Each difference can fall by at most $2r$, and this drop is achieved by jointly lowering all successful scores and raising all failures in the affected pose. An empty success set is unreachable. A pose with no failures succeeds automatically. Both cases are excluded from the choice loss and included in raw success. This is a score-sensitivity test at fixed scale. It gives no physical robustness guarantee.
+
+\sub{5 \quad Learning from one successful witness per pose}
+For $\delta>0$, $[2r+\delta-M]_+/\delta$ bounds the robust failure indicator, since $M\le2r$ makes the numerator at least $\delta$. In training we use the numerator in score units with $r=.01$, $\delta=.01$ and weight .1. We take a smooth upper bound by replacing the maximum of zero and all valid violations by log-sum-exp at temperature .003. The bound follows since the largest exponential is one of the summands. Each violation compares a failed command to the best successful command in its pose.
+
+Fixing the current top successful command provides a convex upper bound on the loss for the frozen affine scorer. This holds since using a fixed success only increases violations, the log-sum-exp is nondecreasing in each input, and fixed gaps are affine. The bound is tight at the current update. Absolute, centered and paired prediction losses are convex quadratics. We take a projected gradient step using those current winners and backtrack on the reassigned objective. Direct acceptance guarantees nonincrease within numerical tolerance. The implementation does not require exact minimization of the upper bound. Reassignment is nonconvex. No global convergence claim follows.
+
+The projection first removes the protected row space from each gradient. For the sum-of-norms ball the nearest feasible block directions align with the input by Cauchy--Schwarz. Their lengths are the nonnegative soft-thresholds of the original lengths, with common threshold chosen so the active lengths sum to the radius if necessary. This is the two-dimensional simplex projection implemented in the solver.
+
+\sub{6 \quad Why paired supervision might help}
+For matched poses and actions, differencing the two action gaps cancels any additive action preference constant across the two poses. It can also remove useful shared effects. Interpreting the remaining signal requires matched resets, covered commands and controlled changes. Only the explicitly branched actions are identified. Repeating deterministic labels can reproduce a systematic error exactly.
+
+\hd{Controlled tests of the theory}
+\begin{center}\includegraphics[width=\linewidth]{theory.pdf}\end{center}
+{\small A shows the exact normalized margin and numerical construction. B compares exact coverage and a fitted scalar squared-hinge model in opposing contexts. C shows near-optimal actions under noisy contact dynamics. The last experiment uses a separate ridge model and measures the value of context interactions.}
+
+\sub{Analytic and optimization checks}
+Twenty seeds, six context similarities, two alignment signs, three protected fractions, two feature conditions and five budgets gave 7,200 numerical cases. Maximum absolute discrepancy from the analytic margin and the dual was $4.44\times10^{-16}$. We explicitly zeroed a mathematically absent direction after an early protection assertion detected amplified roundoff. On a separate noisy linear interaction test, conditional regression passed a .2 signed effect threshold in 100\%, 93.85\% and 20.72\% of test cases under 0\%, 20\% and 50\% random label flips. With clean labels an erased input and a reversed spurious context both yielded zero.
+
+For a scalar free direction and context $\pm1$, the two effective slopes $w_0+w_1,w_0-w_1$ can vary independently inside $[-R,R]$ because their maximum absolute value equals $|w_0|+|w_1|$. Each pose has 32 proposals. Robust coverage is constant between successive crossings of successful and failed affine scores offset by .02. Strict inequalities cannot create isolated successful crossing points. Testing one midpoint per interval gives the exact optimum. A global map uses a single slope across both contexts. At $R=.25$ both individually solved 20.35 of 24 scenes on average. Their joint optima were 11.25 global and 20.35 conditional. Squared-hinge descent achieved 0.25 and 20.20. A compromise between opposing targets can be poor for thresholded coverage. This is a designed positive control.
+
+\sub{Stochastic contact and transfer}
+For each of 20 seeds we trained ridge models on 512 paired scenes with four noise draws and tested on 256 new scenes per condition with 32 draws. The shifted panel changed persistence, actuation, contact radius and command distribution together. Both-pose success within .01 of best empirical utility increased by 2.44 points (paired seed bootstrap 95\% interval 1.52 to 3.38) and 8.14 points (6.91 to 9.36) under shift. Mean regret fell from .00316 to .00293 and .02133 to .01837. Shifted regret still exceeded the best pose-blind oracle's .00491. The oracle knows utilities. The empirical maxima are noise-sensitive. These comparisons support conditional regression in the simulator, with no direct guarantee for PushT.
+
+\hd{Frozen PushT experiment}
+\sub{Protocol and measurement}
+All eight encoders are development models from cohorts 7520--7523 and 7530--7533. We fitted one update per encoder and treatment on the same 1,024 paired starts. The diagnostic 256 selected the strongest of ordinary, direct and generic by paired performance. Generic won. We evaluated 512 new unfiltered pairs and 512 natural starts from the validation partition. Of 2,048 additional screened scenes, 132 had disjoint, nonempty success sets. We kept the first 128. Rotation or translation changes across each pair while pusher, goal and proposed commands remain fixed. No proposed command is filtered. Natural goals include 304 large and 208 small object displacements.
+
+We froze the prior B decoder and normalization. Each context consists of eight principal coordinates of standardized training goals with a shared action history, jointly normalized. All paired histories are zero. Their update weights stay zero, so history can only change the normalization at natural evaluation. This tests goal conditioning. No history-dependent interaction was learned. All 13 update variants received 160 iterations. H1 and Slow are earlier, longer backbone continuations with their own frozen heads. The generic scorer removes the paired predictive term but shares the scene choice loss. The physical control changes the event target alone. Enrichment weights image-defined conflicts fourfold on the same data.
+
+\begin{center}
+\small\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Method & Natural & Paired & Conflict rows & Both count & Robust count\\\midrule
+Frozen B &46.63&38.55&27.98&5&0\\
+H1 continuation &46.80&38.62&27.00&4&0\\
+Slow SVReg &43.26&36.76&26.32&5&0\\
+Ordinary prediction &46.46&39.51&28.52&5&1\\
+Direct ranking &46.29&38.66&28.42&6&0\\
+Old loss, global &46.29&38.64&28.37&6&0\\
+Old loss, contextual &46.44&38.62&28.32&6&0\\
+Scene loss, global &46.36&39.72&28.71&4&0\\
+Generic contextual &46.48&39.61&28.56&3&0\\
+Latent only &46.73&39.75&28.86&4&0\\
+Unprotected &46.56&39.72&28.61&3&0\\
+Shuffled context &46.36&39.75&28.71&4&0\\
+Enriched proxy conflicts &46.31&39.50&28.42&5&0\\
+Physical event labels &46.34&39.62&28.42&5&0\\
+Ranking only &46.04&39.12&28.56&7&0\\
+\textbf{Conditional scene CPA} &\textbf{46.41}&\textbf{39.62}&\textbf{28.61}&\textbf{3}&\textbf{0}\\\bottomrule
+\end{tabular*}
+\end{center}
+{\small First three columns are percentages. The final two count seed--scenes out of 1,024 on the enriched conflict panel. Zero robust successes across both primary comparators precluded a positive lower confidence bound. The 1,024 observations share 128 scenes.}
+
+\sub{Reliability of conditional labels}
+Image-derived event labels agreed with 96.10\% of training outcomes. They identified 1,274 of 2,069 physical action reversals, with 2,123 predicted. Precision was 60.01\% and recall 61.58\%. Of 68 true conflict scenes, the image proxy found 40 and flagged 14 additional scenes. Replaying 128 fit scenes reproduced all observed quantities. Neither reweighting nor replacing event labels alone restored robust success.
+
+\hd{What the visual models could jointly recover}
+\sub{Bounds on shared coverage}
+For each successful action pair, the two winners must beat all failures in their own poses. Reject a pair when a dual upper bound cannot reach .02. Accept feasibility when a reconstructed primal exceeds .02, with $10^{-7}$ numerical buffer. The remaining single-scene problems used a simplex search with a constrained solver fallback. All classifications resolved. Preprojection features alone made 95 cases feasible, latent features alone 14, both 352 and neither 563. These are oracle calculations on evaluation outcomes.
+
+To bound shared capacity, we retain all winner assignments that survive conservative exclusions. For a particular assignment in scene $i$, any simplex combination of its gaps bounds the minimum from above. Denote the resulting intercept and projected normal by $b_i,A_i$. In contextual space the additional normal is $\psi_i\otimes A_i$. For two assignments, take weights $t,1-t$ in the dual on page 2. A shared solution must attain the margin for every such weighted bound. Search 19 weights from .05 to .95. Declare scenes incompatible only if every surviving assignment combination has an upper bound below .02. Each clique of mutually incompatible scenes admits at most one success, so a partition into $K$ cliques yields an upper bound $K$. We retain the smallest partition from 96 seeded greedy passes. A global feasible witness $W$ from one scene gives a constructive shared lower bound by applying it everywhere. The contextual class also allows the effective map $[\alpha+(1-\alpha)\psi_i^\top\psi_j]W$ in scene $j$, using $\alpha=0,.5,1$. We count successes on all scenes. This uses privileged labels and cannot be deployed.
+
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Class & Individual & Shared lower & Shared upper & Trained robust\\\midrule
+Global &447&14&204&0\\
+Conditional &447&14&214&0\\\bottomrule
+\end{tabular}
+\end{center}
+The upper bounds differ by ten. Their difference cannot establish an attainable gain. Both lower bounds are positive. The learned models leave some recoverable cases unsolved, but the evidence cannot separate finite data, generalization, surrogate error and incompatibility quantitatively.
+
+\sub{Downstream inference and numerical checks}
+We used 20,000 paired bootstrap draws resampling seeds and physical starts, retaining paired poses. Bonferroni adjustment across six primary endpoints gives a natural difference versus generic of $-.073$ percentage points with interval $[-.391,0]$, a small-target difference of $-.060$ $[-.541,0]$ and paired difference $+.012$ $[-.159,.208]$. The pusher error increase versus B was $-.000016$ $[-.000449,.000464]$. Preservation passed the proposed margins. The +3 point natural target failed. The comparison uses validation-selected frozen models and is exploratory.
+
+Float64 reconstruction of 416 residual score matrices differed from deployed float32 by at most $1.14\times10^{-6}$. One near tie in the old global comparator changed a paired success to failure, or $-.0122$ points. All primary choices were stable. We kept original deployment scores. These experiments do not isolate a rescue after visual collapse, demonstrate planning success, or support a broader claim about all conditional learning methods.
+\end{document}

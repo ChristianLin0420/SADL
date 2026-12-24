@@ -1,0 +1,422 @@
+{
+  "early/3072_C": {
+    "active": 2509,
+    "checkpoint": "c15bfd8e7701f2e834e04947be90793f414aaa8ce34902ee9d018b1e58f43e09",
+    "clipping": 0.4747857285230217,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 49876.62060546875,
+    "seconds": 2034.0986234713346,
+    "steps": 5017
+  },
+  "early/3073_C": {
+    "active": 2509,
+    "checkpoint": "9b123b279d14e94af9113f058f302afd7ec7bbd7e01df1819945aa96920755ef",
+    "clipping": 0.31931433127366954,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50028.4521484375,
+    "seconds": 1997.4239658471197,
+    "steps": 5017
+  },
+  "early/3074_C": {
+    "active": 2509,
+    "checkpoint": "29fb7c0bac251dca9d96b373de17eba981646ad4bd6cb17713586e4006a4e3b0",
+    "clipping": 0.01754036276659358,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50165.48828125,
+    "seconds": 1998.1061500506476,
+    "steps": 5017
+  },
+  "original/3072_A": {
+    "checkpoint": "218121a8035ca1b3febc8ecce0c7d256fa9e18d744d22358144f5ebe41499bf1",
+    "clipping": 1.0,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1182147,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "171763, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50007.8076171875,
+    "seconds": 984.4034031406045,
+    "steps": 2509
+  },
+  "original/3072_B": {
+    "checkpoint": "b54e6c5fa0f8af487eaadf8a2a24d7748cefb3306b15bfd5d6989ccb0c30c5e3",
+    "clipping": 1.0,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1182147,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "171763, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50420.080078125,
+    "seconds": 1011.4476971887052,
+    "steps": 2509
+  },
+  "original/3072_C": {
+    "checkpoint": "fa94459619697ccc41618dd29bed0d476afad4d0bfdb2af67a29bed0dada2064",
+    "clipping": 0.5517241379310345,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1182147,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "171763, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50284.2158203125,
+    "seconds": 2029.4195884214714,
+    "steps": 5017
+  },
+  "original/3072_parent": {
+    "checkpoint": "92513c579ccc88051a0c6ad2afabb09fbbc00c9891174649f4db4af6c074a925",
+    "clipping": 0.7858851674641149,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1182147,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "171763, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 49876.33154296875,
+    "seconds": 984.0705171786249,
+    "steps": 2508
+  },
+  "original/3073_A": {
+    "checkpoint": "32a58ed9e2517c0cea434f7d06c9f04af546de02310c1baccf82b8d72e335030",
+    "clipping": 1.0,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1182147,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "171763, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50147.302734375,
+    "seconds": 983.6055577564985,
+    "steps": 2509
+  },
+  "original/3073_B": {
+    "checkpoint": "7f2e196aa239d254173ba0a9bcabc546e7258a230102420577b825b56835c180",
+    "clipping": 1.0,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1182147,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "171763, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50558.9443359375,
+    "seconds": 1012.6032460909337,
+    "steps": 2509
+  },
+  "original/3073_C": {
+    "checkpoint": "21d6b4d3207ee56b57ef53593429b8e5341c4ba7373ffadb4c8cf3f22fd51e78",
+    "clipping": 0.7010165437512458,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1182147,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "171763, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50422.548828125,
+    "seconds": 2032.0112242484465,
+    "steps": 5017
+  },
+  "original/3073_parent": {
+    "checkpoint": "73aefd38971536a8d8303e5dca9ba93074b1530f1635e80f0b841a35c49068e7",
+    "clipping": 0.4972089314194577,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1182147,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "171763, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50026.6982421875,
+    "seconds": 985.1036320170388,
+    "steps": 2508
+  },
+  "original/3074_A": {
+    "checkpoint": "694e47f54ea92b265934af46d6fb5308cab317f4f2cd077d5e23e59b79ad64d8",
+    "clipping": 0.8186528497409327,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1182147,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "171763, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50283.2197265625,
+    "seconds": 980.5943087330088,
+    "steps": 2509
+  },
+  "original/3074_B": {
+    "checkpoint": "93bb1c22a1d4742b6cf4fc483e3ddc20f2902d837b101f539d35deb4f32bc4d4",
+    "clipping": 0.4519728975687525,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1182147,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "171763, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50145.2734375,
+    "seconds": 1009.9798941137269,
+    "steps": 2509
+  },
+  "original/3074_C": {
+    "checkpoint": "22ddf11abec2ebfb35c2394463c9d5b31f0c993f924f6d124f23b1b587cd559a",
+    "clipping": 0.4448873828981463,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1182147,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "171763, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50560.2958984375,
+    "seconds": 2031.9701245529577,
+    "steps": 5017
+  },
+  "original/3074_parent": {
+    "checkpoint": "d7181b7e959b59983f4cf342ac67760adb22b4fa2789ac39979ef9d7adae945e",
+    "clipping": 0.5462519936204147,
+    "export_drift": 0.0,
+    "gpu": {
+      "container_pid": 1182147,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "171763, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50163.748046875,
+    "seconds": 983.9951850520447,
+    "steps": 2508
+  },
+  "stress/3072_A": {
+    "active": 0,
+    "checkpoint": "3a92f7a865e72a5a3b2d1f42e66bb4f83833445c6da80f4e5cc5fd8054cdee7b",
+    "clipping": 0.18493423674770826,
+    "export_drift": null,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50498.2470703125,
+    "seconds": 985.5420165034011,
+    "steps": 2509
+  },
+  "stress/3072_B": {
+    "active": 2509,
+    "checkpoint": "93f909ce4602bd402c11aa449c89204de9bc98cecaef1ad62909b54187cfb2ec",
+    "clipping": 0.04942208051016341,
+    "export_drift": null,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50127.40625,
+    "seconds": 1010.3663906808943,
+    "steps": 2509
+  },
+  "stress/3072_C": {
+    "active": 5017,
+    "checkpoint": "745b4755d5b682e8e8c72c35fe6138805eb1eb8d0c0583b72d71f90518b601aa",
+    "clipping": 0.7572254335260116,
+    "export_drift": null,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50477.3994140625,
+    "seconds": 2025.5275334380567,
+    "steps": 5017
+  },
+  "stress/3072_parent": {
+    "active": 0,
+    "checkpoint": "fb1af382cc12aa81e04c4028edb870b92605731083d397e278a0b950d00bc227",
+    "clipping": 0.4573365231259968,
+    "export_drift": null,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50144.80859375,
+    "seconds": 1324.7737032426521,
+    "steps": 2508
+  },
+  "stress/3073_A": {
+    "active": 0,
+    "checkpoint": "5701c2166965204902122f948f8f7b5f1e31ebb1e87b921560b9d91c07eefacf",
+    "clipping": 0.8349940215225189,
+    "export_drift": null,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50615.9140625,
+    "seconds": 982.2391684744507,
+    "steps": 2509
+  },
+  "stress/3073_B": {
+    "active": 2509,
+    "checkpoint": "114ca7801f17aa44132931a331fba715c2c3ccdc4bb7842bc11d36b04569c4e8",
+    "clipping": 0.5635711438820247,
+    "export_drift": null,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50242.7470703125,
+    "seconds": 1008.1424737852067,
+    "steps": 2509
+  },
+  "stress/3073_C": {
+    "active": 5017,
+    "checkpoint": "a9e3de6a9fa8955f55b2e62c87e0865eb4826c7f2006b4d8df23bf7da52a308b",
+    "clipping": 0.39824596372334065,
+    "export_drift": null,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50595.130859375,
+    "seconds": 2020.5059028537944,
+    "steps": 5017
+  },
+  "stress/3073_parent": {
+    "active": 0,
+    "checkpoint": "a18e8b1a1c02f662de849140663f470687248e14a8f376730fe32b3214af21cc",
+    "clipping": 0.8592503987240829,
+    "export_drift": null,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2268013, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50261.7802734375,
+    "seconds": 1055.212235076353,
+    "steps": 2508
+  },
+  "stress/3074_A": {
+    "active": 0,
+    "checkpoint": "5f18b4ef6d73eb46190f6bbc7d367ea8cb6b00d17b7e2a507ea82a80f4e1a836",
+    "clipping": 0.22758070944599443,
+    "export_drift": null,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50009.0380859375,
+    "seconds": 984.5469412617385,
+    "steps": 2509
+  },
+  "stress/3074_B": {
+    "active": 2509,
+    "checkpoint": "4715e3a778ebb22b252fd65f6969b9c410bcbb8eb533929cc68f958ecf8b3c7b",
+    "clipping": 0.017935432443204464,
+    "export_drift": null,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50360.447265625,
+    "seconds": 1010.465543512255,
+    "steps": 2509
+  },
+  "stress/3074_C": {
+    "active": 5017,
+    "checkpoint": "a47b6dcf27f09230a8a0e988d3f177ecb8970c30cb59760b43ff8199f15cd793",
+    "clipping": 0.37113813035678694,
+    "export_drift": null,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50125.37109375,
+    "seconds": 2025.252983042039,
+    "steps": 5017
+  },
+  "stress/3074_parent": {
+    "active": 0,
+    "checkpoint": "caf16c49db2b9d5587b37fe2b5317c9bb1c6c898b6394e55a273600e0e2975fe",
+    "clipping": 0.2743221690590112,
+    "export_drift": null,
+    "gpu": {
+      "container_pid": 1234065,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1763825, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "jitter": 0,
+    "peak_mib": 50379.330078125,
+    "seconds": 985.6102059176192,
+    "steps": 2508
+  }
+}

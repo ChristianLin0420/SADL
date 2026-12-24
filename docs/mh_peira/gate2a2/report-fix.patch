@@ -1,0 +1,15 @@
+diff --git a/experiments/pusht_replication/analysis.py b/experiments/pusht_replication/analysis.py
+index 3226d18..f7f13c1 100644
+--- a/experiments/pusht_replication/analysis.py
++++ b/experiments/pusht_replication/analysis.py
+@@ -303,8 +303,8 @@ def main():
+         "measurements",
+         "plans",
+     ):
+-        shutil.copyfile(OUT / (name + ".json"), DEST)
+-    shutil.copyfile(OUT / "tests.log", DEST)
++        shutil.copy(OUT / (name + ".json"), DEST)
++    shutil.copy(OUT / "tests.log", DEST)
+     print(
+         means[
+             [

@@ -1,0 +1,11 @@
+{
+  "endpoints": 48,
+  "tasks": 50,
+  "trials": 2400,
+  "actions": 72526,
+  "calls": 456120,
+  "sequences": 136836000,
+  "blocks": 684180000,
+  "solves": 480,
+  "successes": 1056
+}

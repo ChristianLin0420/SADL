@@ -1,0 +1,17 @@
+{
+  "3072": {
+    "curve": "bc1ec821fe629a56c179a23acca366f459bdf10e6f1d56a84eaf1d0f9be4ce0a",
+    "sha": "92513c579ccc88051a0c6ad2afabb09fbbc00c9891174649f4db4af6c074a925",
+    "status": "retained"
+  },
+  "3073": {
+    "curve": "d6b45bfef17c06fbf154cf01b01c5f56bd7bace792b61b145e795cb469bb1299",
+    "sha": "73aefd38971536a8d8303e5dca9ba93074b1530f1635e80f0b841a35c49068e7",
+    "status": "retained"
+  },
+  "3074": {
+    "curve": "ed5bebcfd9949304ce064a816969b909db98883a6d7a1c8c56e49af37e383ed2",
+    "sha": "d7181b7e959b59983f4cf342ac67760adb22b4fa2789ac39979ef9d7adae945e",
+    "status": "retained"
+  }
+}

@@ -1,0 +1,125 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.78in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,graphicx,hyperref}
+\definecolor{ink}{HTML}{16324A}\definecolor{teal}{HTML}{00776B}
+\hypersetup{colorlinks,urlcolor=teal,pdftitle={Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\small\color{teal}CONDITIONAL PREDICTIVE ALIGNMENT}\rhead{\sffamily\small PUSHT \quad / \quad DEVELOPMENT}
+\lfoot{\sffamily\small\color{teal}Four paired seeds \quad / \quad 22 December 2026 \quad / \quad Cube on hold}\rfoot{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sub}[1]{\par{\large\bfseries\sffamily\color{teal}#1\par}}
+\newcommand{\hd}[1]{\clearpage{\LARGE\bfseries\sffamily\color{ink}#1\par}\medskip}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\panel}[1]{\par\includegraphics[width=\linewidth]{#1.pdf}\par}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+\sub{PushT development review \quad / \quad Hold Cube}
+We asked whether emphasizing how a command's effect changes with the object's pose helps a visual world model retain object information when pusher motion dominates. We changed the training signal while keeping the 192-dimensional representation and downstream decision protocol fixed. Four initializations shared the same training scenes, with matched branches within each seed.
+
+\panel{trajectories}
+{\small Thin paths show four individual training seeds. Heavy paths are means. Orange ticks indicate each seed's rotation loss threshold, equal to its acquisition error plus 0.10. The small horizontal offsets separate overlapping paths. All three errors are dimensionless and lower is better.}
+
+\sub{The reference retained the target distinction}
+All four models acquired orientation under explicit image-derived supervision. Mean normalized rotation error rose from 0.315 to 0.366 during pusher competition. The four increases were 0.034, 0.083, 0.039 and 0.049. Pusher error fell from 0.340 to 0.195. None of the four seeds met the fixed 0.10 rotation deterioration criterion. The intervention therefore tests retention and use of a weakened signal. There is no observed post-loss population in which to estimate rescue.
+
+\sub{The weighted interaction failed the downstream requirement}
+The primary weighted branch won 51.76\% of natural decisions versus 54.10\% for ordinary action alignment, a difference of $-2.34$ percentage points (pp). It changed 314 of 512 seed--episode choices, gaining 41 successes and losing 53. It also increased rotation error by 0.027 relative to ordinary alignment. The model's own rollout ranking favored weighting by 6.64 pp, but its absolute success was only 32.03\%. This is a secondary decision rule.
+
+\input{verdict}
+
+\hd{The test \quad / \quad Common ancestors and interventions}
+\sub{What changed relative to the preceding study}
+The previous dynamic subtraction study had no accepted conditional update. This study keeps H1 PEIRA, prediction and SVReg. A second head learns from matched images, an identical command bank and independent endpoint observations. Each image is encoded separately. The paired difference enters the loss only. The response head is discarded before downstream scoring. No arm can identify the pose by a candidate index, pose-specific command set or differing goal. We found a small rendering exception and ran a controlled repeat.
+
+\sub{One induced visual curriculum}
+We sampled 8,192 distinct ordinary training episodes from the existing partition. After 77 unusable color detections, 6,579 clips formed the ordinary bank and 1,536 formed the competition bank. The selection statistic was pusher travel divided by $10+$ block travel $+50$ times angular travel. Pusher travel increased from 288 to 355 and visible block travel fell from 79 to 20 in simulator-coordinate units across eight sampled frames. No evaluation episode entered the optimizer.
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item At update 768 (A), the encoder had seen pusher, visible block centroid and angular cues in coordinates 1--16, 17--32 and 33--64. Training used batch 64 and eight frames at stride five. H1 began after the first 64 updates.
+\item At 1,024 (B), 256 additional updates used competition clips with the pusher cue alone. A qualifying loss required A error $\le .90$, rotation deterioration $\ge .10$ and pusher deterioration $\le .05$. All seeds continued. Prevention branched from A, followed by an H1-only tail to 1,280. Late treatments branched from B and used ordinary clips for 256 updates without the acquisition cues.
+\item Every aligned update added 24 of 256 matched contexts, each with two poses and 32 common commands. The auxiliary head combines the state and a common goal through a shared rank-eight command basis. Eight fixed visual outputs encode relative pusher and block position, sine and cosine of angular difference and two proximity or success signals. We centered and scaled using training responses, clipping to five standard units. There are no simulator pose labels in visual optimization. Color and geometric thresholds are task knowledge.
+\end{itemize}
+\sub{Decision protocol}
+A common two-expert architecture fits on 576 archived training starts, 32 candidates each, with a motion gate. Its training targets come from the existing visual proxy. The extra 192 calibration starts do not update its weights. We evaluate the highest switched score among the first 32 proposals, including idle, on 128 separate natural validation starts. The second bank of 32 is a separate diagnostic. Success requires joint pusher and block position distance below 20 and angle error below $20^\circ$ after 25 actions. The 76 large targets have block displacement at least 20. The other 52 are small. Candidate reachability was 92.97\%. The fixed-head comparison uses the fitted B head without adaptation. Native rollout ranks final latent distance over five model steps. No fallback or confirmation trial was run.
+
+\hd{Where capacity enters the problem}
+\panel{mechanism}
+{\small A uses shared amplitude 2 and pose-dependent amplitude 1. B uses the actual training responses. C averages two held-out panels. The lower segment measures the residual after projecting the measured interaction onto the learned command span. The upper segment is remaining coefficient error. The dashed reference predicts zero interaction.}
+
+\sub{A real signal with limited room for a rank-only remedy}
+A command contrast removes action-independent offsets. Centering those contrasts across matched poses then removes common action effects. The pose-dependent component accounted for 22.72\% of standardized action energy in training, 21.00\% on rotation and 22.04\% on translation. On both validation panels the pusher channels contributed less than 0.001\% of that component. Visual success agreed with physical success on 97.14\% and 94.49\% of commands, respectively. On natural starts agreement was 96.46\%.
+
+The color extractor measures the area centroid and a radial third-moment axis. They differ from simulator coordinates by about 41 units along the T and a quarter turn. Accounting for these conventions in a diagnostic gives about one degree of mean orientation error and 1.2 units of anchor error. Relative angle cancels a fixed offset. Centroid displacement can still reflect rotation. No coordinate correction was applied during training.
+
+\sub{What the idealized comparison misses}
+At rank one, weighting reduced the optimal mixed residual fraction from 63.85\% to 40.07\%, at the cost of a larger shared residual. At rank eight those mixed residuals were already 1.93\% and 0.43\%. A free optimum has access to every target within the scene. A trained network must infer coefficients from an image and learn a command representation across different scenes. Its mixed error was close to the error of predicting no interaction. The following page separates these sources.
+
+\sub{Evidence for the local calculation}
+In float64, the profiled rank-one curvature was $+6,0,-64$ for $t=1,4,8$. At one-quarter signal energy it remained positive at $t=8$. Nonorthogonal responses and a perturbed target give nonzero first derivatives. Adding the exact direct H1 energy, fixed-direction SVReg and a prediction loss in a scalar synthetic illustration yielded gradient $0.02256$ and second derivative $-64.42039$ at $t=8$. The point was nonstationary. All 15 numerical curvature comparisons agreed with central differences. These examples are independent of the visual optimizer's EMA and gradient normalization.
+
+\hd{Does the auxiliary head learn conditional effects?}
+\input{errortable}
+{\small Means over both validation panels. Action is the mean squared error after command centering. Mixed additionally centers across poses. Outside and Inside sum to Mixed. Block, Angle and Goal are individual channel-group mixed errors. The goal channels combine smooth proximity and thresholded success. Pusher is omitted from this table and included in the overall MSE. Asterisks mark the rendering repeat.}
+
+\sub{An identifiable gap at fixed command features}
+The weighted branch's mean interaction MSE was 0.1183. Ordinary alignment achieved 0.1132. A prediction with zero interaction has error 0.1137. The learned command features alone leave roughly 0.044 squared error even after fitting unrestricted coefficients to held-out responses. Another 0.074 remains inside the span under weighting. Ordinary alignment leaves about 0.070 there. Both bounds use labels only for diagnosis. Assigning the excess entirely to the visual encoder would require a further identification assumption.
+
+\sub{Controls and their limits}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item F is a first-difference loss control inspired by Fork-JEPA. Both F and C keep the visual world-model prediction anchor. The treatment changes the relative weight on pose-dependent action differences from one to eight. This is a loss-only comparison.
+\item N mispairs poses across scenes. W shifts the second row's response by one command. D trains an auxiliary head while stopping its encoder gradient. Y trains on the absolute eight-channel target with identical access to images and commands.
+\item P and Q freeze the parent path in the first 16 coordinates for weighted and ordinary learning. This adds an encoder forward pass. K repeats pusher displacements alone. U and V use eight fixed orthogonal random projections of green-channel patch averages instead of geometric response labels. They retain the common weakly supervised acquisition.
+\item Slow SVReg adapts the common B model using normalized slowness of its last 24 coordinates and a learnable residual gate initialized at 0.1. It omits H1 during adaptation. This isolates a late alternative under the same ancestor, without comparing full from-scratch recipes.
+\end{itemize}
+
+\hd{Which decisions genuinely require pose?}
+\panel{examples}
+{\small The first conflict by block ID on each panel. Green cells are physically successful commands. Blue squares mark the ordinary choice and orange circles the weighted choice for seed 7520 under the corrected rendering. Column indices are zero-based. The two poses have a shared goal, zero initial velocity, a fixed pusher, repeated current image as history and identical commands.}
+
+\sub{Sixteen blocks identify a strict value of pose}
+Each validation panel contains 128 independently generated blocks. The goal comes from a separate unlisted trajectory sampled from a randomly chosen pose. Candidate order is randomized jointly. Each pose is reset before every rollout, and full state hashes and initial collision checks are enforced. With both pose rows equiprobable we compare the best separate commands with the best common command. This measures the available value of pose even for an otherwise ideal decision maker.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Change & Reachable rows & Both reachable & Shared win & Conflict & Gap & 95\% interval\\\midrule
+Rotation &66.41\% &42 &37 &5 &1.95 pp &[0.39, 3.91]\\
+Translation &78.91\% &74 &63 &11 &4.30 pp &[1.95, 7.03]\\\bottomrule
+\end{tabular*}
+\end{center}
+A pose-sensitive policy cannot improve over the optimal blind selector by more than 1.95 pp on this finite rotation panel. An imperfect baseline leaves further room to improve. For 123 of the 128 rotation scenes some common command attains the oracle mean, including cases where only one pose can succeed. A policy that changes actions often can still fail on every conflict.
+
+\sub{Rendering audit}
+The first block per generator process used a different background for the first pose. The affected IDs were 0, 2, 4 and 6 on each bank. We retained the original arms, reset the background before the first render and repeated the primary comparison from the identical B checkpoints. All 512 contexts matched on commands, physical state hashes and visual endpoint cues. Held-out outcome tensors matched exactly. We kept the stored goal-derived targets fixed, since rerendering edges can shift color moments slightly. Corrected inputs use a common tint for both poses and the goal. This is a paired sensitivity analysis on the same seeds and scenes.
+
+\hd{How pose changes the selected action}
+\input{matchedtable}
+{\small Percentages, except Own in pp. Win uses physical success. Regret is the gap to the best candidate on each pose. Switch counts pairs where chosen commands differ. Conflict is row success on the 5 or 11 conflicting pairs. Both requires winning on both rows of those pairs. Own compares the chosen command with using the other row's command. Swap and Random report success after swapping the 32 acquisition angle coordinates or 32 fixed comparison coordinates from indices 65--192, respectively.}
+
+\sub{Interpretation}
+The weighted decision head selected different commands on 38.87\% of rotation pairs. Applying the other row's action improved success by 2.54 pp on average. On translation the same comparison favored the original row by only 0.49 pp. Both weighted and ordinary selection were far below the best common command, which succeeds on 64.45\% of rotation rows and 74.61\% of translation rows. This oracle uses actual physical outcomes. It quantifies headroom and cannot be deployed directly.
+
+Latent swaps preserve the pusher's physical start and the common goal but can create off-manifold features. Cue coordinates may cease to localize orientation after competition. We also swapped the pusher group, changed background, and verified by full-row exchange that predictions reverse with the pose rows. Only the corrected rendering repeat has a genuine second background across all start images. The shifted probe sweep independently changes placement and color. The full CSV includes harmful as well as helpful choices.
+
+\hd{Physical performance and paired uncertainty}
+\panel{decisions}
+\input{effecttable}
+{\small Gains and harms are paired changes in binary success across 512 seed--episode combinations. Other columns show percentage-point differences. Paired averages both matched panels equally. The head is refitted identically per checkpoint. Rollout uses the native predictor. Asterisks in the figure identify corrected backgrounds.}
+
+\sub{Inference is limited by four trained seeds}
+We used 20,000 paired bootstrap draws, resampling seeds and independent scene IDs separately. The same draws pair each treatment with its comparator. Each matched scene retains both poses and all commands. Within size strata we resampled the corresponding starts. For a conservative development screen we used the maximum absolute standardized deviation over 18 contrasts, comprising six endpoints against each of F, H1 and Y. The family includes overall, large, small, matched, pusher and rotation endpoints. This analysis choice follows data collection. Pointwise and simultaneous intervals quantify sensitivity on this development sample. Four seeds cannot establish reliable population coverage.
+
+\input{contrastnote}
+
+\hd{All visits and controls}
+\input{allarms}
+{\small First five numeric columns are success rates in percent. Refit is the primary natural-start decision rule. Fixed holds the B decision weights unchanged. Rollout is the native score. The last three columns are normalized errors, with lower values indicating better preservation. The command-only head also sees preceding commands. The RGB head uses frozen image-derived cues.}
+
+\sub{What can be attributed to CPA}
+The matched design isolates a change in relative weighting and its consequences for optimization. It provides no positive evidence of selective recovery. In the ordinary and weighted late branches, held-out linear angle $R^2$ averaged 0.818 and 0.791. Projected effective rank was 11.78 and 11.89. Weighting slightly increased rank while worsening angle readout. Under the shifted sweep, rotation errors were 0.454 and 0.500. The pusher error advantage shrank from 0.032 to 0.001. A healthy rank does not identify retained object content.
+
+\input{finalnote}
+\input{outcomenote}
+\input{execution}
+\input{proofs}
+\end{document}

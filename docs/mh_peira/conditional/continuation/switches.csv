@@ -1,0 +1,13 @@
+reader,domain,row,change,before,after,outcomes
+raw,native,1072,-1,0,7,11010000
+raw,native,1042,1,2,5,10010111
+factor,native,1103,-1,0,6,11000101
+factor,native,1100,1,4,2,11100111
+dist,native,1029,-1,5,4,11000111
+dist,native,1104,1,2,7,11000111
+raw,paired,3375,-1,0,2,11001111
+raw,paired,3336,1,4,2,10100101
+factor,paired,3375,-1,4,2,11001111
+factor,paired,3353,1,1,0,10100111
+dist,paired,3356,-1,4,2,00001000
+dist,paired,3440,1,0,1,01110000

@@ -1,0 +1,22 @@
+{
+  "development": {
+    "object_size": false,
+    "object_matched": false,
+    "arm": true,
+    "geometry": true,
+    "joint": true,
+    "guard": true,
+    "contact": true,
+    "free": true,
+    "goal": true,
+    "regret_size": false,
+    "matched": false,
+    "success": false,
+    "natural": true,
+    "movement": true
+  },
+  "passed": false,
+  "calibration": 0,
+  "confirmation": 0,
+  "visual": 0
+}

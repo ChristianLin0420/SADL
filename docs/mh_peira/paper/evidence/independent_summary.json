@@ -1,0 +1,94 @@
+{
+  "above_margin": true,
+  "arms": {
+    "A": {
+      "base": 1037,
+      "command_diff": 0,
+      "contact_diff": 0,
+      "losses": 0,
+      "matched": 1037,
+      "max_command_delta": 0.0,
+      "max_coordinate_delta_m": 0.0,
+      "original_command_diff": 78,
+      "original_losses": 0,
+      "original_timing_diff": 1,
+      "original_wins": 1,
+      "pairs": 1920,
+      "success_effect": {
+        "difference": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "lo_bonferroni": 0.0,
+        "lo_one_sided": 0.0
+      },
+      "timing_diff": 0,
+      "wins": 0
+    },
+    "C": {
+      "base": 1107,
+      "command_diff": 0,
+      "contact_diff": 0,
+      "losses": 0,
+      "matched": 1107,
+      "max_command_delta": 0.0,
+      "max_coordinate_delta_m": 0.0,
+      "original_command_diff": 92,
+      "original_losses": 0,
+      "original_timing_diff": 1,
+      "original_wins": 1,
+      "pairs": 1920,
+      "success_effect": {
+        "difference": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "lo_bonferroni": 0.0,
+        "lo_one_sided": 0.0
+      },
+      "timing_diff": 0,
+      "wins": 0
+    },
+    "L": {
+      "base": 1158,
+      "command_diff": 0,
+      "contact_diff": 0,
+      "losses": 0,
+      "matched": 1158,
+      "max_command_delta": 0.0,
+      "max_coordinate_delta_m": 0.0,
+      "original_command_diff": 102,
+      "original_losses": 1,
+      "original_timing_diff": 1,
+      "original_wins": 0,
+      "pairs": 1920,
+      "success_effect": {
+        "difference": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "lo_bonferroni": 0.0,
+        "lo_one_sided": 0.0
+      },
+      "timing_diff": 0,
+      "wins": 0
+    }
+  },
+  "comparisons": 5760,
+  "complete": true,
+  "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+  "design_sha256": "d71021ce91115b806844727df20d7d4b66533e3302dcd51dde3a90dbb67fae24",
+  "egl": 0,
+  "harmful_goal_upper_95": 0.018549134077503755,
+  "harmful_goals": 0,
+  "individual_executions": 11520,
+  "original_confirmation_decision": {
+    "coverage": true,
+    "fallback_exact": false,
+    "h1_specific": false,
+    "lift": true,
+    "lower": true,
+    "recommend": false
+  },
+  "original_confirmation_decision_sha256": "67cc841a9c7e71f58b5d367a7bfc267559da0954832d6bfba5d5d14f4516772c",
+  "reused": 0,
+  "scores": 105830400,
+  "sum_worker_s": 6799.372452283278
+}

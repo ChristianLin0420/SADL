@@ -1,0 +1,13 @@
+setting,status,claim,estimate,boundary
+Synthetic,original secondary,Recovery conditional on validation selection,H1 68/68 vs SVReg 25/68 joint test readability,Only 62 had a corresponding test deficit
+Synthetic,original primary,MH superiority criterion failed,MH minus H1 object R2 +0.0000035,Ceiling and 100-step resolution
+Synthetic,retrospective,Test-deficit subset,62/62 H1 vs 20/62 SVReg,Descriptive conditional subset
+PushT,original primary,Transfer reliability criterion failed,Independent pusher motion better in 5/10,Final trial overrides exploratory rounds
+PushT,original secondary,Fewer selective pusher losses,4 SVReg vs 0 Early,None for block
+PushT,retrospective,Lag-one alignment can depart from motion,Final alignment improved in 9/10,Validation spectra vs test routes
+Cube,original primary,Early acquisition advantage,+0.1385 height R2 integral in 11/12,Timing explains most raw variance
+Cube,original secondary,Delayed learning,3/12 Late vs 0/12 SVReg retained,No eligible prior-loss parent
+Cube,retrospective,Conditional increment is small,Late conditional RMSE 0.183 mm lower than SVReg,Privileged time and arm controls
+Cube,retrospective,Geometry tradeoff,10/12 Late gain residual readout while losing joint rho,No causal mediation
+Both visual,retrospective,Universal quality score unsupported,Energy correlations depend on method and time scale,H1 only
+Both visual,original secondary,Planning benefit unresolved,Crossed treatment intervals include zero for H1 vs baseline,Task subsets overlap

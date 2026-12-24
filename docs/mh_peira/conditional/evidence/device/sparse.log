@@ -1,0 +1,14 @@
+{"container_pid": 2525973, "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d", "physical_gpu": 0}
+rare SV 0.1 arm,obj,joint [0.9956 0.1599 0.    ] 3.36
+rare H1 0.1 arm,obj,joint [0.9968 0.9766 1.    ] 8.56
+rare CPA 0.1 arm,obj,joint [0.9968 0.9766 1.    ] 216.33
+rare HistoryShuffle 0.1 arm,obj,joint [0.9968 0.9766 1.    ] 226.34
+sha256 rare a9fb6e72576b5e3fa9d35f9489665c31c032f5b65dfed185482d80704f886fbf
+frequent SV 0.1 arm,obj,joint [0.9094 0.9247 0.8   ] 2.91
+frequent H1 0.1 arm,obj,joint [0.9969 0.9987 1.    ] 7.26
+frequent CPA 0.1 arm,obj,joint [0.9968 0.9987 1.    ] 186.05
+frequent HistoryShuffle 0.1 arm,obj,joint [0.9968 0.9987 1.    ] 203.98
+sha256 frequent 49d879d080a761650fd09f18d1777d427e47164327af22b894c679ba20ee7fc3
+short SV 0.1 arm,obj,joint [0.9965 0.1907 0.    ] 3.13
+short H1 0.1 arm,obj,joint [0.9968 0.9152 0.95  ] 9.1
+short CPA 0.1 arm,obj,joint [0.9968 0.9389 1.    ] 201.24

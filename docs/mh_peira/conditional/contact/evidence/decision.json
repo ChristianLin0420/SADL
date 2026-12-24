@@ -1,0 +1,14 @@
+{
+  "replay": true,
+  "target": true,
+  "optimizer": false,
+  "forecast": false,
+  "eligible_for_joint": false,
+  "selected": 15,
+  "max_guard": 0.014999957880008,
+  "max_external": 0.0165593891020109,
+  "fallback": [
+    11214
+  ],
+  "max_t": 3.407071616725362
+}

@@ -1,0 +1,1502 @@
+{
+  "4100_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1522960,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1580250, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 265.11252999305725,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22500000,
+      "candidate_sequences": 4500000,
+      "get_cost_calls": 15000,
+      "installed": true
+    }
+  },
+  "4100_B": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1525307,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1637940, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 253.05275511741638,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22230000,
+      "candidate_sequences": 4446000,
+      "get_cost_calls": 14820,
+      "installed": true
+    }
+  },
+  "4100_C": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1525991,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1656612, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 255.1838767528534,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22500000,
+      "candidate_sequences": 4500000,
+      "get_cost_calls": 15000,
+      "installed": true
+    }
+  },
+  "4100_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1523849,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1600173, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 255.5867326259613,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22365000,
+      "candidate_sequences": 4473000,
+      "get_cost_calls": 14910,
+      "installed": true
+    }
+  },
+  "4100_S": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1524640,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1619242, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 252.89648461341858,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21780000,
+      "candidate_sequences": 4356000,
+      "get_cost_calls": 14520,
+      "installed": true
+    }
+  },
+  "4101_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1526679,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1675464, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 250.91377210617065,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21690000,
+      "candidate_sequences": 4338000,
+      "get_cost_calls": 14460,
+      "installed": true
+    }
+  },
+  "4101_B": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1528678,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1730489, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 251.11482191085815,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22095000,
+      "candidate_sequences": 4419000,
+      "get_cost_calls": 14730,
+      "installed": true
+    }
+  },
+  "4101_C": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1529342,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1748949, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 248.44280338287354,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21420000,
+      "candidate_sequences": 4284000,
+      "get_cost_calls": 14280,
+      "installed": true
+    }
+  },
+  "4101_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1527343,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1693860, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 246.54922437667847,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21645000,
+      "candidate_sequences": 4329000,
+      "get_cost_calls": 14430,
+      "installed": true
+    }
+  },
+  "4101_S": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1528005,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1712119, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 248.3925130367279,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21420000,
+      "candidate_sequences": 4284000,
+      "get_cost_calls": 14280,
+      "installed": true
+    }
+  },
+  "4102_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1530034,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1767347, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 251.96750330924988,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21915000,
+      "candidate_sequences": 4383000,
+      "get_cost_calls": 14610,
+      "installed": true
+    }
+  },
+  "4102_B": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1531983,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1820831, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 249.50519037246704,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21555000,
+      "candidate_sequences": 4311000,
+      "get_cost_calls": 14370,
+      "installed": true
+    }
+  },
+  "4102_C": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1532651,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1839451, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 244.26812958717346,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21870000,
+      "candidate_sequences": 4374000,
+      "get_cost_calls": 14580,
+      "installed": true
+    }
+  },
+  "4102_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1530701,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1785925, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 218.5510311126709,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 18990000,
+      "candidate_sequences": 3798000,
+      "get_cost_calls": 12660,
+      "installed": true
+    }
+  },
+  "4102_S": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1531298,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1802134, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 253.36234068870544,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22140000,
+      "candidate_sequences": 4428000,
+      "get_cost_calls": 14760,
+      "installed": true
+    }
+  },
+  "4103_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1533305,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1857427, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 252.73091745376587,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21870000,
+      "candidate_sequences": 4374000,
+      "get_cost_calls": 14580,
+      "installed": true
+    }
+  },
+  "4103_B": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1535321,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1912651, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 253.81996512413025,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22140000,
+      "candidate_sequences": 4428000,
+      "get_cost_calls": 14760,
+      "installed": true
+    }
+  },
+  "4103_C": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1536005,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1931380, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 253.50811505317688,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22500000,
+      "candidate_sequences": 4500000,
+      "get_cost_calls": 15000,
+      "installed": true
+    }
+  },
+  "4103_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1533985,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1876171, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 247.93024158477783,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21825000,
+      "candidate_sequences": 4365000,
+      "get_cost_calls": 14550,
+      "installed": true
+    }
+  },
+  "4103_S": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1534647,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1894409, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 247.26611614227295,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21915000,
+      "candidate_sequences": 4383000,
+      "get_cost_calls": 14610,
+      "installed": true
+    }
+  },
+  "4104_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1536689,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1950096, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 251.18754267692566,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22050000,
+      "candidate_sequences": 4410000,
+      "get_cost_calls": 14700,
+      "installed": true
+    }
+  },
+  "4104_B": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1538673,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2004493, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 253.85788321495056,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22230000,
+      "candidate_sequences": 4446000,
+      "get_cost_calls": 14820,
+      "installed": true
+    }
+  },
+  "4104_C": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1539343,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2023219, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 247.05697107315063,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21915000,
+      "candidate_sequences": 4383000,
+      "get_cost_calls": 14610,
+      "installed": true
+    }
+  },
+  "4104_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1537354,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1968562, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 235.85347318649292,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 20835000,
+      "candidate_sequences": 4167000,
+      "get_cost_calls": 13890,
+      "installed": true
+    }
+  },
+  "4104_S": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1537994,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n1986081, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 250.11512875556946,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22050000,
+      "candidate_sequences": 4410000,
+      "get_cost_calls": 14700,
+      "installed": true
+    }
+  },
+  "4105_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1540017,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2041485, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 239.43224668502808,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21240000,
+      "candidate_sequences": 4248000,
+      "get_cost_calls": 14160,
+      "installed": true
+    }
+  },
+  "4105_B": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1542037,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2094129, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 243.82744240760803,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21555000,
+      "candidate_sequences": 4311000,
+      "get_cost_calls": 14370,
+      "installed": true
+    }
+  },
+  "4105_C": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1542691,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2112112, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 240.00996327400208,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21060000,
+      "candidate_sequences": 4212000,
+      "get_cost_calls": 14040,
+      "installed": true
+    }
+  },
+  "4105_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1540662,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2059149, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 223.3552532196045,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 19575000,
+      "candidate_sequences": 3915000,
+      "get_cost_calls": 13050,
+      "installed": true
+    }
+  },
+  "4105_S": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1541347,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2075642, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 249.64791774749756,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21915000,
+      "candidate_sequences": 4383000,
+      "get_cost_calls": 14610,
+      "installed": true
+    }
+  },
+  "4106_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1543339,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2129907, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 253.2241928577423,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22365000,
+      "candidate_sequences": 4473000,
+      "get_cost_calls": 14910,
+      "installed": true
+    }
+  },
+  "4106_B": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1545364,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2185499, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 241.9553506374359,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21555000,
+      "candidate_sequences": 4311000,
+      "get_cost_calls": 14370,
+      "installed": true
+    }
+  },
+  "4106_C": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1546015,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2203435, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 253.52052903175354,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22320000,
+      "candidate_sequences": 4464000,
+      "get_cost_calls": 14880,
+      "installed": true
+    }
+  },
+  "4106_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1544023,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2148589, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 251.40864729881287,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22050000,
+      "candidate_sequences": 4410000,
+      "get_cost_calls": 14700,
+      "installed": true
+    }
+  },
+  "4106_S": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1544687,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2167038, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 249.3625512123108,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21690000,
+      "candidate_sequences": 4338000,
+      "get_cost_calls": 14460,
+      "installed": true
+    }
+  },
+  "4107_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1546686,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2222044, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 256.83223390579224,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22500000,
+      "candidate_sequences": 4500000,
+      "get_cost_calls": 15000,
+      "installed": true
+    }
+  },
+  "4107_B": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1548747,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2278422, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 255.21643114089966,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22140000,
+      "candidate_sequences": 4428000,
+      "get_cost_calls": 14760,
+      "installed": true
+    }
+  },
+  "4107_C": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1549430,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2297250, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 247.3590750694275,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21915000,
+      "candidate_sequences": 4383000,
+      "get_cost_calls": 14610,
+      "installed": true
+    }
+  },
+  "4107_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1547391,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2240971, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 256.8023419380188,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22500000,
+      "candidate_sequences": 4500000,
+      "get_cost_calls": 15000,
+      "installed": true
+    }
+  },
+  "4107_S": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1548079,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2259924, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 251.10816359519958,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22140000,
+      "candidate_sequences": 4428000,
+      "get_cost_calls": 14760,
+      "installed": true
+    }
+  },
+  "4108_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1550104,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2315579, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 245.78404021263123,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21465000,
+      "candidate_sequences": 4293000,
+      "get_cost_calls": 14310,
+      "installed": true
+    }
+  },
+  "4108_B": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1552121,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2370811, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 242.6334261894226,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21195000,
+      "candidate_sequences": 4239000,
+      "get_cost_calls": 14130,
+      "installed": true
+    }
+  },
+  "4108_C": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1552775,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2388715, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 234.16273093223572,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 20790000,
+      "candidate_sequences": 4158000,
+      "get_cost_calls": 13860,
+      "installed": true
+    }
+  },
+  "4108_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1550762,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2333697, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 246.79201555252075,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21780000,
+      "candidate_sequences": 4356000,
+      "get_cost_calls": 14520,
+      "installed": true
+    }
+  },
+  "4108_S": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1551420,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2351918, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 255.20821380615234,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22500000,
+      "candidate_sequences": 4500000,
+      "get_cost_calls": 15000,
+      "installed": true
+    }
+  },
+  "4109_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1553399,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2406077, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 252.59996557235718,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22140000,
+      "candidate_sequences": 4428000,
+      "get_cost_calls": 14760,
+      "installed": true
+    }
+  },
+  "4109_B": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1555482,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2460302, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 247.42697048187256,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21600000,
+      "candidate_sequences": 4320000,
+      "get_cost_calls": 14400,
+      "installed": true
+    }
+  },
+  "4109_C": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1556196,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2478674, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 229.94768810272217,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 20205000,
+      "candidate_sequences": 4041000,
+      "get_cost_calls": 13470,
+      "installed": true
+    }
+  },
+  "4109_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1554080,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2424660, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 233.81770515441895,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 20790000,
+      "candidate_sequences": 4158000,
+      "get_cost_calls": 13860,
+      "installed": true
+    }
+  },
+  "4109_S": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1554769,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "1551448, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n2442155, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 244.78568267822266,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21510000,
+      "candidate_sequences": 4302000,
+      "get_cost_calls": 14340,
+      "installed": true
+    }
+  }
+}

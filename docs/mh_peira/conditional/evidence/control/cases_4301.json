@@ -1,0 +1,258 @@
+[
+  {
+    "id": 1100,
+    "ep": 901,
+    "start": 117,
+    "direction": "lift",
+    "audit": false,
+    "slot": 0
+  },
+  {
+    "id": 1101,
+    "ep": 9115,
+    "start": 57,
+    "direction": "lower",
+    "audit": false,
+    "slot": 0
+  },
+  {
+    "id": 1102,
+    "ep": 9071,
+    "start": 102,
+    "direction": "lift",
+    "audit": false,
+    "slot": 1
+  },
+  {
+    "id": 1103,
+    "ep": 6330,
+    "start": 139,
+    "direction": "lower",
+    "audit": false,
+    "slot": 1
+  },
+  {
+    "id": 1104,
+    "ep": 3815,
+    "start": 115,
+    "direction": "lift",
+    "audit": false,
+    "slot": 2
+  },
+  {
+    "id": 1105,
+    "ep": 2806,
+    "start": 143,
+    "direction": "lower",
+    "audit": false,
+    "slot": 2
+  },
+  {
+    "id": 1106,
+    "ep": 8369,
+    "start": 20,
+    "direction": "lift",
+    "audit": false,
+    "slot": 3
+  },
+  {
+    "id": 1107,
+    "ep": 1789,
+    "start": 136,
+    "direction": "lower",
+    "audit": false,
+    "slot": 3
+  },
+  {
+    "id": 1108,
+    "ep": 9397,
+    "start": 21,
+    "direction": "lift",
+    "audit": false,
+    "slot": 4
+  },
+  {
+    "id": 1109,
+    "ep": 8817,
+    "start": 140,
+    "direction": "lower",
+    "audit": false,
+    "slot": 4
+  },
+  {
+    "id": 1110,
+    "ep": 4142,
+    "start": 25,
+    "direction": "lift",
+    "audit": false,
+    "slot": 5
+  },
+  {
+    "id": 1111,
+    "ep": 641,
+    "start": 57,
+    "direction": "lower",
+    "audit": false,
+    "slot": 5
+  },
+  {
+    "id": 1112,
+    "ep": 859,
+    "start": 121,
+    "direction": "lift",
+    "audit": false,
+    "slot": 6
+  },
+  {
+    "id": 1113,
+    "ep": 3093,
+    "start": 48,
+    "direction": "lower",
+    "audit": false,
+    "slot": 6
+  },
+  {
+    "id": 1114,
+    "ep": 6915,
+    "start": 105,
+    "direction": "lift",
+    "audit": false,
+    "slot": 7
+  },
+  {
+    "id": 1115,
+    "ep": 6201,
+    "start": 151,
+    "direction": "lower",
+    "audit": false,
+    "slot": 7
+  },
+  {
+    "id": 1116,
+    "ep": 9389,
+    "start": 108,
+    "direction": "lift",
+    "audit": false,
+    "slot": 8
+  },
+  {
+    "id": 1117,
+    "ep": 7245,
+    "start": 41,
+    "direction": "lower",
+    "audit": false,
+    "slot": 8
+  },
+  {
+    "id": 1118,
+    "ep": 5319,
+    "start": 99,
+    "direction": "lift",
+    "audit": false,
+    "slot": 9
+  },
+  {
+    "id": 1119,
+    "ep": 4044,
+    "start": 54,
+    "direction": "lower",
+    "audit": false,
+    "slot": 9
+  },
+  {
+    "id": 1120,
+    "ep": 3702,
+    "start": 97,
+    "direction": "lift",
+    "audit": false,
+    "slot": 10
+  },
+  {
+    "id": 1121,
+    "ep": 3850,
+    "start": 54,
+    "direction": "lower",
+    "audit": false,
+    "slot": 10
+  },
+  {
+    "id": 1122,
+    "ep": 4293,
+    "start": 13,
+    "direction": "lift",
+    "audit": false,
+    "slot": 11
+  },
+  {
+    "id": 1123,
+    "ep": 2595,
+    "start": 137,
+    "direction": "lower",
+    "audit": false,
+    "slot": 11
+  },
+  {
+    "id": 1124,
+    "ep": 1912,
+    "start": 30,
+    "direction": "lift",
+    "audit": false,
+    "slot": 12
+  },
+  {
+    "id": 1125,
+    "ep": 3682,
+    "start": 39,
+    "direction": "lower",
+    "audit": false,
+    "slot": 12
+  },
+  {
+    "id": 1126,
+    "ep": 271,
+    "start": 11,
+    "direction": "lift",
+    "audit": false,
+    "slot": 13
+  },
+  {
+    "id": 1127,
+    "ep": 1320,
+    "start": 135,
+    "direction": "lower",
+    "audit": false,
+    "slot": 13
+  },
+  {
+    "id": 1128,
+    "ep": 9520,
+    "start": 32,
+    "direction": "lift",
+    "audit": false,
+    "slot": 14
+  },
+  {
+    "id": 1129,
+    "ep": 2676,
+    "start": 129,
+    "direction": "lower",
+    "audit": false,
+    "slot": 14
+  },
+  {
+    "id": 1130,
+    "ep": 953,
+    "start": 11,
+    "direction": "lift",
+    "audit": false,
+    "slot": 15
+  },
+  {
+    "id": 1131,
+    "ep": 9896,
+    "start": 46,
+    "direction": "lower",
+    "audit": false,
+    "slot": 15
+  }
+]

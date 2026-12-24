@@ -1,0 +1,99 @@
+{
+  "arms": [
+    "A",
+    "B",
+    "C"
+  ],
+  "code": "c03854c863643e9f78ae6a8babc3febd8054d8ac",
+  "dev": {
+    "alpha": 0.003,
+    "batch": 256,
+    "checkpoint": false,
+    "drift": 0.0,
+    "gpu": {
+      "container_pid": 1181318,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "153775, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "medians": {
+      "0.001": 0.09622925186157227,
+      "0.003": 0.2886877555847168,
+      "0.01": 0.9622925186157226,
+      "0.03": 2.886877555847168,
+      "0.1": 9.622925186157227
+    },
+    "peak_mib": 50006.80224609375,
+    "restart_delta": 0.0,
+    "timings": {
+      "base": {
+        "clip": 0.46,
+        "jitter": 0,
+        "seconds": 83.08816019352525
+      },
+      "h1": {
+        "clip": 0.43,
+        "jitter": 0,
+        "seconds": 50.15895991772413
+      }
+    },
+    "total": 5017
+  },
+  "horizons": [
+    1
+  ],
+  "manifest": "f8b4b27fa4fbd0a0c689d8993dacf96472b0d162c839d5ac62c0901946bdb66a",
+  "projections": 64,
+  "ridge": 0.1,
+  "seeds": [
+    3072,
+    3073,
+    3074
+  ],
+  "smoke": {
+    "gpu": {
+      "container_pid": 1182008,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "153775, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n169308, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "rows": [
+      {
+        "angle_error": 0.1843128204345703,
+        "episode": 1690,
+        "start": 86,
+        "success": true,
+        "xy_error": 0.3017974043616092
+      }
+    ],
+    "seconds": 1.496321439743042,
+    "trace": {
+      "candidate_action_steps": 45000,
+      "candidate_sequences": 9000,
+      "get_cost_calls": 30,
+      "installed": true
+    }
+  },
+  "source": {
+    "docs/mh_peira/GATE2A.md": "0269d51496d8329359077038fb3c66486a7becbf4ac7c142cebc85470b390ed3",
+    "eval/protocol.py": "0f1efb759cff0474829b5b5c94fee6b1ef1bebe7c0d881236939e71128671ca9",
+    "evaluate.py": "ab47e67d49c0c427361d20827a87989e1a5ae35a7a00fd6d8015f9859a0ab6c9",
+    "experiments/pusht/__init__.py": "04c6795276a3576f68d5798a501ac8bafe9d3c3a2ac1bb0635aede80940509a6",
+    "experiments/pusht/data.py": "75826e001b9fe5526f7dfa7b63353020ede19ce64497b722f6cee6ce8af63b5d",
+    "experiments/pusht/design.py": "cc38fb928e76df5bd07437a8e5ab280adce8f229b5f419501573a57d4f4edcba",
+    "experiments/pusht/plan.py": "65f301a2651da363824a82442e8990a0181c9ad7f35028da8880e6e7099c0191",
+    "experiments/pusht/probe.py": "52105573dd02c23c8bcdf3381ccc3f7847a2870c8bcad40df48d78cdd74b615c",
+    "experiments/pusht/report.py": "1c42904228018484d3973045654444b6c836e22ee49b23be54251e5f06bb34ea",
+    "experiments/pusht/run.py": "d00d8980ce7452c221a5f50e8b606c2bacd5ef97722824961916e22df56969c9",
+    "src/engine.py": "1b215aec1226f27299b5965d031e162ec6e43ba713d99908d270def063b69d49",
+    "src/mh_peira_svreg/__init__.py": "af2c46a3e66835d7012bc96e82f1645df844ff7ba6817330e0a2de0417869c44",
+    "src/mh_peira_svreg/gpu_isolation.py": "0dc7603d9eb6a76a8f43e39f5303b1797593180859d59b54e956ac1c3ad1ad67",
+    "src/mh_peira_svreg/mh_peira.py": "a1a30256a5fadda0fe6337f45da4c8e14eec90f3b38926931942c8f3e1aa00ed",
+    "src/mh_peira_svreg/spectral_probes.py": "b7bbce2ba399356a3a8af70ae08ef4695913ced9c74a31bfe06af231f08a644b",
+    "src/mh_peira_svreg/svreg.py": "a97647809b2516733aad9eb5674ad3087a00e291f3aa5b937b4e961380ad726e",
+    "src/protocol.py": "ae34237142d653688ef2c840882804350e09d66a2fb5d8abab1933e0653762f8",
+    "src/train_mixed.py": "4befcda573ca6c2cff5804a0d1e8e315c26a8a86046aa5f755dbe79408f6ae2d",
+    "train.py": "cb189c9715c2c8bac5e931aa394b5db324141763aac5237ec503ddf7931809d8"
+  },
+  "threshold": 0.7
+}

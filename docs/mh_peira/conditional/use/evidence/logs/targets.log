@@ -1,0 +1,8 @@
+scarce 11000 {'overlap0': 0.8612, 'agreement': 0.9122, 'full0': 0.9417, 'single0': 0.9955, 'active': 1.0}
+none 11000 {'overlap0': 0.4804, 'agreement': 0.5509, 'full0': 0.3366, 'single0': 0.562, 'active': 0.0}
+variable 11000 {'overlap0': 0.8647, 'agreement': 0.9171, 'full0': 0.9424, 'single0': 0.9955, 'active': 1.0}
+slow 11000 {'overlap0': 0.4999, 'agreement': 0.4872, 'full0': 0.1288, 'single0': 0.1457, 'active': 0.1875}
+background 11000 {'overlap0': 0.8576, 'agreement': 0.8963, 'full0': 0.9329, 'single0': 0.9938, 'active': 0.9375}
+joint 11000 {'overlap0': 0.8612, 'agreement': 0.9122, 'full0': 0.9417, 'single0': 0.9955, 'active': 1.0}
+easy 11000 {'overlap0': 0.8612, 'agreement': 0.9122, 'full0': 0.9417, 'single0': 0.9955, 'active': 1.0}
+random3 11000 {'overlap0': 0.8612, 'agreement': 0.9122, 'full0': 0.9417, 'single0': 0.9955, 'active': 1.0}

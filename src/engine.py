@@ -439,3 +439,28 @@ class OverlappedGradientSum:
                 p.grad.copy_(flat[offset:offset + p.numel()].view_as(p))
                 offset += p.numel()
         self.reset()
+
+
+def pilot_terms(z, prediction, svreg, peira, stream_seed):
+    """Prediction and the two isolated terms on the full single-rank batch."""
+    rng = torch.Generator(device=z.device).manual_seed(stream_seed)
+    pred = (prediction.float() - z[:, 1:].float()).square().mean()
+    floor = svreg(z, generator=rng)
+    metrics = dict(pred=pred.detach(), svreg=floor.detach())
+    result = peira(z) if peira is not None else {}
+    aux = result.pop('loss', z.new_zeros(()))
+    metrics.update(result)
+    return pred + floor, aux, metrics
+
+
+def pilot_predict(model, z, action):
+    """Same teacher forcing and pred_proj BN population as MixedModel.task_loss."""
+    act = model.action_encoder(action)
+    starts = range(z.size(1)-3)
+    ctx = torch.cat([z[:, i:i+3] for i in starts])
+    raw = model.predictor(ctx, torch.cat([act[:, i:i+3] for i in starts]))
+    projected = model.pred_proj(raw.flatten(0,1)).reshape_as(raw)
+    if model.predict_residual:
+        projected = projected + ctx
+    pieces = projected.split(len(z))
+    return torch.cat([pieces[0]] + [p[:, -1:] for p in pieces[1:]], 1)

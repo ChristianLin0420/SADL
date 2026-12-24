@@ -1,0 +1,4042 @@
+[
+  {
+    "seed": 20,
+    "k": 4,
+    "objective": "h1_joint",
+    "constrained": {
+      "loss": -0.02750353625637833,
+      "gradient_norm": 0.038502506871681504,
+      "encoder_gradient_norm": 0.03838324185865729,
+      "predictor_gradient_norm": 0.00302816443141721,
+      "object_eigenvalues": [
+        -1.1368839448496941,
+        -0.7448873205665585,
+        0.004494575762695106,
+        0.009361956405663962,
+        0.011712746398788181,
+        0.016625885279177154,
+        5.361553350598282,
+        6.645455775542333
+      ],
+      "object_hessian_min": -1.1368839448496941,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -5.116940347815041e-05,
+          "minus": -6.224721474778344e-05,
+          "even": -5.6708309112966926e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -1.3251971121147621e-08,
+          "minus": -1.1236047517890202e-06,
+          "even": -5.684283614550839e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": 4.9834505903845194e-08,
+          "minus": -6.120334342801792e-08,
+          "even": -5.684418762086363e-09
+        }
+      ],
+      "validation_object_r2": -0.16901597365047105,
+      "validation_arm_r2": 0.9966456802512224,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.13308811305640397,
+      "gradient_norm": 0.0023222180809007844,
+      "encoder_gradient_norm": 0.0006504774197081813,
+      "predictor_gradient_norm": 0.002229254570862715,
+      "object_eigenvalues": [
+        0.021347016847839052,
+        0.05048560440840322,
+        0.06493600934345316,
+        0.08344345317573697,
+        0.12970659789211056,
+        0.22065530938442418,
+        0.29562751563285433,
+        0.3828135390799861
+      ],
+      "object_hessian_min": 0.021347016847839052,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 8.693535135662067e-07,
+          "minus": 1.2638664587116821e-06,
+          "even": 1.0666099861389444e-06
+        },
+        {
+          "eps": 0.001,
+          "plus": -9.150118857048639e-09,
+          "minus": 3.049716018610482e-08,
+          "even": 1.0673520664528091e-08
+        },
+        {
+          "eps": 0.0001,
+          "plus": -1.8756405872899506e-09,
+          "minus": 2.089110578973319e-09,
+          "even": 1.0673499584168411e-10
+        }
+      ],
+      "validation_object_r2": 0.9954767381361269,
+      "validation_arm_r2": 0.9962919016076734,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 204,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1022,
+      "iterations": 1000
+    },
+    "seconds": 6.339143217541277,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 20,
+    "k": 4,
+    "objective": "mh_joint",
+    "constrained": {
+      "loss": -0.010692445259288554,
+      "gradient_norm": 0.03858762878184703,
+      "encoder_gradient_norm": 0.03845249616687534,
+      "predictor_gradient_norm": 0.003226551338823873,
+      "object_eigenvalues": [
+        -1.076497774425439,
+        -0.6791623337017398,
+        -0.0007374295840901801,
+        0.00346126244214504,
+        0.006860795700221568,
+        0.015501770157549217,
+        5.367361774054151,
+        6.643900494371076
+      ],
+      "object_hessian_min": -1.076497774425439,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -4.533445495070662e-05,
+          "minus": -6.205058968237684e-05,
+          "even": -5.369252231654173e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": 2.9906143077587655e-07,
+          "minus": -1.3755326891649877e-06,
+          "even": -5.382356291945556e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": 7.834870779585557e-08,
+          "minus": -8.91136837134765e-08,
+          "even": -5.382487958810467e-09
+        }
+      ],
+      "validation_object_r2": -0.16901597353917908,
+      "validation_arm_r2": 0.9966456801530894,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.07528128287431218,
+      "gradient_norm": 0.0024457166257572417,
+      "encoder_gradient_norm": 0.002009388763176357,
+      "predictor_gradient_norm": 0.001394233341993362,
+      "object_eigenvalues": [
+        0.01635056958254377,
+        0.05010606073449703,
+        0.10267065433225167,
+        0.12510231206138378,
+        0.1872384238632041,
+        0.29555206371374554,
+        52.31161055341498,
+        69.75774448549865
+      ],
+      "object_hessian_min": 0.01635056958254377,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 1.5117567181421876e-06,
+          "minus": 1.2341942828841823e-07,
+          "even": 8.175880732153029e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 7.758654911593776e-08,
+          "minus": -6.123596751894667e-08,
+          "even": 8.17529079849555e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 7.022873116380168e-09,
+          "minus": -6.859367365774638e-09,
+          "even": 8.17528753027652e-11
+        }
+      ],
+      "validation_object_r2": 0.9894752104473061,
+      "validation_arm_r2": 0.48308536120061696,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 204,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1027,
+      "iterations": 1000
+    },
+    "seconds": 8.075919140130281,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 20,
+    "k": 4,
+    "objective": "peira_only",
+    "constrained": {
+      "loss": -0.5865521889447965,
+      "gradient_norm": 0.12542353638534603,
+      "encoder_gradient_norm": 0.12542353638534603,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        -15.785706246759897,
+        -15.785706246759869,
+        -10.863061993171089,
+        -10.86306199317107,
+        -0.4342907320789616,
+        -0.36269322086813205,
+        -0.23257845771374033,
+        -0.08299039467738346
+      ],
+      "object_hessian_min": -15.785706246759897,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -0.0007879566894010148,
+          "minus": -0.0007879566894007928,
+          "even": -0.0007879566894009038
+        },
+        {
+          "eps": 0.001,
+          "plus": -7.892720041424717e-06,
+          "minus": -7.892720041313694e-06,
+          "even": -7.892720041369206e-06
+        },
+        {
+          "eps": 0.0001,
+          "plus": -7.892851772162146e-08,
+          "minus": -7.892851761059916e-08,
+          "even": -7.892851766611031e-08
+        }
+      ],
+      "validation_object_r2": -0.1690159615395922,
+      "validation_arm_r2": 0.9966456782318256,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -1.356251328515568,
+      "gradient_norm": 3.594528431526564e-08,
+      "encoder_gradient_norm": 3.594528431526564e-08,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        0.0015258131027338553,
+        0.22201164717663277,
+        0.22885283188063138,
+        0.2852496674156345,
+        0.2939363230580088,
+        0.48412176192550904,
+        0.5548675807590747,
+        0.6264641421146695
+      ],
+      "object_hessian_min": 0.0015258131027338553,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 7.687255765276291e-08,
+          "minus": 7.687464309569236e-08,
+          "even": 7.687360037422764e-08
+        },
+        {
+          "eps": 0.001,
+          "plus": 7.62801821707626e-10,
+          "minus": 7.63127783187656e-10,
+          "even": 7.62964802447641e-10
+        },
+        {
+          "eps": 0.0001,
+          "plus": 7.612577235249773e-12,
+          "minus": 7.645439836778678e-12,
+          "even": 7.629008536014226e-12
+        }
+      ],
+      "validation_object_r2": 0.9946065669145107,
+      "validation_arm_r2": 0.9848155323280325,
+      "stationary": true,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 9,
+      "iterations": 9
+    },
+    "full_termination": {
+      "evaluations": 364,
+      "iterations": 253
+    },
+    "seconds": 2.0519764237105846,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 20,
+    "k": 4,
+    "objective": "svreg",
+    "constrained": {
+      "loss": 0.013348637079563054,
+      "gradient_norm": 0.06537929544003333,
+      "encoder_gradient_norm": 0.06521994637368325,
+      "predictor_gradient_norm": 0.004561892945811352,
+      "object_eigenvalues": [
+        0.006840185178050925,
+        0.008082884212152633,
+        0.009628924831980972,
+        0.011635388700004981,
+        0.3271296923218372,
+        0.4161303100113354,
+        9.064944965238357,
+        11.652620275323555
+      ],
+      "object_hessian_min": 0.006840185178050925,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -4.05919053833928e-06,
+          "minus": 4.743220842443052e-06,
+          "even": 3.4201515205188604e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -4.3667365328195484e-07,
+          "minus": 4.4351383964372215e-07,
+          "even": 3.4200931808836543e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -4.397514689023774e-08,
+          "minus": 4.4043548759475915e-08,
+          "even": 3.4200934619088574e-11
+        }
+      ],
+      "validation_object_r2": -0.16901597468638785,
+      "validation_arm_r2": 0.9966456807344051,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": 0.01070977608689288,
+      "gradient_norm": 0.002789346200007523,
+      "encoder_gradient_norm": 0.00240318232557129,
+      "predictor_gradient_norm": 0.0014160391709123635,
+      "object_eigenvalues": [
+        0.008818492989293679,
+        0.012084159317928556,
+        0.016740308411042612,
+        0.019466753365423767,
+        2.446434691518667,
+        3.335886217275231,
+        20.882595929796516,
+        26.30202452357918
+      ],
+      "object_hessian_min": 0.008818492989293679,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -3.08273496252634e-07,
+          "minus": 1.1901314620303693e-06,
+          "even": 4.4092898288886767e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -7.054168266878991e-08,
+          "minus": 7.936017652060423e-08,
+          "even": 4.409246925907162e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -7.451031175734202e-09,
+          "minus": 7.539216114252345e-09,
+          "even": 4.409246925907162e-11
+        }
+      ],
+      "validation_object_r2": -0.02413014613478215,
+      "validation_arm_r2": 0.9805138877316847,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 202,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1044,
+      "iterations": 1000
+    },
+    "seconds": 6.871140510775149,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 20,
+    "k": 6,
+    "objective": "h1_joint",
+    "constrained": {
+      "loss": 0.013270197196397618,
+      "gradient_norm": 0.026915230041704173,
+      "encoder_gradient_norm": 0.02687577623507017,
+      "predictor_gradient_norm": 0.0014567978446896569,
+      "object_eigenvalues": [
+        -1.4707467103371978,
+        -1.1701440097473583,
+        -1.0116388215343006,
+        -0.7780481401445304,
+        0.0006335663529337826,
+        0.0009800417024140248,
+        0.004376904360380815,
+        0.00957007956702807,
+        0.5119185446788977,
+        0.5615015937641131,
+        1.3371145617478,
+        1.5375161134928303
+      ],
+      "object_hessian_min": -1.4707467103371978,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -7.402559647914572e-05,
+          "minus": -7.277334721304124e-05,
+          "even": -7.339947184609348e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -7.982225248559516e-07,
+          "minus": -6.724970306216937e-07,
+          "even": -7.353597777388227e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": -1.3640026452071963e-08,
+          "minus": -1.0674380511443982e-09,
+          "even": -7.3537322516081804e-09
+        }
+      ],
+      "validation_object_r2": -0.16901597789944867,
+      "validation_arm_r2": 0.9966456811828505,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.11344306064094584,
+      "gradient_norm": 0.005778289406277838,
+      "encoder_gradient_norm": 0.005358922609665354,
+      "predictor_gradient_norm": 0.0021611517592062244,
+      "object_eigenvalues": [
+        0.01075017810340373,
+        0.025752988122024416,
+        0.041968230121198165,
+        0.0450739490623362,
+        0.05731113935331058,
+        0.08193949123485368,
+        0.10613240907941021,
+        0.17798523691843238,
+        0.19656297430657443,
+        0.23465269370557876,
+        25.68444931260847,
+        36.60805216080336
+      ],
+      "object_hessian_min": 0.01075017810340373,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -2.835622720659403e-07,
+          "minus": 1.3586606302795623e-06,
+          "even": 5.37549179106811e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -7.677115365645193e-08,
+          "minus": 8.752134039724524e-08,
+          "even": 5.375093370396655e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -8.160908948617873e-09,
+          "minus": 8.268411177958512e-09,
+          "even": 5.3751114670319566e-11
+        }
+      ],
+      "validation_object_r2": 0.9954063390841477,
+      "validation_arm_r2": 0.9963575939849114,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 203,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1009,
+      "iterations": 1000
+    },
+    "seconds": 5.489393711090088,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 20,
+    "k": 6,
+    "objective": "mh_joint",
+    "constrained": {
+      "loss": 0.03017467548542457,
+      "gradient_norm": 0.02671536984737385,
+      "encoder_gradient_norm": 0.026664376109522762,
+      "predictor_gradient_norm": 0.001649858409647257,
+      "object_eigenvalues": [
+        -1.4256333296772459,
+        -1.1322112055625266,
+        -0.9550041897776542,
+        -0.7284376387760003,
+        -0.00407445523082808,
+        -0.0013975943091560662,
+        0.002191483677539136,
+        0.008201493459352734,
+        0.5262521238017458,
+        0.577468922421569,
+        1.3438634059578118,
+        1.5296375964380806
+      ],
+      "object_hessian_min": -1.4256333296772459,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -7.046073281397405e-05,
+          "minus": -7.183851923252618e-05,
+          "even": -7.114962602325012e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -6.439528812511586e-07,
+          "minus": -7.816539973649894e-07,
+          "even": -7.12803439308074e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": -2.431485256193522e-10,
+          "minus": -1.4013182308980632e-08,
+          "even": -7.128165417299992e-09
+        }
+      ],
+      "validation_object_r2": -0.1690159777842899,
+      "validation_arm_r2": 0.9966456811564379,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.09069573433655807,
+      "gradient_norm": 0.00656929268394193,
+      "encoder_gradient_norm": 0.005772710321865438,
+      "predictor_gradient_norm": 0.003135509832088109,
+      "object_eigenvalues": [
+        0.009563976344338573,
+        0.030404884612856016,
+        0.03663251846894605,
+        0.04105998343504349,
+        0.05357648919022491,
+        0.06871039993010208,
+        0.07481505917574592,
+        0.1281818457995753,
+        13.33405894075159,
+        14.723587886323116,
+        19.173882752023076,
+        19.23475259792887
+      ],
+      "object_hessian_min": 0.009563976344338573,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -1.3451037066125604e-07,
+          "minus": 1.0929859821373622e-06,
+          "even": 4.792378057380531e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -5.6506629222963234e-08,
+          "minus": 6.607061257823954e-08,
+          "even": 4.781991677638153e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -6.081056200257784e-09,
+          "minus": 6.176695793724818e-09,
+          "even": 4.7819796733516995e-11
+        }
+      ],
+      "validation_object_r2": 0.9955694677272597,
+      "validation_arm_r2": 0.9962244069919477,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 203,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1026,
+      "iterations": 1000
+    },
+    "seconds": 7.315783250145614,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 20,
+    "k": 6,
+    "objective": "peira_only",
+    "constrained": {
+      "loss": -0.5865521889447962,
+      "gradient_norm": 0.1254235352858998,
+      "encoder_gradient_norm": 0.1254235352858998,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        -15.785706245635437,
+        -15.78570624563541,
+        -15.785706245635406,
+        -15.785706245635403,
+        -10.863061992668095,
+        -10.86306199266809,
+        -10.863061992668083,
+        -10.863061992668074,
+        -0.434290717034878,
+        -0.3626932148643257,
+        -0.23257845189398746,
+        -0.08299039323574502
+      ],
+      "object_hessian_min": -15.785706245635437,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -0.0007879566893453926,
+          "minus": -0.0007879566893458367,
+          "even": -0.0007879566893456147
+        },
+        {
+          "eps": 0.001,
+          "plus": -7.892720040980628e-06,
+          "minus": -7.89272004109165e-06,
+          "even": -7.892720041036139e-06
+        },
+        {
+          "eps": 0.0001,
+          "plus": -7.892851772162146e-08,
+          "minus": -7.892851827673297e-08,
+          "even": -7.892851799917722e-08
+        }
+      ],
+      "validation_object_r2": -0.16901597400588342,
+      "validation_arm_r2": 0.9966456804847853,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -1.4276391448407066,
+      "gradient_norm": 2.593830191927972e-06,
+      "encoder_gradient_norm": 2.593830191927972e-06,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        0.001241660143609955,
+        0.13033388747736985,
+        0.13982568118203212,
+        0.16786183163922036,
+        0.18004118817446865,
+        0.2218063369472016,
+        0.22861449455495045,
+        0.28519581592595766,
+        0.29386050734774055,
+        0.4839235834210205,
+        0.5547561044892166,
+        0.6264182109465906
+      ],
+      "object_hessian_min": 0.001241660143609955,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 6.249828743420949e-08,
+          "minus": 6.283623754654855e-08,
+          "even": 6.266726249037902e-08
+        },
+        {
+          "eps": 0.001,
+          "plus": 6.038980426836815e-10,
+          "minus": 6.378793049321985e-10,
+          "even": 6.2088867380794e-10
+        },
+        {
+          "eps": 0.0001,
+          "plus": 4.509281836817536e-12,
+          "minus": 7.907008381380365e-12,
+          "even": 6.20814510909895e-12
+        }
+      ],
+      "validation_object_r2": 0.9948399595774738,
+      "validation_arm_r2": 0.9867160452145634,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 10,
+      "iterations": 9
+    },
+    "full_termination": {
+      "evaluations": 1654,
+      "iterations": 1000
+    },
+    "seconds": 5.348404206335545,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 20,
+    "k": 6,
+    "objective": "svreg",
+    "constrained": {
+      "loss": 0.018696803054327193,
+      "gradient_norm": 0.0363682901873072,
+      "encoder_gradient_norm": 0.03597857871638288,
+      "predictor_gradient_norm": 0.005309840364570841,
+      "object_eigenvalues": [
+        0.0039923053580582435,
+        0.004777862874551792,
+        0.005398135083452416,
+        0.006450268823951987,
+        0.08228069952131946,
+        0.10111755690994892,
+        0.2170798843543675,
+        0.2751339639018482,
+        0.7275441062575253,
+        0.9423617024928227,
+        3.301642373878869,
+        4.225508750778576
+      ],
+      "object_hessian_min": 0.0039923053580582435,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 5.34225631119295e-06,
+          "minus": -4.943018363345875e-06,
+          "even": 1.9961897392353767e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 5.16261020142017e-07,
+          "minus": -5.122687140486637e-07,
+          "even": 1.996153046676663e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 5.1446449371439495e-08,
+          "minus": -5.140652632740217e-08,
+          "even": 1.9961522018663302e-11
+        }
+      ],
+      "validation_object_r2": -0.16901597703282822,
+      "validation_arm_r2": 0.9966456819223264,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": 0.014642723928008878,
+      "gradient_norm": 0.00606848934958968,
+      "encoder_gradient_norm": 0.004908083700860576,
+      "predictor_gradient_norm": 0.003568932245284314,
+      "object_eigenvalues": [
+        0.00551120887109342,
+        0.007695877642392829,
+        0.008714835938486829,
+        0.010255908006734482,
+        1.175488699377505,
+        1.7094848691627829,
+        3.4269969896513577,
+        3.950450608174838,
+        6.648180657105548,
+        8.573822770112725,
+        22.754869726637665,
+        31.76642912409957
+      ],
+      "object_hessian_min": 0.00551120887109342,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -1.5555489949956036e-08,
+          "minus": 5.666809605522904e-07,
+          "even": 2.755627353011672e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -2.6369681726395866e-08,
+          "minus": 3.188089104169678e-08,
+          "even": 2.7556046576504567e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -2.884986060811001e-09,
+          "minus": 2.940098144110781e-09,
+          "even": 2.7556041649889895e-11
+        }
+      ],
+      "validation_object_r2": 0.15667185127700822,
+      "validation_arm_r2": 0.973957125392765,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 204,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1030,
+      "iterations": 1000
+    },
+    "seconds": 6.037173477001488,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 21,
+    "k": 4,
+    "objective": "h1_joint",
+    "constrained": {
+      "loss": -0.003925917908833246,
+      "gradient_norm": 0.03432660567229513,
+      "encoder_gradient_norm": 0.034283090761045666,
+      "predictor_gradient_norm": 0.00172787292679462,
+      "object_eigenvalues": [
+        -0.6891195787497598,
+        -0.44474732952328216,
+        0.0009576153329398775,
+        0.005771430778855359,
+        0.006454526760400839,
+        0.012399784757263131,
+        1.8774815641660465,
+        2.9317505353127307
+      ],
+      "object_hessian_min": -0.6891195787497598,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -3.725247860292269e-05,
+          "minus": -3.1504098360037036e-05,
+          "even": -3.437828848147986e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -6.154544188313738e-07,
+          "minus": -7.364960123018571e-08,
+          "even": -3.4455201003077973e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": -3.0519320778910064e-08,
+          "minus": 2.3628128335839715e-08,
+          "even": -3.4455962215351743e-09
+        }
+      ],
+      "validation_object_r2": -0.5919133703186082,
+      "validation_arm_r2": 0.996222645598699,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.13124899365671366,
+      "gradient_norm": 0.0012264922479180676,
+      "encoder_gradient_norm": 0.00035015335002496276,
+      "predictor_gradient_norm": 0.0011754470918205594,
+      "object_eigenvalues": [
+        0.012433574368268691,
+        0.039895825342058114,
+        0.07272467564843373,
+        0.07854968196721897,
+        0.08784953482469166,
+        0.13016060393996456,
+        0.148533286083203,
+        0.24627411331304894
+      ],
+      "object_hessian_min": 0.012433574368268691,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 5.341053427865283e-07,
+          "minus": 7.093783528921982e-07,
+          "even": 6.217418478393633e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -2.564044920827513e-09,
+          "minus": 1.4997631692104108e-08,
+          "even": 6.216793385638297e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -8.159332376411754e-10,
+          "minus": 9.402687795034836e-10,
+          "even": 6.216777093115411e-11
+        }
+      ],
+      "validation_object_r2": 0.9935502947821662,
+      "validation_arm_r2": 0.9959676184558246,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 204,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1013,
+      "iterations": 1000
+    },
+    "seconds": 5.252767431549728,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 21,
+    "k": 4,
+    "objective": "mh_joint",
+    "constrained": {
+      "loss": 0.013358366027788882,
+      "gradient_norm": 0.04107512850442691,
+      "encoder_gradient_norm": 0.041033918088649354,
+      "predictor_gradient_norm": 0.0018394966564794866,
+      "object_eigenvalues": [
+        -0.7368204401256068,
+        -0.4605811636428099,
+        -0.003015156127465822,
+        0.0036372697984611486,
+        0.0041412502335745685,
+        0.00953435957322185,
+        2.341259163401817,
+        3.6434659267737795
+      ],
+      "object_hessian_min": -0.7368204401256068,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -3.9990894349289235e-05,
+          "minus": -3.3538533210555194e-05,
+          "even": -3.6764713779922215e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -6.761873378655081e-07,
+          "minus": -6.06178226884857e-08,
+          "even": -3.684025802769969e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": -3.444774498290171e-08,
+          "minus": 2.707954190397932e-08,
+          "even": -3.684101539461193e-09
+        }
+      ],
+      "validation_object_r2": -0.5919133704629203,
+      "validation_arm_r2": 0.9962226455894929,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.0723196701909031,
+      "gradient_norm": 0.0020345017279305606,
+      "encoder_gradient_norm": 0.0013877363220745915,
+      "predictor_gradient_norm": 0.0014877449987640095,
+      "object_eigenvalues": [
+        0.010485315866578167,
+        0.03733639598193126,
+        0.05386610212236899,
+        0.0657359675815513,
+        0.09413442361019894,
+        0.1403814679426969,
+        8.794465306718344,
+        14.092354294406904
+      ],
+      "object_hessian_min": 0.010485315866578167,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 5.493360391572999e-07,
+          "minus": 4.992389582569867e-07,
+          "even": 5.242874987071433e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 7.768839932476013e-09,
+          "minus": 2.716479985398479e-09,
+          "even": 5.242659958937246e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 3.0506586146117343e-10,
+          "minus": -2.0021284630189484e-10,
+          "even": 5.242650757963929e-11
+        }
+      ],
+      "validation_object_r2": 0.9854305369954077,
+      "validation_arm_r2": 0.4952020218100833,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 204,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1015,
+      "iterations": 1000
+    },
+    "seconds": 7.000665867701173,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 21,
+    "k": 4,
+    "objective": "peira_only",
+    "constrained": {
+      "loss": -0.5782401612279847,
+      "gradient_norm": 0.15402278287724505,
+      "encoder_gradient_norm": 0.15402278287724505,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        -11.780523731859056,
+        -11.780523731859034,
+        -7.543032258248161,
+        -7.543032258248146,
+        -0.3255510558339783,
+        -0.21237594655922734,
+        -0.1617783459317624,
+        -0.14024129845134314
+      ],
+      "object_hessian_min": -11.780523731859056,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -0.000588284081458057,
+          "minus": -0.000588284081457946,
+          "even": -0.0005882840814580015
+        },
+        {
+          "eps": 0.001,
+          "plus": -5.890187563806215e-06,
+          "minus": -5.8901875635841705e-06,
+          "even": -5.890187563695193e-06
+        },
+        {
+          "eps": 0.0001,
+          "plus": -5.890261101093586e-08,
+          "minus": -5.8902611344002764e-08,
+          "even": -5.890261117746931e-08
+        }
+      ],
+      "validation_object_r2": -0.5919133687796064,
+      "validation_arm_r2": 0.9962226460321859,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -1.356247488710937,
+      "gradient_norm": 4.6974647712260164e-08,
+      "encoder_gradient_norm": 4.6974647712260164e-08,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        0.0006884384317198665,
+        0.14283475630164907,
+        0.14373790538394948,
+        0.2243402417900529,
+        0.22573925421661212,
+        0.3115296574324325,
+        0.40159216770880196,
+        0.4928414093419943
+      ],
+      "object_hessian_min": 0.0006884384317198665,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 3.470028309138229e-08,
+          "minus": 3.4710664120751744e-08,
+          "even": 3.4705473606067017e-08
+        },
+        {
+          "eps": 0.001,
+          "plus": 3.4377900526294525e-10,
+          "minus": 3.4471492327270425e-10,
+          "even": 3.4424696426782475e-10
+        },
+        {
+          "eps": 0.0001,
+          "plus": 3.3948399646988037e-12,
+          "minus": 3.488542787977167e-12,
+          "even": 3.4416913763379853e-12
+        }
+      ],
+      "validation_object_r2": 0.9932849597304347,
+      "validation_arm_r2": 0.9847515480444942,
+      "stationary": true,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 10,
+      "iterations": 10
+    },
+    "full_termination": {
+      "evaluations": 449,
+      "iterations": 305
+    },
+    "seconds": 1.4178458638489246,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 21,
+    "k": 4,
+    "objective": "svreg",
+    "constrained": {
+      "loss": 0.024252487137117668,
+      "gradient_norm": 0.03673372206552228,
+      "encoder_gradient_norm": 0.03635022051600087,
+      "predictor_gradient_norm": 0.005294129317002703,
+      "object_eigenvalues": [
+        0.0030524115774645854,
+        0.003824389171433604,
+        0.004465451018763196,
+        0.0050362981430222215,
+        1.2965594058335892,
+        1.737399135327803,
+        2.054237086490167,
+        2.783095996731319
+      ],
+      "object_hessian_min": 0.0030524115774645854,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 9.16473857359712e-08,
+          "minus": 2.1360240085033233e-07,
+          "even": 1.5262489329315176e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -4.5718530038152405e-09,
+          "minus": 7.62426542039174e-09,
+          "even": 1.52620620828825e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -5.945441777788218e-10,
+          "minus": 6.250682887953829e-10,
+          "even": 1.5262055508280525e-11
+        }
+      ],
+      "validation_object_r2": -0.5919133710775056,
+      "validation_arm_r2": 0.9962226452333414,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": 0.01892224339111337,
+      "gradient_norm": 0.0060391194451764555,
+      "encoder_gradient_norm": 0.00477004088044006,
+      "predictor_gradient_norm": 0.003703737797420196,
+      "object_eigenvalues": [
+        0.005193744131058221,
+        0.0069145041811437,
+        0.008139402507955877,
+        0.012508039125137035,
+        2.086506297376905,
+        3.6450698063602225,
+        26.189266646191673,
+        40.180458602183755
+      ],
+      "object_hessian_min": 0.005193744131058221,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -1.343210744020329e-07,
+          "minus": 6.53696595402653e-07,
+          "even": 2.5968776050031006e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -3.6796849366138584e-08,
+          "minus": 4.1990593627194706e-08,
+          "even": 2.5968721305280607e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -3.913396252885892e-09,
+          "minus": 3.965333710692631e-09,
+          "even": 2.596872890336943e-11
+        }
+      ],
+      "validation_object_r2": -0.02073993937169899,
+      "validation_arm_r2": 0.9185847751630645,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 204,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1029,
+      "iterations": 1000
+    },
+    "seconds": 5.782956733368337,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 21,
+    "k": 6,
+    "objective": "h1_joint",
+    "constrained": {
+      "loss": 0.017807977848548796,
+      "gradient_norm": 0.021351193361007097,
+      "encoder_gradient_norm": 0.02124414629661804,
+      "predictor_gradient_norm": 0.0021353468259286213,
+      "object_eigenvalues": [
+        -1.0581802600321506,
+        -0.8691664292962581,
+        -0.7025967270206074,
+        -0.6883085794902488,
+        -0.57388893702484,
+        -0.4594918623437805,
+        0.0009643455049313537,
+        0.00411559589202156,
+        0.004887728320832486,
+        0.007295482000778184,
+        0.5359557780980924,
+        0.9054577402285918
+      ],
+      "object_hessian_min": -1.0581802600321506,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -5.045433974244437e-05,
+          "minus": -5.521395871737472e-05,
+          "even": -5.283414922990955e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -2.910343645176616e-07,
+          "minus": -7.671309058474018e-07,
+          "even": -5.290826351825317e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": 1.8513992939422907e-08,
+          "minus": -2.9095795304329153e-08,
+          "even": -5.290901182453123e-09
+        }
+      ],
+      "validation_object_r2": -0.5919133678477357,
+      "validation_arm_r2": 0.9962226437860272,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.11289321658403416,
+      "gradient_norm": 0.006054418378241348,
+      "encoder_gradient_norm": 0.005485707469986705,
+      "predictor_gradient_norm": 0.002561834392094589,
+      "object_eigenvalues": [
+        0.00391201533284497,
+        0.017644165641504318,
+        0.020729513676545522,
+        0.027230047151852066,
+        0.0418126862881382,
+        0.04530289058211442,
+        0.054374133504466515,
+        0.06708066590083944,
+        0.08557834807543196,
+        0.1335281046174745,
+        14.587893104316793,
+        21.975848423775215
+      ],
+      "object_hessian_min": 0.00391201533284497,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -4.913682072338332e-08,
+          "minus": 4.40377338775666e-07,
+          "even": 1.9562025902614133e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -2.252029228377861e-08,
+          "minus": 2.6432311645008255e-08,
+          "even": 1.956009680614823e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -2.4280702309864566e-09,
+          "minus": 2.4671908543938414e-09,
+          "even": 1.9560311703692435e-11
+        }
+      ],
+      "validation_object_r2": 0.9935972031262779,
+      "validation_arm_r2": 0.9959582649350582,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 201,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1013,
+      "iterations": 1000
+    },
+    "seconds": 5.475756648927927,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 21,
+    "k": 6,
+    "objective": "mh_joint",
+    "constrained": {
+      "loss": 0.035306170312324386,
+      "gradient_norm": 0.02280654661926117,
+      "encoder_gradient_norm": 0.022742710777483452,
+      "predictor_gradient_norm": 0.0017051906603869989,
+      "object_eigenvalues": [
+        -1.0846728260386633,
+        -0.9469245720829542,
+        -0.7487563496293311,
+        -0.6978957366443028,
+        -0.6129493970098113,
+        -0.48337022542042885,
+        -0.0013769041802470991,
+        0.002385294802878567,
+        0.0031635153364642935,
+        0.005569093264123272,
+        0.6126761463910687,
+        0.9999220844156446
+      ],
+      "object_hessian_min": -1.0846728260386633,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -5.274991103080412e-05,
+          "minus": -5.5570949196420694e-05,
+          "even": -5.416043011361241e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -4.019123219511922e-07,
+          "minus": -6.827458436525768e-07,
+          "even": -5.423290828018845e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": 8.617677224598275e-09,
+          "minus": -1.9464404046876105e-08,
+          "even": -5.423363411138915e-09
+        }
+      ],
+      "validation_object_r2": -0.5919133678625448,
+      "validation_arm_r2": 0.9962226438040883,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.09063998972672385,
+      "gradient_norm": 0.002306885353691082,
+      "encoder_gradient_norm": 0.0018041455809892349,
+      "predictor_gradient_norm": 0.0014376295620469987,
+      "object_eigenvalues": [
+        0.003478224576481068,
+        0.013810791966580777,
+        0.024674059478236948,
+        0.029444143525346668,
+        0.036149671152838646,
+        0.050297031793284985,
+        0.06768597874851644,
+        0.1124667459763089,
+        3.780011922613438,
+        5.370698474786311,
+        14.548726407582192,
+        22.086775362812833
+      ],
+      "object_hessian_min": 0.003478224576481068,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 7.876245000648652e-08,
+          "minus": 2.691168558138779e-07,
+          "even": 1.739396529101822e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -7.776052524111066e-09,
+          "minus": 1.1254283338590909e-08,
+          "even": 1.7391154072399218e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -9.341229734172174e-10,
+          "minus": 9.689056224004844e-10,
+          "even": 1.7391324491633497e-11
+        }
+      ],
+      "validation_object_r2": 0.9936086169170237,
+      "validation_arm_r2": 0.9959392234458434,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 202,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1018,
+      "iterations": 1000
+    },
+    "seconds": 7.350937608629465,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 21,
+    "k": 6,
+    "objective": "peira_only",
+    "constrained": {
+      "loss": -0.5782401612279853,
+      "gradient_norm": 0.15402278605358777,
+      "encoder_gradient_norm": 0.15402278605358777,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        -11.780523733821068,
+        -11.780523733821067,
+        -11.780523733821054,
+        -11.780523733821049,
+        -7.543032260006765,
+        -7.5430322600067585,
+        -7.543032260006756,
+        -7.543032260006751,
+        -0.3255510762892108,
+        -0.212375955072863,
+        -0.16177835416032343,
+        -0.1402413095490341
+      ],
+      "object_hessian_min": -11.780523733821068,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -0.0005882840815553125,
+          "minus": -0.0005882840815550905,
+          "even": -0.0005882840815552015
+        },
+        {
+          "eps": 0.001,
+          "plus": -5.890187563695193e-06,
+          "minus": -5.890187564250304e-06,
+          "even": -5.8901875639727486e-06
+        },
+        {
+          "eps": 0.0001,
+          "plus": -5.8902610455824345e-08,
+          "minus": -5.890261101093586e-08,
+          "even": -5.89026107333801e-08
+        }
+      ],
+      "validation_object_r2": -0.5919133688875913,
+      "validation_arm_r2": 0.9962226433097882,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -1.450518417310176,
+      "gradient_norm": 4.9284470294841724e-08,
+      "encoder_gradient_norm": 4.9284470294841724e-08,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        0.0006097285786664935,
+        0.08990240750448321,
+        0.09488972104420844,
+        0.14164411804531984,
+        0.1427998291198616,
+        0.14368219894919546,
+        0.14944902143816846,
+        0.224344328578721,
+        0.22571219862876715,
+        0.3114787743967935,
+        0.4015601928741015,
+        0.49282106802530773
+      ],
+      "object_hessian_min": 0.0006097285786664935,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 3.077020060970881e-08,
+          "minus": 3.077024701703124e-08,
+          "even": 3.0770223813370023e-08
+        },
+        {
+          "eps": 0.001,
+          "plus": 3.048592489562907e-10,
+          "minus": 3.049258623377682e-10,
+          "even": 3.0489255564702944e-10
+        },
+        {
+          "eps": 0.0001,
+          "plus": 3.0455638011517294e-12,
+          "minus": 3.0520030946945553e-12,
+          "even": 3.0487834479231424e-12
+        }
+      ],
+      "validation_object_r2": 0.9933421408877016,
+      "validation_arm_r2": 0.9861205569602294,
+      "stationary": true,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 10,
+      "iterations": 10
+    },
+    "full_termination": {
+      "evaluations": 1418,
+      "iterations": 1000
+    },
+    "seconds": 4.686540288850665,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 21,
+    "k": 6,
+    "objective": "svreg",
+    "constrained": {
+      "loss": 0.020863613095223874,
+      "gradient_norm": 0.04106062213747516,
+      "encoder_gradient_norm": 0.03972428061547102,
+      "predictor_gradient_norm": 0.010390198260852797,
+      "object_eigenvalues": [
+        0.0018873172142007191,
+        0.002824503955926216,
+        0.0029884322767181775,
+        0.004206590148807058,
+        0.05013572389069481,
+        0.07798971470554902,
+        0.2550009878311937,
+        0.40171144241428847,
+        1.3508389897161737,
+        1.9032047104233631,
+        2.1527315991841673,
+        3.0387945721432326
+      ],
+      "object_hessian_min": 0.0018873172142007191,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 9.318881274682916e-06,
+          "minus": -9.130145027749781e-06,
+          "even": 9.436812346656775e-08
+        },
+        {
+          "eps": 0.001,
+          "plus": 9.234002403511743e-07,
+          "minus": -9.215129227017893e-07,
+          "even": 9.436588246924948e-10
+        },
+        {
+          "eps": 0.0001,
+          "plus": 9.225510000723802e-08,
+          "minus": -9.22362268299115e-08,
+          "even": 9.436588663258583e-12
+        }
+      ],
+      "validation_object_r2": -0.5919133676450637,
+      "validation_arm_r2": 0.9962226442049851,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": 0.014996952240323462,
+      "gradient_norm": 0.010432033163168892,
+      "encoder_gradient_norm": 0.009072351875111942,
+      "predictor_gradient_norm": 0.005149732747590734,
+      "object_eigenvalues": [
+        0.003072806579856259,
+        0.0055396455339639826,
+        0.006039931429205566,
+        0.008721427552334316,
+        1.0597241187526072,
+        1.9981362887054084,
+        2.5491047303526098,
+        6.785138363405213,
+        8.22068876970207,
+        10.448692782800217,
+        15.269133131484132,
+        23.95392594944893
+      ],
+      "object_hessian_min": 0.003072806579856259,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -1.8832542837861344e-07,
+          "minus": 4.956079721792073e-07,
+          "even": 1.5364127190029692e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -3.2659357331391026e-08,
+          "minus": 3.573216413726987e-08,
+          "even": 1.5364034029394236e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -3.4042111161231015e-09,
+          "minus": 3.434939215007926e-09,
+          "even": 1.536404944241232e-11
+        }
+      ],
+      "validation_object_r2": 0.4149996105542763,
+      "validation_arm_r2": 0.9280358008670884,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 202,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1014,
+      "iterations": 1000
+    },
+    "seconds": 5.941716538742185,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 22,
+    "k": 4,
+    "objective": "h1_joint",
+    "constrained": {
+      "loss": -0.003546356633215564,
+      "gradient_norm": 0.019895881332027677,
+      "encoder_gradient_norm": 0.019638482300201803,
+      "predictor_gradient_norm": 0.0031900010850762755,
+      "object_eigenvalues": [
+        -0.9535591608660619,
+        -0.8122147388254863,
+        -0.057018840279600025,
+        -0.012941173598537331,
+        0.003586645080313251,
+        0.004887582286169006,
+        0.041069090552348336,
+        0.134408894095538
+      ],
+      "object_hessian_min": -0.9535591608660619,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -5.7443564802910074e-05,
+          "minus": -3.7683814001855664e-05,
+          "even": -4.756368940238287e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -1.4642748389082083e-06,
+          "minus": 5.107385649127938e-07,
+          "even": -4.7676813699770726e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": -1.0351798456625927e-07,
+          "minus": 9.398239467217628e-08,
+          "even": -4.767794947041493e-09
+        }
+      ],
+      "validation_object_r2": -0.15716052271626368,
+      "validation_arm_r2": 0.9965340937036229,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.13262565053503667,
+      "gradient_norm": 0.001131560209634614,
+      "encoder_gradient_norm": 0.0004352958224870341,
+      "predictor_gradient_norm": 0.00104448363077344,
+      "object_eigenvalues": [
+        0.006181546462600947,
+        0.053793813154288855,
+        0.057046466894345824,
+        0.07594354283128048,
+        0.08862753095938683,
+        0.10113226080326915,
+        0.1687586713551086,
+        0.3235031934063217
+      ],
+      "object_hessian_min": 0.006181546462600947,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 4.4180508101954175e-07,
+          "minus": 1.7660054030255168e-07,
+          "even": 3.092028106610467e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 1.6350307302515077e-08,
+          "minus": -1.0168735797844164e-08,
+          "even": 3.0907857523354565e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 1.3568592638346644e-09,
+          "minus": -1.2950436556469214e-09,
+          "even": 3.0907804093871505e-11
+        }
+      ],
+      "validation_object_r2": 0.993864177396808,
+      "validation_arm_r2": 0.9962780690513594,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 206,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1012,
+      "iterations": 1000
+    },
+    "seconds": 5.309425927698612,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 22,
+    "k": 4,
+    "objective": "mh_joint",
+    "constrained": {
+      "loss": 0.013094580593894303,
+      "gradient_norm": 0.0215938514281475,
+      "encoder_gradient_norm": 0.021449294034165838,
+      "predictor_gradient_norm": 0.002494434793055489,
+      "object_eigenvalues": [
+        -0.907045983334597,
+        -0.7528475498779358,
+        -0.04168345504937665,
+        -0.008809754329788304,
+        -0.0010648363075505074,
+        0.0008582687350797224,
+        0.05087298267711393,
+        0.1765947788988711
+      ],
+      "object_hessian_min": -0.907045983334597,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -5.421885974358359e-05,
+          "minus": -3.6261552750528614e-05,
+          "even": -4.52402062470561e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -1.3499244534871668e-06,
+          "minus": 4.429009220000002e-07,
+          "even": -4.535117657435833e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": -9.417504508862917e-08,
+          "minus": 8.510458807120536e-08,
+          "even": -4.535228508711908e-09
+        }
+      ],
+      "validation_object_r2": -0.15716052302671357,
+      "validation_arm_r2": 0.9965340936948592,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.11515833900181804,
+      "gradient_norm": 0.0015043931934824166,
+      "encoder_gradient_norm": 0.0005284057829389768,
+      "predictor_gradient_norm": 0.001408540453502444,
+      "object_eigenvalues": [
+        0.008393961661742132,
+        0.05022337212029143,
+        0.05259724534453272,
+        0.07959607555566739,
+        0.08539559658261787,
+        0.10220821897996699,
+        0.17115650687802286,
+        0.3124702823133661
+      ],
+      "object_hessian_min": 0.008393961661742132,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 8.753179447928972e-08,
+          "minus": 7.52090407202255e-07,
+          "even": 4.1981110084077233e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -2.9006904517236975e-08,
+          "minus": 3.740088876102998e-08,
+          "even": 4.196992121896503e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -3.2783958048288042e-09,
+          "minus": 3.3623354100953406e-09,
+          "even": 4.1969802633268216e-11
+        }
+      ],
+      "validation_object_r2": 0.993915779765489,
+      "validation_arm_r2": 0.9961064769318071,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 204,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1011,
+      "iterations": 1000
+    },
+    "seconds": 6.997784426435828,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 22,
+    "k": 4,
+    "objective": "peira_only",
+    "constrained": {
+      "loss": -0.578449874921277,
+      "gradient_norm": 0.11277488377584022,
+      "encoder_gradient_norm": 0.11277488377584022,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        -14.656584298699608,
+        -14.656584298699594,
+        -12.768681054595044,
+        -12.768681054595032,
+        -0.4668498823326519,
+        -0.3740165306956763,
+        -0.35108730723868337,
+        -0.2701486447232378
+      ],
+      "object_hessian_min": -14.656584298699608,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -0.0007317074049079109,
+          "minus": -0.0007317074049076888,
+          "even": -0.0007317074049077998
+        },
+        {
+          "eps": 0.001,
+          "plus": -7.328179799981349e-06,
+          "minus": -7.328179799981349e-06,
+          "even": -7.328179799981349e-06
+        },
+        {
+          "eps": 0.0001,
+          "plus": -7.328291073971371e-08,
+          "minus": -7.32829101846022e-08,
+          "even": -7.328291046215796e-08
+        }
+      ],
+      "validation_object_r2": -0.15716052706225692,
+      "validation_arm_r2": 0.9965340933677282,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -1.3760007594201253,
+      "gradient_norm": 1.0056248154625071e-07,
+      "encoder_gradient_norm": 1.0056248154625071e-07,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        0.0006032600749131126,
+        0.22220081112504098,
+        0.2273502192844579,
+        0.2585566675119875,
+        0.26456500860771226,
+        0.48954903894797863,
+        0.5289967078343231,
+        0.5682524060828649
+      ],
+      "object_hessian_min": 0.0006032600749131126,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 3.0698714237331615e-08,
+          "minus": 3.069874332517486e-08,
+          "even": 3.069872878125324e-08
+        },
+        {
+          "eps": 0.001,
+          "plus": 3.0169466924689914e-10,
+          "minus": 3.0167246478640664e-10,
+          "even": 3.016835670166529e-10
+        },
+        {
+          "eps": 0.0001,
+          "plus": 3.0175861809311755e-12,
+          "minus": 3.015143690277e-12,
+          "even": 3.016364935604088e-12
+        }
+      ],
+      "validation_object_r2": 0.9936549695320014,
+      "validation_arm_r2": 0.9828585278798017,
+      "stationary": true,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 8,
+      "iterations": 7
+    },
+    "full_termination": {
+      "evaluations": 401,
+      "iterations": 248
+    },
+    "seconds": 1.2740113232284784,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 22,
+    "k": 4,
+    "objective": "svreg",
+    "constrained": {
+      "loss": 0.02351760893803926,
+      "gradient_norm": 0.02706063568019493,
+      "encoder_gradient_norm": 0.026990754998673983,
+      "predictor_gradient_norm": 0.0019434886204437469,
+      "object_eigenvalues": [
+        0.0030414129171111707,
+        0.003937393367776346,
+        0.00434618455244578,
+        0.005558385770200086,
+        0.8969753301032569,
+        1.0179615200791756,
+        1.933416739319771,
+        2.2302334124085568
+      ],
+      "object_hessian_min": 0.0030414129171111707,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 6.942375062601869e-06,
+          "minus": -6.638225229622929e-06,
+          "even": 1.520749164894697e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 6.805684197030981e-07,
+          "minus": -6.775270059225513e-07,
+          "even": 1.5207068902733933e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 6.79199960509913e-08,
+          "minus": -6.788958191103478e-08,
+          "even": 1.520706997826249e-11
+        }
+      ],
+      "validation_object_r2": -0.1571605179320913,
+      "validation_arm_r2": 0.9965340937810628,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": 0.0199122349829345,
+      "gradient_norm": 0.004261859268826144,
+      "encoder_gradient_norm": 0.003384762328496065,
+      "predictor_gradient_norm": 0.002589754507066879,
+      "object_eigenvalues": [
+        0.004712157711545176,
+        0.009423317753797593,
+        0.010923692086325845,
+        0.02054454582230982,
+        3.819691776781123,
+        4.1939037101913605,
+        51.59621838081103,
+        53.56756285973192
+      ],
+      "object_hessian_min": 0.004712157711545176,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 7.42516157808959e-07,
+          "minus": -2.7129277152190823e-07,
+          "even": 2.3561169314352537e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 5.30524467134974e-08,
+          "minus": -4.834028827227499e-08,
+          "even": 2.356079220611207e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 5.0932034527384484e-09,
+          "minus": -5.046081889142906e-09,
+          "even": 2.3560781797771213e-11
+        }
+      ],
+      "validation_object_r2": 0.1792266652194538,
+      "validation_arm_r2": 0.9680344186834482,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 202,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1024,
+      "iterations": 1000
+    },
+    "seconds": 5.739812836050987,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 22,
+    "k": 6,
+    "objective": "h1_joint",
+    "constrained": {
+      "loss": -0.0031006135031095144,
+      "gradient_norm": 0.028652062847033127,
+      "encoder_gradient_norm": 0.02864806860738412,
+      "predictor_gradient_norm": 0.00047840407288035934,
+      "object_eigenvalues": [
+        -1.2571787448065581,
+        -1.2259619208250667,
+        -1.095292978573242,
+        -1.0675506906430905,
+        -0.0007707879933510668,
+        0.0005486094084637227,
+        0.0008943804850726008,
+        0.005896086021307949,
+        1.541498873396673,
+        1.8882027848329912,
+        8.585603067295137,
+        10.086291650553841
+      ],
+      "object_hessian_min": -1.2571787448065581,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -6.333658659116864e-05,
+          "minus": -6.215575065093848e-05,
+          "even": -6.274616862105356e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -6.87656050012142e-07,
+          "minus": -5.69500071011253e-07,
+          "even": -6.285780605116975e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": -1.2193747463140614e-08,
+          "minus": -3.7803897512400653e-10,
+          "even": -6.28589321913231e-09
+        }
+      ],
+      "validation_object_r2": -0.1571605184668292,
+      "validation_arm_r2": 0.996534092991308,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.1155182955059727,
+      "gradient_norm": 0.0010093023482842351,
+      "encoder_gradient_norm": 0.0006898040141065748,
+      "predictor_gradient_norm": 0.0007367914578593646,
+      "object_eigenvalues": [
+        0.002605806316600971,
+        0.028194773394241687,
+        0.032591088325922606,
+        0.0340459977315314,
+        0.038032058819688214,
+        0.056577395311503784,
+        0.07710939451194238,
+        0.11914015658196625,
+        9.067992395607881,
+        10.194825975591547,
+        13.992429423289003,
+        15.980143546928602
+      ],
+      "object_hessian_min": 0.002605806316600971,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 1.8612913009474763e-07,
+          "minus": 7.454438002985064e-08,
+          "even": 1.3033675506229914e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 6.885234715703348e-09,
+          "minus": -4.279419485442304e-09,
+          "even": 1.3029076151305219e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 5.712642303645765e-10,
+          "minus": -5.45207157198746e-10,
+          "even": 1.3028536582915251e-11
+        }
+      ],
+      "validation_object_r2": 0.9938122222723658,
+      "validation_arm_r2": 0.9962543234614232,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 205,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1040,
+      "iterations": 1000
+    },
+    "seconds": 5.578016282990575,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 22,
+    "k": 6,
+    "objective": "mh_joint",
+    "constrained": {
+      "loss": 0.01358861908762295,
+      "gradient_norm": 0.029037875252606718,
+      "encoder_gradient_norm": 0.029034548297905173,
+      "predictor_gradient_norm": 0.00043955013657298434,
+      "object_eigenvalues": [
+        -1.3174443391695445,
+        -1.2354928128888805,
+        -1.143990149074801,
+        -1.069458501275012,
+        -0.006059382214406308,
+        -0.003331259920258868,
+        -0.0026689562864171353,
+        0.002575334507549012,
+        1.8640674072876677,
+        2.2752642170467055,
+        7.789616819452296,
+        9.123125222010156
+      ],
+      "object_hessian_min": -1.3174443391695445,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -6.633462222458905e-05,
+          "minus": -6.518645766515757e-05,
+          "even": -6.576053994487331e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -7.161455444874842e-07,
+          "minus": -6.012764262632031e-07,
+          "even": -6.587109853753437e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": -1.233070282685711e-08,
+          "minus": -8.437384957371563e-10,
+          "even": -6.587220661297133e-09
+        }
+      ],
+      "validation_object_r2": -0.15716051846539247,
+      "validation_arm_r2": 0.996534092990071,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.0979476657980198,
+      "gradient_norm": 0.0049179079099185554,
+      "encoder_gradient_norm": 0.004595909892715245,
+      "predictor_gradient_norm": 0.0017502658279477544,
+      "object_eigenvalues": [
+        0.002196892517966787,
+        0.02501909468690957,
+        0.03163388176489798,
+        0.04032259350663324,
+        0.04438569173876582,
+        0.06075912934153551,
+        0.0743385083453006,
+        0.12845273211064778,
+        10.851528654332116,
+        12.701981884911921,
+        13.9157286713582,
+        15.659119927654704
+      ],
+      "object_hessian_min": 0.002196892517966787,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -1.0026038017862948e-07,
+          "minus": 3.200454671281605e-07,
+          "even": 1.0989254347476551e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -1.9918854815559328e-08,
+          "minus": 2.2115757045138018e-08,
+          "even": 1.098451114789345e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -2.090748019156763e-09,
+          "minus": 2.112717154001409e-09,
+          "even": 1.098456742232301e-11
+        }
+      ],
+      "validation_object_r2": 0.9938298545345476,
+      "validation_arm_r2": 0.9961848661998052,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 203,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1033,
+      "iterations": 1000
+    },
+    "seconds": 7.453997753560543,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 22,
+    "k": 6,
+    "objective": "peira_only",
+    "constrained": {
+      "loss": -0.5784498749212766,
+      "gradient_norm": 0.11277488854079695,
+      "encoder_gradient_norm": 0.11277488854079695,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        -14.656584300830627,
+        -14.656584300830623,
+        -14.656584300830616,
+        -14.656584300830605,
+        -12.768681057252355,
+        -12.768681057252339,
+        -12.768681057252337,
+        -12.768681057252328,
+        -0.4668499362424547,
+        -0.374016563620299,
+        -0.3510873420532118,
+        -0.27014866660561965
+      ],
+      "object_hessian_min": -14.656584300830627,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -0.0007317074050137151,
+          "minus": -0.0007317074050138261,
+          "even": -0.0007317074050137706
+        },
+        {
+          "eps": 0.001,
+          "plus": -7.328179800758505e-06,
+          "minus": -7.328179801646684e-06,
+          "even": -7.3281798012025945e-06
+        },
+        {
+          "eps": 0.0001,
+          "plus": -7.328290974051299e-08,
+          "minus": -7.32829099625576e-08,
+          "even": -7.32829098515353e-08
+        }
+      ],
+      "validation_object_r2": -0.1571605205334401,
+      "validation_arm_r2": 0.9965340929098228,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -1.4470332137374755,
+      "gradient_norm": 7.719088193814188e-07,
+      "encoder_gradient_norm": 7.719088193814189e-07,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        0.0005206728272081555,
+        0.13320634903446255,
+        0.13771967598814608,
+        0.1547891607597098,
+        0.16005462686837332,
+        0.22216001484951114,
+        0.22730422557794588,
+        0.2585261433990767,
+        0.26453077786269896,
+        0.48950466039531204,
+        0.5289563408077199,
+        0.5682127886944418
+      ],
+      "object_hessian_min": 0.0005206728272081555,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 2.6619565884899998e-08,
+          "minus": 2.6519904494648472e-08,
+          "even": 2.6569735189774235e-08
+        },
+        {
+          "eps": 0.001,
+          "plus": 2.6537039232721327e-10,
+          "minus": 2.5540947135027636e-10,
+          "even": 2.603899318387448e-10
+        },
+        {
+          "eps": 0.0001,
+          "plus": 3.1012969969879123e-12,
+          "minus": 2.104982854689297e-12,
+          "even": 2.6031399258386045e-12
+        }
+      ],
+      "validation_object_r2": 0.9937847855057218,
+      "validation_arm_r2": 0.9859397733144057,
+      "stationary": true,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 8,
+      "iterations": 8
+    },
+    "full_termination": {
+      "evaluations": 1316,
+      "iterations": 1000
+    },
+    "seconds": 4.316859222948551,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 22,
+    "k": 6,
+    "objective": "svreg",
+    "constrained": {
+      "loss": 0.024438045831311588,
+      "gradient_norm": 0.0845529458087285,
+      "encoder_gradient_norm": 0.08407435733556938,
+      "predictor_gradient_norm": 0.00898348949711475,
+      "object_eigenvalues": [
+        0.001537713048526352,
+        0.001684651674965388,
+        0.002043017991044188,
+        0.0034342498124127893,
+        0.10310481097361042,
+        0.12109864493246693,
+        0.1503241182710406,
+        0.17677527601556578,
+        9.118986418350222,
+        10.567704827333374,
+        25.805081172796292,
+        29.74583656943209
+      ],
+      "object_hessian_min": 0.001537713048526352,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -3.6496954692669115e-06,
+          "minus": 3.8034703836453687e-06,
+          "even": 7.688745718922863e-08
+        },
+        {
+          "eps": 0.001,
+          "plus": -3.718951514276869e-07,
+          "minus": 3.734328648322127e-07,
+          "even": 7.688567022628989e-10
+        },
+        {
+          "eps": 0.0001,
+          "plus": -3.725871796506075e-08,
+          "minus": 3.727409508824664e-08,
+          "even": 7.68856159294451e-12
+        }
+      ],
+      "validation_object_r2": -0.15716051429660371,
+      "validation_arm_r2": 0.9965340930480056,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": 0.016436562218589225,
+      "gradient_norm": 0.008808819189298331,
+      "encoder_gradient_norm": 0.0061244522216633394,
+      "predictor_gradient_norm": 0.006331380615182877,
+      "object_eigenvalues": [
+        0.0022684870233429483,
+        0.00265349262377347,
+        0.0036118223928641624,
+        0.008130533547604443,
+        0.01163621752469629,
+        0.03689077512681795,
+        0.5564483063491159,
+        1.0117346041756399,
+        8.984994416960385,
+        10.026200236556972,
+        30.055626061332106,
+        32.48752286778694
+      ],
+      "object_hessian_min": 0.0022684870233429483,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 5.06327465649159e-07,
+          "minus": -2.7946439338372153e-07,
+          "even": 1.1343153613271872e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 4.0428239866940885e-08,
+          "minus": -3.8159751390015595e-08,
+          "even": 1.134244238462645e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 3.940746409747398e-09,
+          "minus": -3.918061524527117e-09,
+          "even": 1.1342442610140502e-11
+        }
+      ],
+      "validation_object_r2": 0.5059612455460447,
+      "validation_arm_r2": 0.9924566022851382,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 204,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1020,
+      "iterations": 1000
+    },
+    "seconds": 6.055302125401795,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 23,
+    "k": 4,
+    "objective": "h1_joint",
+    "constrained": {
+      "loss": 0.003979812566334812,
+      "gradient_norm": 0.027785292646811503,
+      "encoder_gradient_norm": 0.02767102406357849,
+      "predictor_gradient_norm": 0.002517322931571873,
+      "object_eigenvalues": [
+        -0.0142715471321944,
+        0.0018654790525310134,
+        0.005010887278245128,
+        0.010308844098732884,
+        0.057164791809861566,
+        0.2333453312903789,
+        4.968472413065767,
+        5.6869389773764105
+      ],
+      "object_hessian_min": -0.0142715471321944,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 7.2316727875651465e-06,
+          "minus": -8.646105295849471e-06,
+          "even": -7.072162541421623e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 7.88056725570252e-07,
+          "minus": -8.023270004903216e-07,
+          "even": -7.135137460034802e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 7.944913239105178e-08,
+          "minus": -7.95918480775426e-08,
+          "even": -7.135784324541206e-11
+        }
+      ],
+      "validation_object_r2": -0.1708087569121215,
+      "validation_arm_r2": 0.9958897118639096,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.1282629594799305,
+      "gradient_norm": 0.002564576585250342,
+      "encoder_gradient_norm": 0.0008369555897420484,
+      "predictor_gradient_norm": 0.0024241613812644247,
+      "object_eigenvalues": [
+        0.006924411690243568,
+        0.04442995034708151,
+        0.05283928090921612,
+        0.0678684896043976,
+        0.07793183419797194,
+        0.08610235401434833,
+        0.09934451802661073,
+        0.1945161557212326
+      ],
+      "object_hessian_min": 0.006924411690243568,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 1.1070613202268653e-06,
+          "minus": -4.144969190100767e-07,
+          "even": 3.462822006083943e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 7.953236302871147e-08,
+          "minus": -7.260793893903994e-08,
+          "even": 3.4622120448357663e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 7.641629495847013e-09,
+          "minus": -7.572385191112474e-09,
+          "even": 3.462215236726962e-11
+        }
+      ],
+      "validation_object_r2": 0.994717261574319,
+      "validation_arm_r2": 0.9954304485906424,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 204,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1025,
+      "iterations": 1000
+    },
+    "seconds": 5.319958954118192,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 23,
+    "k": 4,
+    "objective": "mh_joint",
+    "constrained": {
+      "loss": 0.021652426953365656,
+      "gradient_norm": 0.026122575439092792,
+      "encoder_gradient_norm": 0.026005528318860674,
+      "predictor_gradient_norm": 0.002470110205644585,
+      "object_eigenvalues": [
+        -0.004139360554251843,
+        -0.00046503436938749837,
+        0.0020331451374920886,
+        0.009906979575311243,
+        0.244357158024744,
+        0.4671981234411197,
+        4.23317846304276,
+        4.835625875888739
+      ],
+      "object_hessian_min": -0.004139360554251843,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 2.190564181825394e-06,
+          "minus": -2.6043386986036865e-06,
+          "even": -2.0688725838914623e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 2.3778427610254838e-07,
+          "minus": -2.4192362103533926e-07,
+          "even": -2.0696724663954447e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 2.3964806826481944e-08,
+          "minus": -2.400620067663506e-08,
+          "even": -2.0696925076557626e-11
+        }
+      ],
+      "validation_object_r2": -0.17080875802281614,
+      "validation_arm_r2": 0.9958897118293113,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.06458481884975864,
+      "gradient_norm": 0.0029199780614430526,
+      "encoder_gradient_norm": 0.002088903131796761,
+      "predictor_gradient_norm": 0.0020402832120268036,
+      "object_eigenvalues": [
+        0.008517304581236621,
+        0.045196358895053974,
+        0.06465616530284055,
+        0.08268306699438832,
+        0.12264845922549261,
+        0.13102197905366209,
+        27.02981347403196,
+        28.73605784240035
+      ],
+      "object_hessian_min": 0.008517304581236621,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -1.4007290599638011e-07,
+          "minus": 9.918482140047757e-07,
+          "even": 4.258876540041978e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -5.2365664110487486e-08,
+          "minus": 6.088297363482376e-08,
+          "even": 4.258654762168135e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -5.619873649775897e-09,
+          "minus": 5.705046740578368e-09,
+          "even": 4.25865454012353e-11
+        }
+      ],
+      "validation_object_r2": 0.9929682082859098,
+      "validation_arm_r2": 0.5110715570001088,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 202,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1024,
+      "iterations": 1000
+    },
+    "seconds": 7.04452757537365,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 23,
+    "k": 4,
+    "objective": "peira_only",
+    "constrained": {
+      "loss": -0.571276471987062,
+      "gradient_norm": 0.11931574502143852,
+      "encoder_gradient_norm": 0.11931574502143852,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        -12.148845044048603,
+        -12.148845044048581,
+        -9.736298113040398,
+        -9.736298113040373,
+        -0.44391365174379427,
+        -0.3354634402122935,
+        -0.23897863011373827,
+        -0.033991318876809756
+      ],
+      "object_hessian_min": -12.148845044048603,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -0.0006066707985981079,
+          "minus": -0.000606670798598441,
+          "even": -0.0006066707985982744
+        },
+        {
+          "eps": 0.001,
+          "plus": -6.0743452807709986e-06,
+          "minus": -6.074345280326909e-06,
+          "even": -6.074345280548954e-06
+        },
+        {
+          "eps": 0.0001,
+          "plus": -6.074421743385017e-08,
+          "minus": -6.074421687873865e-08,
+          "even": -6.074421715629441e-08
+        }
+      ],
+      "validation_object_r2": -0.17080877287343388,
+      "validation_arm_r2": 0.9958897114277399,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -1.3538693757406646,
+      "gradient_norm": 3.7878693227197976e-08,
+      "encoder_gradient_norm": 3.7878693227197976e-08,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        0.0008263696872242903,
+        0.19284930190402455,
+        0.19905017569656935,
+        0.21428433176080364,
+        0.22116049446812022,
+        0.42965350355174764,
+        0.45393562966239914,
+        0.47829253752958284
+      ],
+      "object_hessian_min": 0.0008263696872242903,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 4.172507339639253e-08,
+          "minus": 4.1703933639780644e-08,
+          "even": 4.171450351808659e-08
+        },
+        {
+          "eps": 0.001,
+          "plus": 4.142863829770249e-10,
+          "minus": 4.1216297042012684e-10,
+          "even": 4.132246766985759e-10
+        },
+        {
+          "eps": 0.0001,
+          "plus": 4.2377212849942225e-12,
+          "minus": 4.025668687290818e-12,
+          "even": 4.13169498614252e-12
+        }
+      ],
+      "validation_object_r2": 0.9944378363654643,
+      "validation_arm_r2": 0.9817382185375654,
+      "stationary": true,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 12,
+      "iterations": 12
+    },
+    "full_termination": {
+      "evaluations": 381,
+      "iterations": 269
+    },
+    "seconds": 1.2220673048868775,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 23,
+    "k": 4,
+    "objective": "svreg",
+    "constrained": {
+      "loss": 0.025851287100486786,
+      "gradient_norm": 0.03518513117019581,
+      "encoder_gradient_norm": 0.034367717881180135,
+      "predictor_gradient_norm": 0.00754012089448812,
+      "object_eigenvalues": [
+        0.003617592742076273,
+        0.004749233583755824,
+        0.005925635360849546,
+        0.008158813453452226,
+        0.3822789026201007,
+        0.42005671494634417,
+        8.330730050430745,
+        9.369847698640296
+      ],
+      "object_hessian_min": 0.003617592742076273,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 7.91621683898791e-08,
+          "minus": 2.825774762897637e-07,
+          "even": 1.808698223398214e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -8.363524608978601e-09,
+          "minus": 1.1981117698650623e-08,
+          "even": 1.808796544836011e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -9.991445448775949e-10,
+          "minus": 1.0353204960011908e-09,
+          "even": 1.8087975561797975e-11
+        }
+      ],
+      "validation_object_r2": -0.1708087747651088,
+      "validation_arm_r2": 0.9958897112808824,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": 0.0209040614020583,
+      "gradient_norm": 0.00806389327065958,
+      "encoder_gradient_norm": 0.0044093755751616216,
+      "predictor_gradient_norm": 0.006751576239498225,
+      "object_eigenvalues": [
+        0.006458213411268359,
+        0.009076182998312816,
+        0.01132703998379003,
+        0.013195812609677279,
+        1.663899156022096,
+        1.7482863045834658,
+        25.947754703635045,
+        32.194658510037996
+      ],
+      "object_hessian_min": 0.006458213411268359,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 1.4654174945241683e-06,
+          "minus": -8.19598229763463e-07,
+          "even": 3.2290963238035264e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 1.1748529021859966e-07,
+          "minus": -1.11027077046022e-07,
+          "even": 3.2291065862888324e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 1.145791479403857e-08,
+          "minus": -1.1393332707831938e-08,
+          "even": 3.229104310331632e-11
+        }
+      ],
+      "validation_object_r2": 0.09608859857863183,
+      "validation_arm_r2": 0.9436987193170685,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 203,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1033,
+      "iterations": 1000
+    },
+    "seconds": 5.916375149972737,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 23,
+    "k": 6,
+    "objective": "h1_joint",
+    "constrained": {
+      "loss": 0.02131209673764027,
+      "gradient_norm": 0.12089314651239216,
+      "encoder_gradient_norm": 0.0708169666373172,
+      "predictor_gradient_norm": 0.09798015161223124,
+      "object_eigenvalues": [
+        -0.9749278243153511,
+        -0.9296545096737227,
+        -0.7525785796852291,
+        -0.709163061097391,
+        0.0038631804392447295,
+        0.0042249565748601935,
+        0.006411006703956219,
+        0.013133978449956545,
+        2.170019168611331,
+        2.5361233953197098,
+        9.797040228504825,
+        11.137590277644474
+      ],
+      "object_hessian_min": -0.9749278243153511,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -5.365670447980003e-05,
+          "minus": -4.368077144998456e-05,
+          "even": -4.8668737964892295e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -9.863240316675126e-07,
+          "minus": 1.141175845487119e-08,
+          "even": -4.874561366063207e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": -5.4761499501676525e-08,
+          "minus": 4.501222410427386e-08,
+          "even": -4.874637698701334e-09
+        }
+      ],
+      "validation_object_r2": -0.17080876824492341,
+      "validation_arm_r2": 0.9958897121038106,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.11351250756577867,
+      "gradient_norm": 0.002192826710019873,
+      "encoder_gradient_norm": 0.0017882522737683723,
+      "predictor_gradient_norm": 0.0012691110217545295,
+      "object_eigenvalues": [
+        0.003295712780163198,
+        0.018779406559402637,
+        0.021344523221458207,
+        0.03249866218434704,
+        0.03993433228561934,
+        0.0441580911576264,
+        0.0710199681010261,
+        0.10669875115324402,
+        3.253875264328009,
+        3.693407293853505,
+        13.6933116703797,
+        15.403133523121996
+      ],
+      "object_hessian_min": 0.003295712780163198,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 5.4419676417949425e-08,
+          "minus": 2.7537789563936155e-07,
+          "even": 1.6489878602865549e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -9.414457421974554e-09,
+          "minus": 1.2710176203190038e-08,
+          "even": 1.6478593906077421e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -1.0897594771019925e-09,
+          "minus": 1.1227166002436562e-09,
+          "even": 1.647856157083183e-11
+        }
+      ],
+      "validation_object_r2": 0.9946594913759608,
+      "validation_arm_r2": 0.9954138251846505,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 203,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1022,
+      "iterations": 1000
+    },
+    "seconds": 5.50441818870604,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 23,
+    "k": 6,
+    "objective": "mh_joint",
+    "constrained": {
+      "loss": 0.039548530695055324,
+      "gradient_norm": 0.05111840802838362,
+      "encoder_gradient_norm": 0.03708884075009626,
+      "predictor_gradient_norm": 0.03517825366857078,
+      "object_eigenvalues": [
+        -0.9657113859587665,
+        -0.9099104575379076,
+        -0.7161212496297321,
+        -0.6626879862566605,
+        -0.0010025529423035285,
+        0.0006516828354395551,
+        0.0028632332662494138,
+        0.011990277471442278,
+        1.762152903825756,
+        2.1256950064291376,
+        8.972253156629037,
+        10.221993124106833
+      ],
+      "object_hessian_min": -0.9657113859587665,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -4.5248134776181004e-05,
+          "minus": -5.1169507137883985e-05,
+          "even": -4.8208820957032494e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -1.8700780526903493e-07,
+          "minus": -7.786882118346328e-07,
+          "even": -4.828480085518339e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": 2.4755235597528902e-08,
+          "minus": -3.441234831119688e-08,
+          "even": -4.828556356833991e-09
+        }
+      ],
+      "validation_object_r2": -0.17080876944731582,
+      "validation_arm_r2": 0.9958897120810728,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.09382224034789062,
+      "gradient_norm": 0.0017094825552978635,
+      "encoder_gradient_norm": 0.0013513721656190413,
+      "predictor_gradient_norm": 0.0010469593482355538,
+      "object_eigenvalues": [
+        0.0030253105896005227,
+        0.018562794063545617,
+        0.021186160736625374,
+        0.03254323534212398,
+        0.039121351240551494,
+        0.044264149917359094,
+        0.06998705237285996,
+        0.10463540743236334,
+        4.289297386960653,
+        4.829417137096629,
+        18.456724531710787,
+        20.952299397291974
+      ],
+      "object_hessian_min": 0.0030253105896005227,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 2.106572094123793e-07,
+          "minus": 9.19338850741136e-08,
+          "even": 1.5129554724324645e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 7.45347523978257e-09,
+          "minus": -4.428158603686505e-09,
+          "even": 1.5126583180480324e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 6.092127080581378e-10,
+          "minus": -5.789597412597658e-10,
+          "even": 1.5126483399185986e-11
+        }
+      ],
+      "validation_object_r2": 0.9947038990853352,
+      "validation_arm_r2": 0.9953821874519483,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 204,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1028,
+      "iterations": 1000
+    },
+    "seconds": 7.346864097751677,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 23,
+    "k": 6,
+    "objective": "peira_only",
+    "constrained": {
+      "loss": -0.5712764719870622,
+      "gradient_norm": 0.11931574532511967,
+      "encoder_gradient_norm": 0.11931574532511967,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        -12.148845043698087,
+        -12.148845043698074,
+        -12.148845043698074,
+        -12.14884504369807,
+        -9.73629811369892,
+        -9.73629811369891,
+        -9.736298113698904,
+        -9.7362981136989,
+        -0.44391364484800777,
+        -0.3354634353010983,
+        -0.23897863046703324,
+        -0.033991319821681215
+      ],
+      "object_hessian_min": -12.148845043698087,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -0.0006066707985803443,
+          "minus": -0.0006066707985806774,
+          "even": -0.0006066707985805109
+        },
+        {
+          "eps": 0.001,
+          "plus": -6.074345280104865e-06,
+          "minus": -6.0743452796607755e-06,
+          "even": -6.07434527988282e-06
+        },
+        {
+          "eps": 0.0001,
+          "plus": -6.074421710078326e-08,
+          "minus": -6.074421687873865e-08,
+          "even": -6.074421698976096e-08
+        }
+      ],
+      "validation_object_r2": -0.17080878182731896,
+      "validation_arm_r2": 0.9958897116826915,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -1.427878825484389,
+      "gradient_norm": 1.4251838034972443e-06,
+      "encoder_gradient_norm": 1.425183803497244e-06,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        0.000794910879421618,
+        0.11739233137292074,
+        0.12301411563270107,
+        0.13046246657497837,
+        0.13670838488370843,
+        0.19284334671505707,
+        0.19902997926912383,
+        0.21427347232102428,
+        0.22113505200656053,
+        0.42964348264560515,
+        0.4539208980415089,
+        0.47827245976799576
+      ],
+      "object_hessian_min": 0.000794910879421618,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 4.0157793534945085e-08,
+          "minus": 4.0125551992176156e-08,
+          "even": 4.014167276356062e-08
+        },
+        {
+          "eps": 0.001,
+          "plus": 3.990996422231774e-10,
+          "minus": 3.9589065359280085e-10,
+          "even": 3.974951479079891e-10
+        },
+        {
+          "eps": 0.0001,
+          "plus": 4.135136677518858e-12,
+          "minus": 3.814504268007113e-12,
+          "even": 3.9748204727629854e-12
+        }
+      ],
+      "validation_object_r2": 0.9945033893836318,
+      "validation_arm_r2": 0.9835547093626531,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 12,
+      "iterations": 12
+    },
+    "full_termination": {
+      "evaluations": 1708,
+      "iterations": 1000
+    },
+    "seconds": 5.57705211546272,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 23,
+    "k": 6,
+    "objective": "svreg",
+    "constrained": {
+      "loss": 0.024684224152729833,
+      "gradient_norm": 0.05080113494589245,
+      "encoder_gradient_norm": 0.05056110828137625,
+      "predictor_gradient_norm": 0.0049325086061476784,
+      "object_eigenvalues": [
+        0.002371812551324489,
+        0.0025463938402127454,
+        0.0030527867478131058,
+        0.004497260927075509,
+        0.19773816190049953,
+        0.21582325999031265,
+        0.2795310578654931,
+        0.30409942089618425,
+        1.3312545443892434,
+        1.5203231546422729,
+        12.310158206923994,
+        13.934238341466115
+      ],
+      "object_hessian_min": 0.002371812551324489,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -2.725415791313135e-08,
+          "minus": 2.644401102709637e-07,
+          "even": 1.1859297617891618e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -1.3375412756533311e-08,
+          "minus": 1.574722576988541e-08,
+          "even": 1.1859065066760488e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -1.4442494769562053e-09,
+          "minus": 1.4679675947038007e-09,
+          "even": 1.1859058873797679e-11
+        }
+      ],
+      "validation_object_r2": -0.17080877761153768,
+      "validation_arm_r2": 0.9958897118562906,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": 0.01880642883268563,
+      "gradient_norm": 0.006626115288490283,
+      "encoder_gradient_norm": 0.0046538548242089734,
+      "predictor_gradient_norm": 0.0047166766999182305,
+      "object_eigenvalues": [
+        0.0033487756103474354,
+        0.004009475504758242,
+        0.006450446629554094,
+        0.006639687822735796,
+        1.376266547700116,
+        1.456576947128173,
+        2.4772228551994506,
+        2.80880569330762,
+        6.812947076371656,
+        7.550366605041275,
+        15.19703315853891,
+        18.458572630850522
+      ],
+      "object_hessian_min": 0.0033487756103474354,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -7.91378712561297e-07,
+          "minus": 1.1262565757716447e-06,
+          "even": 1.6743893160517387e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -9.421443451437805e-08,
+          "minus": 9.75632101461732e-08,
+          "even": 1.6743878158975711e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -9.572145426989254e-09,
+          "minus": 9.605633170817196e-09,
+          "even": 1.6743871913971198e-11
+        }
+      ],
+      "validation_object_r2": 0.23713686833393532,
+      "validation_arm_r2": 0.9520624199010724,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 202,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1037,
+      "iterations": 1000
+    },
+    "seconds": 6.073767147026956,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 24,
+    "k": 4,
+    "objective": "h1_joint",
+    "constrained": {
+      "loss": 0.014076131680524608,
+      "gradient_norm": 0.021923185091144975,
+      "encoder_gradient_norm": 0.021525819979407584,
+      "predictor_gradient_norm": 0.00415513161701752,
+      "object_eigenvalues": [
+        -0.29629928297526803,
+        -0.19077505988643528,
+        -0.0016543671302425734,
+        0.00256661875227975,
+        0.0028929537896334756,
+        0.004770135589011429,
+        0.21464405007759524,
+        0.37784419719960094
+      ],
+      "object_hessian_min": -0.29629928297526803,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -3.5122777061490085e-05,
+          "minus": 5.557089725015396e-06,
+          "even": -1.4782843668237344e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -2.1852772119079766e-06,
+          "minus": 1.8889937027158354e-06,
+          "even": -1.481417545960706e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": -2.0519778339694872e-07,
+          "minus": 2.0223478987974053e-07,
+          "even": -1.481496758604095e-09
+        }
+      ],
+      "validation_object_r2": -0.4529751630580301,
+      "validation_arm_r2": 0.99688380712798,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.12671250485821905,
+      "gradient_norm": 0.0022737523425515648,
+      "encoder_gradient_norm": 0.001140629171280497,
+      "predictor_gradient_norm": 0.00196695572112915,
+      "object_eigenvalues": [
+        0.010613819119391708,
+        0.024260842953453748,
+        0.03997594040443898,
+        0.04636513237114077,
+        0.07303411238766407,
+        0.08448736441007998,
+        0.1332300118701558,
+        0.15273951887577294
+      ],
+      "object_hessian_min": 0.010613819119391708,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 8.53712249837546e-07,
+          "minus": 2.0771336697866793e-07,
+          "even": 5.30712808408107e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 3.7656017803922026e-08,
+          "minus": -2.7042194372661754e-08,
+          "even": 5.306911715630136e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 3.2880289324577205e-09,
+          "minus": -3.181890639858409e-09,
+          "even": 5.3069146299655756e-11
+        }
+      ],
+      "validation_object_r2": 0.9919731497934694,
+      "validation_arm_r2": 0.996486576055905,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 205,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1010,
+      "iterations": 1000
+    },
+    "seconds": 5.335368522442877,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 24,
+    "k": 4,
+    "objective": "mh_joint",
+    "constrained": {
+      "loss": 0.03400706641148512,
+      "gradient_norm": 0.023810104166968903,
+      "encoder_gradient_norm": 0.023232043691967366,
+      "predictor_gradient_norm": 0.0052147105707248224,
+      "object_eigenvalues": [
+        -0.423589079934713,
+        -0.277466832099178,
+        -0.005092197636290219,
+        0.00026826395032256573,
+        0.0013953907845187892,
+        0.003155996486541464,
+        0.5114751487275535,
+        0.843764308110653
+      ],
+      "object_hessian_min": -0.423589079934713,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -4.172301443965826e-05,
+          "minus": -5.728805665475289e-07,
+          "even": -2.1147947503102893e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -2.271056383992831e-06,
+          "minus": 1.8474736103724076e-06,
+          "even": -2.117913868102117e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": -2.0804620320252765e-07,
+          "minus": 2.0381031299449015e-07,
+          "even": -2.117945104018748e-09
+        }
+      ],
+      "validation_object_r2": -0.45297516126586,
+      "validation_arm_r2": 0.9968838070527415,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.10568222842930046,
+      "gradient_norm": 0.0030581137443520677,
+      "encoder_gradient_norm": 0.0011290377560139015,
+      "predictor_gradient_norm": 0.002842064992024306,
+      "object_eigenvalues": [
+        0.008758023544853982,
+        0.023181434838220924,
+        0.03973319221027076,
+        0.047517762526735174,
+        0.07166532815749674,
+        0.10243935983401634,
+        0.13773499942513598,
+        0.17047682215208743
+      ],
+      "object_hessian_min": 0.008758023544853982,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 8.291505974311608e-07,
+          "minus": 4.6705596168372665e-08,
+          "even": 4.3792809679976674e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 4.351275052771886e-08,
+          "minus": -3.475472158676052e-08,
+          "even": 4.37901447047917e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 3.957175198632257e-09,
+          "minus": -3.869594991656733e-09,
+          "even": 4.379010348776191e-11
+        }
+      ],
+      "validation_object_r2": 0.9919751290860276,
+      "validation_arm_r2": 0.9964456637740721,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 203,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1012,
+      "iterations": 1000
+    },
+    "seconds": 7.044158508069813,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 24,
+    "k": 4,
+    "objective": "peira_only",
+    "constrained": {
+      "loss": -0.5382396856405324,
+      "gradient_norm": 0.11733701823632858,
+      "encoder_gradient_norm": 0.1173370182363286,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        -7.810332957095801,
+        -7.810332957095791,
+        -4.978053723677899,
+        -4.978053723677896,
+        -0.35294198942977795,
+        -0.22213243263877788,
+        -0.14933086664123466,
+        -0.10569787501698032
+      ],
+      "object_hessian_min": -7.810332957095801,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -0.00039019280419672064,
+          "minus": -0.00039019280419727576,
+          "even": -0.0003901928041969982
+        },
+        {
+          "eps": 0.001,
+          "plus": -3.905134068560301e-06,
+          "minus": -3.905134067450078e-06,
+          "even": -3.905134068005189e-06
+        },
+        {
+          "eps": 0.0001,
+          "plus": -3.905166157114337e-08,
+          "minus": -3.905166201523258e-08,
+          "even": -3.9051661793187975e-08
+        }
+      ],
+      "validation_object_r2": -0.45297511921487066,
+      "validation_arm_r2": 0.9968838070569872,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -1.3232158111816212,
+      "gradient_norm": 4.226233641217423e-08,
+      "encoder_gradient_norm": 4.226233641217424e-08,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        0.0005085310902036115,
+        0.08333009617979371,
+        0.08969395929160943,
+        0.13427947225101877,
+        0.1444967343529106,
+        0.19141396434701152,
+        0.2503385749976496,
+        0.3097051383303592
+      ],
+      "object_hessian_min": 0.0005085310902036115,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 2.553399114368915e-08,
+          "minus": 2.553651867742701e-08,
+          "even": 2.553525491055808e-08
+        },
+        {
+          "eps": 0.001,
+          "plus": 2.5415491933244994e-10,
+          "minus": 2.5439739204102807e-10,
+          "even": 2.54276155686739e-10
+        },
+        {
+          "eps": 0.0001,
+          "plus": 2.5304203177256568e-12,
+          "minus": 2.5548452242674102e-12,
+          "even": 2.5426327709965335e-12
+        }
+      ],
+      "validation_object_r2": 0.9917104966126717,
+      "validation_arm_r2": 0.985979429697372,
+      "stationary": true,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 8,
+      "iterations": 8
+    },
+    "full_termination": {
+      "evaluations": 507,
+      "iterations": 347
+    },
+    "seconds": 1.6058670226484537,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 24,
+    "k": 4,
+    "objective": "svreg",
+    "constrained": {
+      "loss": 0.034890410601276865,
+      "gradient_norm": 0.04208605690292978,
+      "encoder_gradient_norm": 0.04028702868422116,
+      "predictor_gradient_norm": 0.012173393340945842,
+      "object_eigenvalues": [
+        0.0015252276129926283,
+        0.0027825590674226174,
+        0.004094335492062638,
+        0.004730691071196247,
+        0.4203462967652519,
+        0.7056223900181625,
+        2.094973419689517,
+        3.4447191788526776
+      ],
+      "object_hessian_min": 0.0015252276129926283,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -1.3140777847774066e-05,
+          "minus": 1.329330425294678e-05,
+          "even": 7.626320258635744e-08
+        },
+        {
+          "eps": 0.001,
+          "plus": -1.3209584141596342e-06,
+          "minus": 1.3224836421313335e-06,
+          "even": 7.626139858496472e-10
+        },
+        {
+          "eps": 0.0001,
+          "plus": -1.3216449361308502e-07,
+          "minus": 1.321797458708751e-07,
+          "even": 7.626128895044104e-12
+        }
+      ],
+      "validation_object_r2": -0.45297517165214896,
+      "validation_arm_r2": 0.996883807994118,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": 0.029187012405581157,
+      "gradient_norm": 0.003660954106672638,
+      "encoder_gradient_norm": 0.0023721316262336656,
+      "predictor_gradient_norm": 0.002788472076063391,
+      "object_eigenvalues": [
+        0.004435577110800751,
+        0.005026238653671504,
+        0.00593523374818686,
+        0.007043063778523745,
+        5.735527894958516,
+        9.26715445473486,
+        14.758895430820038,
+        22.01603727081482
+      ],
+      "object_hessian_min": 0.004435577110800751,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 3.468808393060352e-07,
+          "minus": 9.667750249658935e-08,
+          "even": 2.2177917090131227e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 1.4748515148738095e-08,
+          "minus": -1.0312937968881553e-08,
+          "even": 2.2177885899282712e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 1.2752710970564962e-09,
+          "minus": -1.2309153071821122e-09,
+          "even": 2.2177894937192022e-11
+        }
+      ],
+      "validation_object_r2": -0.2769994233018846,
+      "validation_arm_r2": 0.943519244843849,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 205,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1035,
+      "iterations": 1000
+    },
+    "seconds": 5.9121923334896564,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 24,
+    "k": 6,
+    "objective": "h1_joint",
+    "constrained": {
+      "loss": 0.01824474775474683,
+      "gradient_norm": 0.024917766211736386,
+      "encoder_gradient_norm": 0.024811337119684834,
+      "predictor_gradient_norm": 0.0023005702154250997,
+      "object_eigenvalues": [
+        -0.779304052183433,
+        -0.6899384848788259,
+        -0.49286869730275107,
+        -0.4683530859401137,
+        -0.4386438837524248,
+        -0.29882264746006,
+        -0.0003557728084917826,
+        0.0018641567454300856,
+        0.0026291477044894304,
+        0.003545071370045814,
+        1.537499531201879,
+        2.4587526438387393
+      ],
+      "object_hessian_min": -0.779304052183433,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -3.849799932764339e-05,
+          "minus": -3.93662451352271e-05,
+          "even": -3.8932122231435246e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -3.463086931977666e-07,
+          "minus": -4.3298873876607136e-07,
+          "even": -3.8964871598191897e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": 4.374099554782518e-10,
+          "minus": -8.23045088679808e-09,
+          "even": -3.896520465659914e-09
+        }
+      ],
+      "validation_object_r2": -0.4529751734904136,
+      "validation_arm_r2": 0.9968838074465571,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.11371210067142912,
+      "gradient_norm": 0.003023895793559908,
+      "encoder_gradient_norm": 0.0021028349011762647,
+      "predictor_gradient_norm": 0.00217302350394659,
+      "object_eigenvalues": [
+        0.0028229702254619817,
+        0.013933969407421386,
+        0.01585954696759057,
+        0.023480019312952523,
+        0.026879068742502052,
+        0.03296742457447794,
+        0.03418160756382519,
+        0.06935969112338446,
+        0.07174774252692226,
+        0.12277821183263411,
+        8.21479651810697,
+        12.597533217466124
+      ],
+      "object_hessian_min": 0.0028229702254619817,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -6.467466300008606e-08,
+          "minus": 3.469956423585163e-07,
+          "even": 1.4116048967921513e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -1.9204751899870587e-08,
+          "minus": 2.2027724116968628e-08,
+          "even": 1.4114861085490205e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -2.0475416223630916e-09,
+          "minus": 2.07577136035475e-09,
+          "even": 1.4114868995829255e-11
+        }
+      ],
+      "validation_object_r2": 0.9918632702002718,
+      "validation_arm_r2": 0.9965876179763336,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 205,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1015,
+      "iterations": 1000
+    },
+    "seconds": 5.587479363195598,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 24,
+    "k": 6,
+    "objective": "mh_joint",
+    "constrained": {
+      "loss": 0.038254556944846335,
+      "gradient_norm": 0.025891087891537913,
+      "encoder_gradient_norm": 0.025862941531279604,
+      "predictor_gradient_norm": 0.0012069331203317557,
+      "object_eigenvalues": [
+        -0.7346110552841982,
+        -0.6318006941845009,
+        -0.4738293081134121,
+        -0.46932918560566994,
+        -0.40511017427291696,
+        -0.30606448434943734,
+        -0.0031700953254164537,
+        5.488819830895825e-05,
+        0.0011151076542280812,
+        0.0022424825482381173,
+        1.5843088205280256,
+        2.529106495811632
+      ],
+      "object_hessian_min": -0.7346110552841982,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -3.740058145222658e-05,
+          "minus": -3.5996137867352895e-05,
+          "even": -3.6698359659789737e-05
+        },
+        {
+          "eps": 0.001,
+          "plus": -4.375553845636926e-07,
+          "minus": -2.97049226688495e-07,
+          "even": -3.673023056260938e-07
+        },
+        {
+          "eps": 0.0001,
+          "plus": -1.0698394121988475e-08,
+          "minus": 3.35228376308061e-09,
+          "even": -3.6730551794539323e-09
+        }
+      ],
+      "validation_object_r2": -0.45297517397033016,
+      "validation_arm_r2": 0.9968838074325783,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -0.08999467301879738,
+      "gradient_norm": 0.0037850062719411446,
+      "encoder_gradient_norm": 0.0029593491666980343,
+      "predictor_gradient_norm": 0.00235977223227104,
+      "object_eigenvalues": [
+        0.0022692555744895436,
+        0.012992232517598313,
+        0.015928698820328123,
+        0.018825539545116093,
+        0.025742406169263633,
+        0.03664634734534699,
+        0.03782650418634037,
+        0.07767655076250848,
+        4.122594174119338,
+        7.288296720233893,
+        14.970069383184267,
+        23.614514643525673
+      ],
+      "object_hessian_min": 0.0022692555744895436,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -1.354476845683017e-07,
+          "minus": 3.624001905233598e-07,
+          "even": 1.1347625297752906e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": -2.373190913229628e-08,
+          "minus": 2.6001167691136473e-08,
+          "even": 1.1346292794200963e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": -2.4752815908080095e-09,
+          "minus": 2.4979742718755915e-09,
+          "even": 1.1346340533791022e-11
+        }
+      ],
+      "validation_object_r2": 0.9920682661935539,
+      "validation_arm_r2": 0.9965419479416344,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 206,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1020,
+      "iterations": 1000
+    },
+    "seconds": 7.291091909632087,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 24,
+    "k": 6,
+    "objective": "peira_only",
+    "constrained": {
+      "loss": -0.5382396856405326,
+      "gradient_norm": 0.11733701651583749,
+      "encoder_gradient_norm": 0.11733701651583747,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        -7.810332955640781,
+        -7.810332955640775,
+        -7.81033295564077,
+        -7.810332955640755,
+        -4.9780537236183235,
+        -4.97805372361832,
+        -4.9780537236183156,
+        -4.978053723618308,
+        -0.3529419905790491,
+        -0.2221324326529464,
+        -0.14933085775945948,
+        -0.10569786944333863
+      ],
+      "object_hessian_min": -7.810332955640781,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -0.00039019280412400104,
+          "minus": -0.0003901928041244451,
+          "even": -0.0003901928041242231
+        },
+        {
+          "eps": 0.001,
+          "plus": -3.905134066894966e-06,
+          "minus": -3.905134066450877e-06,
+          "even": -3.905134066672922e-06
+        },
+        {
+          "eps": 0.0001,
+          "plus": -3.9051661349098765e-08,
+          "minus": -3.905166157114337e-08,
+          "even": -3.905166146012107e-08
+        }
+      ],
+      "validation_object_r2": -0.4529751844754756,
+      "validation_arm_r2": 0.9968838066898629,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": -1.4017520383444668,
+      "gradient_norm": 8.074939747076092e-07,
+      "encoder_gradient_norm": 8.074939747076092e-07,
+      "predictor_gradient_norm": 0.0,
+      "object_eigenvalues": [
+        0.00046725922790782356,
+        0.05206048991292177,
+        0.05656591953190746,
+        0.08332511860249273,
+        0.08404054792343583,
+        0.08968618915515655,
+        0.09128976680962386,
+        0.13424663501179437,
+        0.1444517827309994,
+        0.1914067037600122,
+        0.25030805932253436,
+        0.3096631802150702
+      ],
+      "object_hessian_min": 0.00046725922790782356,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 2.3448663455383212e-08,
+          "minus": 2.3494837630977372e-08,
+          "even": 2.3471750543180292e-08
+        },
+        {
+          "eps": 0.001,
+          "plus": 2.3132429305405822e-10,
+          "minus": 2.359565876020042e-10,
+          "even": 2.336404403280312e-10
+        },
+        {
+          "eps": 0.0001,
+          "plus": 2.104982854689297e-12,
+          "minus": 2.568389945167837e-12,
+          "even": 2.336686399928567e-12
+        }
+      ],
+      "validation_object_r2": 0.9917420252432488,
+      "validation_arm_r2": 0.9862485557112058,
+      "stationary": true,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 8,
+      "iterations": 8
+    },
+    "full_termination": {
+      "evaluations": 1639,
+      "iterations": 1000
+    },
+    "seconds": 5.2142730029299855,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  },
+  {
+    "seed": 24,
+    "k": 6,
+    "objective": "svreg",
+    "constrained": {
+      "loss": 0.0238924648424629,
+      "gradient_norm": 0.03526564725659242,
+      "encoder_gradient_norm": 0.03480252696290494,
+      "predictor_gradient_norm": 0.005696489570136929,
+      "object_eigenvalues": [
+        0.001235872064290024,
+        0.002052211831882699,
+        0.0028471982806804294,
+        0.0031648448730638226,
+        0.06385677461121853,
+        0.08722323248888296,
+        0.11037444347417344,
+        0.14798389072842907,
+        0.22005113001049956,
+        0.3486918687892418,
+        2.4600218406150867,
+        3.9824772412289646
+      ],
+      "object_hessian_min": 0.001235872064290024,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": -2.175864063532623e-06,
+          "minus": 2.299455120799432e-06,
+          "even": 6.179552863340432e-08
+        },
+        {
+          "eps": 0.001,
+          "plus": -2.231598914270716e-07,
+          "minus": 2.243957638523031e-07,
+          "even": 6.179362126157439e-10
+        },
+        {
+          "eps": 0.0001,
+          "plus": -2.2371615285982083e-08,
+          "minus": 2.238397397991143e-08,
+          "even": 6.179346964674259e-12
+        }
+      ],
+      "validation_object_r2": -0.4529752264388628,
+      "validation_arm_r2": 0.9968838075468796,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "full": {
+      "loss": 0.01816938382705836,
+      "gradient_norm": 0.003971486411102483,
+      "encoder_gradient_norm": 0.002705084457414242,
+      "predictor_gradient_norm": 0.002907786510703215,
+      "object_eigenvalues": [
+        0.0035875392092188977,
+        0.0040987216936324115,
+        0.004511959698124073,
+        0.006935136175072739,
+        0.5382560917927908,
+        1.0210363234845656,
+        1.1300174202625395,
+        2.632531853473362,
+        3.213825256181834,
+        5.524659714649705,
+        7.239157967458734,
+        11.832419131809363
+      ],
+      "object_hessian_min": 0.0035875392092188977,
+      "perturbations": [
+        {
+          "eps": 0.01,
+          "plus": 4.0707226594063894e-07,
+          "minus": -4.83178973498255e-08,
+          "even": 1.7937718429540672e-07
+        },
+        {
+          "eps": 0.001,
+          "plus": 2.4569708299143622e-08,
+          "minus": -2.0982169078587187e-08,
+          "even": 1.7937696102782175e-09
+        },
+        {
+          "eps": 0.0001,
+          "plus": 2.295537978452833e-09,
+          "minus": -2.259662627152048e-09,
+          "even": 1.7937675650392393e-11
+        }
+      ],
+      "validation_object_r2": -0.18399332888978942,
+      "validation_arm_r2": 0.961367635337512,
+      "stationary": false,
+      "strict_saddle_evidence": false
+    },
+    "arm_termination": {
+      "evaluations": 206,
+      "iterations": 200
+    },
+    "full_termination": {
+      "evaluations": 1035,
+      "iterations": 1000
+    },
+    "seconds": 6.104005536064506,
+    "caveat": "Fixed finite training moments and projection directions; all 32 encoder columns and predictor parameters relaxed. Object-subspace Hessian does not certify a local minimum or an EMA theorem."
+  }
+]

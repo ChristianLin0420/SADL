@@ -1,0 +1,16 @@
+{"container_pid": 2525955, "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d", "physical_gpu": 0}
+joint SV 0.1 arm,obj,joint [0.9901 0.5808 0.25  ] 3.32
+joint H1 0.1 arm,obj,joint [0.9968 0.9945 1.    ] 8.62
+joint CPA 0.1 arm,obj,joint [0.9968 0.9945 1.    ] 215.9
+joint HistoryShuffle 0.1 arm,obj,joint [0.9968 0.9945 1.    ] 226.98
+joint Slow 0.1 arm,obj,joint [0.9968 0.9945 1.    ] 3.05
+joint MH 0.1 arm,obj,joint [0.9968 0.9945 1.    ] 17.29
+joint Time 0.1 arm,obj,joint [0.9968 0.9945 1.    ] 105.18
+joint Both 0.1 arm,obj,joint [0.9968 0.9945 1.    ] 218.87
+joint PairShuffle 0.1 arm,obj,joint [0.9939 0.7243 0.5   ] 9.13
+sha256 joint ed91e7a57e4d9c194a700616e5d8c14a2573f1fb5f3acc8b663de19f1c1be56d
+limited SV 0.1 arm,obj,joint [ 0.9258 -0.1707  0.    ] 3.13
+limited H1 0.1 arm,obj,joint [ 0.8859 -0.134   0.    ] 9.33
+limited CPA 0.1 arm,obj,joint [0.2204 0.6883 0.    ] 194.3
+limited HistoryShuffle 0.1 arm,obj,joint [ 0.8887 -0.136   0.    ] 200.98
+sha256 limited af9865e3a3053ef3608914f58d3073236fa2413f7a682a14d15999aca6dcdd42

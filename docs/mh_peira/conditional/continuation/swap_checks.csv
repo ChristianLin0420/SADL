@@ -1,0 +1,7 @@
+seed,method,max_error,mismatches
+3072,mse,9.536743e-07,0
+3072,effects,9.536743e-07,0
+3073,mse,1.013279e-06,0
+3073,effects,8.940697e-07,0
+3074,mse,5.364418e-07,0
+3074,effects,7.748604e-07,0

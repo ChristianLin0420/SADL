@@ -1,0 +1,55 @@
+................FF...............................                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_report_module_compiles __________________________
+
+    def test_report_module_compiles():
+        import py_compile
+        from pathlib import Path
+>       py_compile.compile(str(Path(__file__).resolve().parents[1]/'tools/report_final_gate.py'),doraise=True)
+
+tests/test_final_gate.py:142:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+/usr/lib/python3.10/py_compile.py:142: in compile
+    source_bytes = loader.get_data(file)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7fddfe7a6620>
+path = '/root/workspaces/agent2_mh_peira_svreg/repo_sadl/runs/protect/source/tools/report_final_gate.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/root/workspaces/agent2_mh_peira_svreg/repo_sadl/runs/protect/source/tools/report_final_gate.py'
+
+<frozen importlib._bootstrap_external>:1073: FileNotFoundError
+______ test_report_authenticates_recovery_baseline_method_and_seed_order _______
+
+    def test_report_authenticates_recovery_baseline_method_and_seed_order():
+        import importlib.util
+        from pathlib import Path
+        spec=importlib.util.spec_from_file_location('final_report',Path(__file__).resolve().parents[1]/'tools/report_final_gate.py')
+>       module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+
+tests/test_final_gate.py:149:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+<frozen importlib._bootstrap_external>:879: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1016: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7fddfe69f6d0>
+path = '/root/workspaces/agent2_mh_peira_svreg/repo_sadl/runs/protect/source/tools/report_final_gate.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/root/workspaces/agent2_mh_peira_svreg/repo_sadl/runs/protect/source/tools/report_final_gate.py'
+
+<frozen importlib._bootstrap_external>:1073: FileNotFoundError
+=============================== warnings summary ===============================
+tests/test_mh_peira_svreg.py:196
+  /root/workspaces/agent2_mh_peira_svreg/repo_sadl/runs/protect/source/tests/test_mh_peira_svreg.py:196: PytestUnknownMarkWarning: Unknown pytest.mark.gpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.gpu
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../../../../../../../dev/test_final_gate.py::test_report_module_compiles
+FAILED ../../../../../../../dev/test_final_gate.py::test_report_authenticates_recovery_baseline_method_and_seed_order
+2 failed, 47 passed, 1 deselected, 1 warning in 3.79s

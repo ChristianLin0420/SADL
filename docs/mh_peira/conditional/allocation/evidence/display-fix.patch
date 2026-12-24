@@ -1,0 +1,14 @@
+diff --git a/experiments/allocation/audit.py b/experiments/allocation/audit.py
+index bca8076..85e5d0b 100644
+--- a/experiments/allocation/audit.py
++++ b/experiments/allocation/audit.py
+@@ -94 +94 @@ def evaluate(case):
+-    print(df.groupby(["method", "fit"]).obj.mean().unstack().round(4), df.check.max())
++    print(df.groupby(["method", "fit"])["obj"].mean().unstack().round(4), df.check.max())
+diff --git a/experiments/allocation/confirm.sh b/experiments/allocation/confirm.sh
+index 93cf62a..deff124 100644
+--- a/experiments/allocation/confirm.sh
++++ b/experiments/allocation/confirm.sh
+@@ -6 +6 @@ d=docs/mh_peira/conditional/allocation
+-sha256sum -c "$d/evidence/frozen.sha256"
++sha256sum -c "$d/evidence/compatible.sha256"

@@ -1,0 +1,234 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.87in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,graphicx,hyperref}
+\definecolor{ink}{HTML}{122E48}\definecolor{teal}{HTML}{006F68}
+\hypersetup{colorlinks,urlcolor=teal,pdftitle={Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\small\color{teal}CONDITIONAL PREDICTIVE ALIGNMENT}\rhead{\sffamily\small SYNTHETIC STUDY \quad / \quad FOR REVIEW}
+\lfoot{\sffamily\small\color{teal}Theory and synthetic evidence}\rfoot{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sub}[1]{\par{\large\bfseries\sffamily\color{teal}#1\par}}
+\newcommand{\hd}[1]{\clearpage{\LARGE\bfseries\sffamily\color{ink}#1\par}\medskip}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\pr}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\op}{\mathrm{op}}\newcommand{\norm}[1]{\lVert#1\rVert}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+\sub{Can selective conditioning break lock-in under shared actions?}
+An agent must retain its own state while learning when an action moves an object. With spare capacity a predictive encoder can still settle in a representation with too little object information for useful decisions. We study whether selecting which action history enters conditional predictive alignment (CPA) can change that outcome without an extra interaction loss.
+
+\textbf{Finding.} We prove a strict inferior minimum on the entire arm-preserving free-plane manifold in a shared-command Gaussian example. With the true arm span protected, the empirical selector moved both object fractions above .6434 in 16 of 16 noisy trials versus zero for H1. Simulated excess cost fell from .03744 to .02311. An elementary spectral selector achieved the same result. With a calibrated arm anchor the two-axis recovery count fell to zero. The original simulator showed no H1 lock-in at width four and no incremental action improvement. \textbf{Hold visual training.}
+
+\includegraphics[width=\linewidth]{figures/phase.pdf}
+Left, stable aligned branches in red (H1) and teal (ideal selection), unstable branches in navy, and joint learned endpoints as open circles. Dotted lines mark the lower folds. Right, both free squared singular values above the equal-fraction decision threshold after 1,600 noisy updates. Horizontal positions on the right are categorical. The selector was estimated at .402 and held fixed across the sweep.
+
+\sub{How to read the evidence}
+Pages 2--3 prove the population result and specify its limits. Pages 4--7 derive identification, selection, preservation and the supplementary uncertainty certificate. Pages 8--9 connect object retention to decisions and test the anchor. Pages 10--11 report transfer and disposition. The strict rule uses H1 when it lacks valid error bounds. The empirical rule uses split disagreement. All positive learned results on this page concern the latter. The example was deliberately constructed before training. All archive seeds are development data.
+
+\hd{1 \quad A shared-command incumbent is locally stable}
+Let $X=(U,V,F)$ consist of independent two-dimensional standard Gaussian arm, object and competing factors. A common orthogonal sensor map is allowed. Draw independent $a\sim N(0,I_2)$ and set $C=\mathbf1\{\|(U-V)/\sqrt2\|\le\tau\}$ with $p=.05$ and $\tau^2=-2\log(1-p)$. For one training pair,
+\[
+ Y_U=.5U+.35a+\xi_U,\quad Y_V=.8V+Ca+\xi_V,\quad
+ Y_F=.5F+\sqrt b\,a+\xi_F .
+\]
+Write $A=\operatorname{diag}(.5I,.8I,.5I)$, $\bar D=(.35I,pI,\sqrt b I)^\top$ in block notation and $K$ for the embedding in $V$. Independent Gaussian noise with covariance $I-AA^\top-\bar D\bar D^\top-p(1-p)KK^\top$ makes $\operatorname{Cov}(Y)=I$. Its minimum eigenvalue at $b=.402$ is .2121. We make no stationary iteration assumption.
+
+\sub{Proposition 1 \quad Reduction on the full feasible set}
+Require orthonormal encoder rows spanning $U$ and any two-plane in $V\oplus F$. For a head from $(WX,a)$ to $WY$, the optimal linear map is $T=[WAW^\top,W\bar D]$. The input covariance is identity, so completing squares gives prediction error $4-\|T\|_F^2+\|B-T\|_F^2$. Population SVReg vanishes. With weight .1 and ridge .1, H1 adds $-.1\tr(WAW^\top)/2.1+.04$. Let $\beta=.1/2.1$. The diagonal history correction adds $\beta\tr(W\operatorname{diag}(0,r_VI,r_FI)W^\top)$.
+
+Choose a common row basis diagonalizing the free object Gram matrix. Then the free rows have object and competitor blocks $S R_V,D R_F$, with $S_{ii}=\sqrt{x_i},D_{ii}=\sqrt{1-x_i}$, and orthogonal $R_V,R_F$ by orthogonality and completion at endpoints. Their dynamic eigenvalues are $.5+.3x_i$. The captured action energy is
+\[
+ \sum_i [b(1-x_i)+p^2x_i+2c\sqrt{x_i(1-x_i)}\,R_{ii}],
+ \quad R=R_VR_F^\top,\quad c=p\sqrt b.
+\]
+Since $R_{ii}\le1$, the profiled change from the pure competitor is bounded below by $\sum_i f(x_i)$ with equality for aligned bases, where
+\[
+ f(x)=dx-.09x^2-2c\sqrt{x(1-x)},\quad
+ d=b-p^2-.30-.3\beta-\beta(r_F-r_V).
+\]
+If $x_*$ is an interior strict scalar minimum, the equal-fraction aligned plane is a strict local minimum modulo row rotations. Indeed any nearby change in fractions increases the lower bound. Equality at unchanged fractions requires $R=I$, giving the same plane. This proves stability against transverse rotations too. A lower aligned value supplies a feasible witness of suboptimality.
+
+\sub{Where the two minima occur}
+Write $f'=d-g_c(x)$ with $g_c=.18x+c(1-2x)/\sqrt{x(1-x)}$. Then $f''=-.18+c/(2[x(1-x)]^{3/2})$. For $0<c<.045$ its zeros are $x_\pm=(1\pm\sqrt{1-4(c/.36)^{2/3}})/2$. The signs of $f''$ are $+,-,+$ and the endpoint slopes diverge with opposite signs. Exactly three roots occur when $g_c(x_-)<d<g_c(x_+)$. Below the lower fold only the high aligned minimum survives. Equality produces a degenerate stationary point. For $c\ge.045$ convexity precludes a barrier. For independent action blocks $c=0$ the angle path instead has stationary endpoints.
+
+\hd{The transverse and predictor checks}
+\includegraphics[width=\linewidth]{figures/landscape.pdf}
+Loss over two aligned fractions at $b=.402$. Purple denotes low loss and yellow high loss within each panel. Orange circles mark minima, white crosses include at least one unstable aligned direction. The low corner is a genuine local minimum. The central cross is a maximum within this slice but a saddle on the full manifold.
+
+\sub{Proposition 2 \quad Curvatures in a local chart}
+At a common interior fraction $x=\sin^2\theta$, use graph coordinates $J\in\R^{2\times2}$ from the plane to its orthogonal complement and re-orthonormalize. For symmetric $J$ diagonalize by simultaneous coordinate rotation. In its eigenbasis the two angles move by $\arctan(\lambda_i(J))$. At stationarity the three symmetric tangent eigenvalues are therefore $4x(1-x)f''(x)$. For skew motion, rotate the object basis relative to the competitor by $t$. The excess loss is $2c\sqrt{x(1-x)}(2-2\cos t)$ and squared tangent speed after removing the in-plane part is $2x(1-x)$. The fourth curvature is $2c/\sqrt{x(1-x)}$. Mixed terms vanish by reflection in a basis diagonalizing the symmetric direction, which flips the skew direction.
+
+The joint second variation adds $2\|\delta B-DT[\delta J]\|^2$. Its Schur complement on the head is exactly the profiled Hessian. Hence at a strict positive-curvature minimum the simultaneous gradient map contracts locally for $0<\eta<2/\lambda_{\max}$ in this chart, by continuity of the derivative. A negative eigenvalue gives an expanding direction. No such argument establishes global stochastic convergence.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Location & $x$ & Total loss & Symmetric & Skew & Joint min.\\\midrule
+H1 low & .179961 & 1.871889 & .05879 & .16505 & .05316\\
+H1 barrier & .405957 & 1.873013 & $-.04452$ & .12911 & $-.03660$\\
+H1 high & .876502 & 1.865136 & .11477 & .19271 & .08276\\
+Ideal selective & .904178 & 1.867203 & .15302 & .21540 & .10946\\\bottomrule
+\end{tabular}
+\end{center}
+Absolute losses differ across objectives. Direct float64 automatic differentiation checked 136 stationary configurations, including independent actions, null correction, mixed, competitor and object histories. Maximum gradient norm was $4.68\times10^{-16}$. The H1 gain to the better plane is .00675. The listed barrier is a simultaneous two-axis path. One axis can also cross first.
+
+\hd{2 \quad What repeated actions identify}
+\sub{Proposition 3 \quad Conditional actuator moments}
+Suppose $Y=f(X)+(D+CK)a+\xi$, $\E[\xi a^\top|X]=0$, and the command is standardized, centered and independent of state and switch. For fixed $m,B$ let $S=(Y-m(X)-Ba)a^\top$. Conditioning eliminates drift and gives
+\[
+ \E[S-\E S\mid X]=(\E[C\mid X]-p)K .
+\]
+The constant response cancels even with a common action. A second state-dependent actuator does not cancel. With $R=Q^\top X=(U-V)/\sqrt2$ and $P_R=QQ^\top$, set $T_j=\operatorname{Cov}(\operatorname{vec}(S)_j,XX^\top)$ entrywise. For clean Gaussian inputs, decompose $X=QR+X_\perp$. Orthogonal residuals are independent. Odd terms vanish. Rotational symmetry gives $\E[CRR^\top]=[1-(1+s)e^{-s}]I$ by integrating $u e^{-u}$ to $s=\tau^2/2$. Thus $T_j=-s e^{-s} k_j P_R$, $k=\operatorname{vec}(K)$, and $H=\sum T_j^2=hP_R$, $h=2s^2e^{-2s}$. The first-order response moment vanishes by sign symmetry. Sandwiching by $I-P_U$ gives $hP_V/2$ directly.
+
+With independent unbiased sample covariances, the expectation of their symmetrized product equals the population square by bilinearity. Four folds give two separate estimates. If the operator and anchor projector errors are at most $e,\delta$, expansion gives off-arm error $e+2\|H\|_{\rm op}\delta$. By the variational eigenvalue bound, observed gaps exceeding twice this radius imply separation. The gap alone cannot name the object. Two exchangeable switching channels with equal gains and the same joint law under relabeling yield identical observations but opposite names. Any fixed selection must be wrong under at least one labeling.
+
+\includegraphics[width=\linewidth]{figures/identity.pdf}
+At 32,768 independent pairs per fold the main overlap is .985. A swapped switch moves $F$ instead of $V$. The empirical rule activated in 15 of 16 trials despite .011 overlap with the designated object. With absent or constant contact overlap is near the .5 random two-plane baseline in four dimensions. No empirical interventions occurred there. At 1\% contact it also abstained on every trial. The two-gain case adds a second switch based on arm--competitor distance. No physical identity guarantee survives this test.
+
+\hd{3 \quad Choose the history that sustains the barrier}
+\sub{Proposition 4 \quad Equal total prediction can hide opposite effects}
+Let whitened history $B=(B_F,B_V)$ be randomly rotated before fitting. Generate $F=\sqrt{.4}B_F+\sqrt{.6}\epsilon_F$ and $V=.5 B_V+\sqrt{.75}\epsilon_V$ using independent standard Gaussian innovations. The simulator samples the equivalent reverse Gaussian conditional. The history-predicted cross moments on the two blocks equal $.5(.4)=.8(.25)=.2$. The independent current command contributes zero to these moments. Uniform conditioning changes only an additive constant on the protected manifold.
+
+For $J=\E[XB^\top]$, $L=\E[YB^\top]$, remove $LMJ^\top$ and its transpose from the H1 cross numerator, keeping the original noise moment. By cycling the trace for symmetric $0\preceq M\preceq I$,
+\[
+ r_F-r_V=\langle G,M\rangle,\qquad
+ G=\tfrac12\operatorname{sym}(J^\top(P_F-P_V)L).
+\]
+The identity gives the block trace contrast. Its use as a complete scalar stability test requires isotropic blocks and no mixed terms. A history rotation conjugates $G,M$ and leaves $LMJ^\top$ invariant. At $b=.402$, $d=.085214$, lower fold $.081446$. Removing only $F$ yields $d_M=.075690$ and eliminates the low minimum. Removing only $V$ gives $d_M=.094738$ and moves the low minimum to .12368. In the diagonal model the contrast must exceed approximately .0791. At $b=.35$ H1 already reaches .9604.
+
+\sub{What was optimized}
+For $\|\widehat G-G\|_F\le r$, Cauchy--Schwarz bounds the contrast below by $\langle\widehat G,M\rangle-r\|M\|_F$. Under a trace cap of two and spectral contraction, an optimizer commutes with $\widehat G$ by trace rearrangement. With eigenvalues $g_i$ and $r>0$, zero is optimal if $\|g_+\|\le r$. Otherwise the optimality conditions give $m_i=[t g_i-\nu]_0^1$ where $\nu\ge0$ enforces the cap, $t=\|m\|/r$. Projecting $tg$ onto the capped box and bisecting on $t$ solves this relation. The norm divided by $t$ is nonincreasing since the equivalent projection of $g$ has shrinking coordinate and sum caps. At zero radius select the top two positive directions.
+
+To impose leakage constraints we compared feasible candidates, including the scaled spectral rule, hard null projection and prior contraction. Each is scaled to satisfy $\|MJ^\top P_V\|_F$ and $\|ML^\top P_V\|_F$ at most 10\% of the respective design norms. The robust score chooses among these and zero. This restricted search has no global optimality guarantee under both leakage constraints. The earlier contraction minimizes residual anchor energy with the same proxies. Scalar, reverse, oracle and sham controls intentionally relax some budgets. At dimension four the hard null can be empty.
+
+\textbf{Three distinct policies.} Raw uses the best candidate. Empirical also requires gap greater than twice the half-difference of the estimates and sufficient split-adjusted score. Strict requires genuine uncertainty bounds and an identified anchor. These inputs were unavailable in the frozen comparison. Strict was explicitly set to abstain, so it tests the specified fallback only.
+
+\hd{4 \quad What preservation and escape guarantee}
+\sub{Proposition 5 \quad Exact containment at fixed width}
+Write encoder rows as $[A_0,B]^\top$ with orthonormal columns and $A_0^\top B=0$. A fixed readout on $A_0$ is exactly preserved. Exact joint containment of an object plane $O$ is possible precisely when $k\ge\operatorname{rank}[A_0,O]$, by dimension and orthonormal completion. If $\|P_{A_0}-P_U\|_{\rm op}\le\delta$ then $\|(I-W^\top W)P_U\|_{\rm op}\le\delta$ by subtracting $P_{A_0}$. With fixed preprocessing this protects geometry. Controller accuracy depends on more than containment.
+
+For subspace motion set $Z=(I-A_0A_0^\top-BB^\top)G_B$. Then
+\[
+ B^+=(B-\eta Z)(I+\eta^2 Z^\top Z)^{-1/2}.
+\]
+The cross terms vanish, giving $(B^+)^\top B^+=I$ and $(B^+)^\top A_0=0$. The nonlinear archive uses an ambient Adam proposal followed by explicit projection off the anchor and polar normalization. Its feasibility follows from the same Gram identity for any full-rank projected proposal. It does not inherit the convergence proof for deterministic angle descent.
+
+\sub{Finite-step result and limits}
+Along the two equal positive rotations, with the head profiled and $f'(x)\le-\mu<0$ on $[x_0,x_g]\subset(0,1)$, $\dot x\ge4\mu x(1-x)$ since $dx/d\theta=\sin2\theta$. Integrating gives time at most $[\operatorname{logit}(x_g)-\operatorname{logit}(x_0)]/(4\mu)$. If the angle slope is at most $-m$ on this path, a gradient error below $m/2$ still moves by at least $\eta m/2$ per scalar step. With $G$ bounding the absolute slope plus error, require $\eta G<\pi/2-\theta_g$ to avoid overshooting the quadrant on the crossing step. Steps to crossing are bounded by $\lceil 2(\theta_g-\theta_0)/(\eta m)\rceil$. A polar step on an independent unit rotation replaces $\eta m/2$ by $\arctan(\eta m/2)$.
+
+For the additive head $B_h$, the difference in the joint angle derivative from the profile is bounded by $2\|DT\|\|B_h-T\|$. Under exact simultaneous head updates with step $\eta_h\in(0,1)$, completing squares gives
+\[
+ e_{j+1}\le |1-2\eta_h|e_j+L_T\|\theta_{j+1}-\theta_j\|,
+ \qquad e_j=\|B_{h,j}-T(\theta_j)\|.
+\]
+Thus at speed at most $v$ the lag is at most $|1-2\eta_h|^j e_0+L_T v/(1-|1-2\eta_h|)$. Inserting this in the slope bound supplies a sufficient tracking condition. Only a trajectory obeying the path and error conditions is covered. We do not assume these inequalities hold for the full stochastic runs. For a retraction pullback $\psi(t)$ with $|\psi''|\le L$, true tangent gradient $g$ and estimated tangent gradient $q$, Taylor expansion bounds the loss change by $-\eta\langle g,q\rangle+L\eta^2\|q\|^2/2$ when $L$ is the bound along unit-speed tangent rays. If $\|q-g\|\le\alpha\|g\|$, $\alpha<1$, Cauchy--Schwarz gives descent for $\eta<2(1-\alpha)/(L(1+\alpha)^2)$. This condition does not follow from feasibility alone.
+
+\sub{A numerical failure worth recording}
+An early diagnostic with an oblique pilot anchor accumulated roundoff under repeated polar updates. Its invalid apparent overlap exceeded one. We discarded that diagnostic, explicitly reprojected off the anchor, asserted the Gram error and repeated it. Maximum logged error then fell below $2.0\times10^{-15}$. The archive already used explicit projection. The coordinate-aligned primary run had maximum error $1.34\times10^{-15}$.
+\hd{A finite certificate with stronger assumptions}
+\textbf{Supplementary analysis after the primary fits.} The empirical disagreement score has no guaranteed coverage. At 131,072 pairs in each interaction fold, mean split radius .01275 underestimated mean measured contrast-matrix error .03044. Here we give a separate sufficient certificate for a specified population path using the known mixed Gaussian family. It is deliberately kept out of the frozen intervention rule.
+
+\sub{Proposition 6 \quad Independent history validation}
+In the mixed family $J^\top J=.25I+.15P_*$ in observed history coordinates, where $P_*$ selects the competing history. This follows from the two known cross-correlation strengths $\sqrt{.4}$ and $.5$ and orthogonal mixing. Thus a separate history covariance instrument estimates $P_*$ without object labels or action responses. This is also a simpler competing method specific to this family.
+
+Let $n$ validation draws have centered ten-dimensional Gaussian joint vector $(X,B)$ with known zero mean and covariance $\Sigma$ of norm $1+\sqrt{.4}$. Generate sample covariance as $\Sigma^{1/2}Z^\top Z\Sigma^{1/2}/n$ with independent standard normal entries in $Z$. By the Gaussian singular-value bound in \href{https://arxiv.org/pdf/1011.3027}{Vershynin, Corollary 5.35}, both singular extremes of $Z/\sqrt n$ lie within $u=(\sqrt{10}+\sqrt{2\log(2\cdot64/.05)})/\sqrt n$ of one, simultaneously across 64 cells by a union bound with probability at least .95. Squaring, multiplying by the covariance factors and taking the off-diagonal block gives $\|\widehat J-J\|_{\rm op}\le a=(1+\sqrt{.4})(2u+u^2)$. Therefore
+\[
+ \widetilde P=(\widehat J^\top\widehat J-.25I)/.15,\qquad
+ \|\widetilde P-P_*\|_{\rm op}\le R=(2\sqrt{.4}+a)a/.15.
+\]
+This bound holds uniformly over tested masks by the triangle inequality. Along the equal-angle path, the averaged per-axis derivative of the change from the ideal correction has magnitude at most
+\[
+ 2\beta\|L\|_{\rm op}\|J\|_{\rm op}(\|M-\widetilde P\|_{\rm op}+R).
+\]
+Indeed differentiate the trace per axis using the two unit rotating rows and their unit derivatives. Here the two norms are $.4$ and $\sqrt{.4}$. Subtract the bound from the minimum ideal downhill slope .005066 between .01 radians and the decision boundary. We computed this minimum on 20,001 grid points, subtracting half a grid interval since the absolute second derivative is below one. A positive remainder certifies a descending common rotation only. It cannot ensure that two unconstrained rows both follow it.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Equivalent validation pairs & 131,072 & 1,048,576 & 4,194,304 & 16,777,216\\\midrule
+Selected mask, passes / 16 &0&0&11&15\\
+Spectral, passes / 16 &0&0&11&15\\
+Prior budget, passes / 16 &0&0&2&9\\
+Covariance alone, passes / 16 &0&8&16&16\\\bottomrule
+\end{tabular}
+\end{center}
+Exact Wishart sufficient-statistic simulations via Bartlett decomposition emulate the stated sample sizes. These are independent synthetic draws, not new robotic trajectories. The sample cost is large and the known correlation strengths are additional information. No equivalent certificate is established for the archive.
+
+\hd{5 \quad Which method crossed the barrier?}
+\includegraphics[width=\linewidth]{figures/curvature.pdf}
+The left panel checks the complete free-plane Hessian, including the transverse skew mode. The right panel averages stochastic fits at $b=.402$. The dotted line is the equal-fraction decision threshold. For unequal axes we evaluate the actual posterior separately. A high average alone cannot establish two-axis recovery.
+
+\sub{Controlled test design}
+The current action is shared. Six state coordinates and four history coordinates are randomly mixed. The pilot uses 4,096 separate arm-only calibration pairs. Fit drift on 8,192 independent pairs. Use four independent folds of up to 131,072 pairs for the second-order operator and two folds of 16,384 for the history contrast. Estimate the mask at $b=.402$ and transfer it across all seven $b$ settings. The primary controlled optimization uses the true arm anchor, a deliberate mechanism test. Pilot information enters the estimated selector. Page 9 separately substitutes the pilot anchor in training.
+
+All 16 seeds and 12 masks start both angles at .01 radians. Fit the exact profile, simultaneous additive head and simultaneous minibatch head for 1,600 updates at step .2. The minibatch arm uses 512 new pairs each update, sampled cross moments and a product of same-batch history moments. This product can be biased at finite batch size. All controlled fits use known identity population noise and constant SVReg. The horizon-one interaction penalty has zero weight. The protected archive later uses moving moments. The sweep comprises 4,032 primary fits and 1,344 supplemental pilot fits. Shared random draws pair methods within each seed.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+At .402 & Joint mean $x$ & Noisy mean $x$ & Both above / 16 & Excess cost\\\midrule
+H1 & .1800 & .2428 & 0 & .03744\\
+Uniform CPA & .1800 & .2364 & 0 & .03744\\
+Prior budget & .9013 & .9035 & 16 & .02345\\
+Spectral & .9041 & .9061 & 16 & .02311\\
+Empirical selective & .9041 & .9061 & 16 & .02311\\
+Strict fallback & .1800 & .2428 & 0 & .03744\\
+Reversed & .1245 & .1331 & 0 & .03745\\
+Oracle selection & .9042 & .9063 & 16 & .02311\\\bottomrule
+\end{tabular}
+\end{center}
+At $b=.400$ one H1 trial crossed on both axes. At .406 selection crossed in 15 trials versus nine for the prior budget. At .410 both failed in every trial. At .350 both passed in every trial. The controlled benefit is localized to a range of competition strengths.
+
+\hd{Decision value depends on the anchor}
+\includegraphics[width=\linewidth]{figures/decision.pdf}
+\sub{Proposition 7 \quad When can a policy benefit?}
+For equal fractions $Z=\sqrt x V+\sqrt{1-x}F$, Gaussian conditioning gives $V|Z\sim N(\sqrt x Z,(1-x)I)$. Observe $U,Z$ only. For intervention cost $.25-C$ versus zero, action is preferred when $q=\Pr(C|U,Z)>.25$. The mass of a ball under a centered isotropic normal is maximal when centered at its mean. This follows by writing the density as a mixture of indicators of concentric balls and maximizing each intersection. The radius in $V$ is $\sqrt2\tau$. Thus
+\[
+ \sup q=1-\exp(-\tau^2/(1-x))=1-(1-p)^{2/(1-x)} .
+\]
+For $x<1$ the observation has positive density near every finite pair. The strict inequality holds on a positive-probability set exactly when $x>1-2\log(1-p)/\log(.75)=.643403$. At equality the best policy has no benefit. At $x=1$ contact is known. Excess over complete information is $.75p-\E(q-.25)_+$ by subtracting the optimal conditional cost from the abstention risk. This proves a decision plateau even when linear object readout improves.
+
+\textbf{Full-code check.} With exact anchor and orthonormal $W$, the object posterior given $WX$ has mean $W_V^\top WX$ and covariance $I-W_V^\top W_V$ by Gaussian projection. We integrate its density over the contact disk by a one-dimensional Gauss--Legendre rule and a conditional normal CDF. The maximum difference between 24 and 48 nodes was $5.45\times10^{-15}$ or smaller on the sampled inputs. On 65,536 fresh test draws per seed, empirical selection changed noisy excess by $-.01434$ versus H1, simultaneous interval $[-.01576,-.01292]$. The change versus the prior budget was $-.000340$ $[-.000608,-.000072]$. Spectral selection produced identical observed cost.
+
+\textbf{Fitted readout.} Separately train quadratic discriminant analysis using 131,072 labeled synthetic draws per fit, then score 65,536 others. With exact anchor, H1 cost was .03748 versus .02363 for empirical selection. With the estimated anchor the values were .03626 and .03584. Mean complete-code object overlap moved from .399 to .514 but neither method crossed the two-free-axis diagnostic on any seed. The threshold formula does not apply literally to the oblique pilot. Even oracle selection gave only .03577. A directional selector alone cannot repair an inaccurate anchor.
+
+\hd{6 \quad Does the mechanism improve manipulation?}
+\includegraphics[width=\linewidth]{figures/archive.pdf}
+
+\sub{Archive test and matched controls}
+Return to the noisy 32-channel, eight-state simulator with action gain .35, arm persistence .92, object persistence .995, and sparse contact. The initial anchor is the response span of next observations against current actions. The other directions are leading observation components in its complement. This start needs no state labels. The old controlled initialization used physical mixing. Compare only matched runs within the present study.
+
+For each of 16 reused development seeds fit 13 methods with and without protection at width four, plus five protected diagnostics each at widths three and six. Each model uses 800 matched Adam steps at .003, 24 windows of 17 observations, ten previous commands, 64 variance directions and H1 weight .1. The estimated mask is fixed before training. The prior additive term appears only in a control. All free and protected models share the tanh predictor. Full design and offset details accompany the code.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Balanced, two candidates & Arm $R^2$ & Object $R^2$ & Regret & Hit \% & Travel\\\midrule
+Free H1 & .9968 & .9950 & .25255 & 2.73 & .29766\\
+Free additive & .9467 & .9756 & .25201 & 2.80 & .30292\\
+Protected H1 & .9852 & .9949 & .24959 & 2.80 & .29823\\
+Protected spectral & .9852 & .9949 & .24959 & 2.80 & .29823\\
+Protected empirical & .9852 & .9949 & .24959 & 2.80 & .29823\\
+Protected prior budget & .9852 & .9950 & .24982 & 2.80 & .29794\\
+Protected additive & .9852 & .9937 & .24946 & 2.86 & .29831\\\bottomrule
+\end{tabular}
+\end{center}
+Width-four protected H1 acquired the object from initial $R^2=-.0151$ to .99494. Its worst final seed was .99354. Width three reached .4965 and width six .9955. Two arm plus two independent object coordinates require at least four slots. At width four the average estimated gap .000543 was below twice the average split spread .001338. The empirical rule abstained in all 16 seeds. Raw selection was nonzero in five. Protected H1, raw, spectral, strict and empirical gave identical native primary actions on 6,144 matched bank and panel combinations. No incremental effect is observed.
+
+\hd{Evidence boundaries and decision}
+\sub{Where the downstream error remains}
+On each seed we reuse 96 balanced and 96 natural starts with 32 five-command sequences. The primary bank retains the previous C10 whole and paired choices, including duplicates. The opposite goal uses its own candidates. Regret uses realized object distance minus the best of 32. Expected scoring uses 128 common futures. A hit is within .20 and travel is net arm displacement. All 6,144 historical primary regrets were replayed within $10^{-10}$. There are 159,744 new records with mirrored decisions.
+
+\begin{center}\small
+\begin{tabular}{llrrrr}\toprule
+Panel & Bank & Available hit & Native & Cost probe & Simulator\\\midrule
+Balanced & Two & 5.66\% & .24959 & .24028 & .18899\\
+Balanced & 32 & 34.90\% & .25783 & .25108 & .06989\\
+Natural & Two & 1.11\% & .08963 & .08784 & .07633\\
+Natural & 32 & 11.00\% & .09333 & .08826 & .02300\\\bottomrule
+\end{tabular}
+\end{center}
+Entries after availability are realized regret on protected H1. A diagnostic two-hidden-layer cost head sees frozen current and goal codes and actions, with physical distance supervision on separate trajectories. The simulator picks the lowest mean distance over counterfactual futures. It has privileged information. These are two attainable comparisons with different supervision. Neither establishes the Bayes risk of the code. The native score leaves substantial action-selection error even with a readable object. Increasing proposal coverage alone failed to resolve it.
+
+\sub{Preservation and inference}
+For protected fits the maximum logged anchor drift from its double precision starting matrix was $4.30\times10^{-8}$ and the maximum condition-number deviation from one was $4.62\times10^{-8}$. The worst free additive condition number reached 86.3. Protection fixes an estimated readout, so it can also freeze error. Relative to free H1, protected fallback changed arm $R^2$ by $-.01157$ $[-.01645,-.00668]$, failing to establish the .01 noninferiority margin. Balanced regret changed by $-.00296$ $[-.00636,.00045]$. This comparison changes the constraint. Against protected H1 both changes were zero by construction.
+
+Intervals use 30,000 paired resamples of 16 seeds and a maximum absolute centered statistic scaled by original standard errors over 260 development contrasts. The empirical critical multiplier is 3.109. Repeated outcomes and all-zero paired differences do not identify uncertainty on new tasks. Movement and natural-regret margins were met descriptively versus protected controls. The required positive improvement failed. Zero paired regret variation against the primary controls gives no credible power estimate for a new cohort. We withheld independent confirmation and visual training.
+
+\sub{Decision}
+The shared-command construction establishes a transition that directional conditioning can induce. It supplies no evidence of superiority to simple spectral removal. The method needs an accurate anchor and an identifiable switch. Without those assumptions a measured contact response can belong to the wrong actuator. The data support a conditional mechanism claim. The proposed general downstream improvement remains unestablished. No visual or conference-readiness claim follows.
+\end{document}

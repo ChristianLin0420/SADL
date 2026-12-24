@@ -1,0 +1,21 @@
+fresh 40 data ready
+fresh rank [ 0  0 40]
+fresh H1 [0.99672 0.99414 0.89995 0.69689 0.0012  0.0012 ] bad 0 reject 0 5.34
+fresh CPA [0.99669 0.99413 0.90041 0.68343 0.00124 0.00124] bad 0 reject 0 7.54
+fresh CheckH1 [0.99672 0.99414 0.89995 0.69689 0.0012  0.0012 ] bad 0 reject 0.0 21.59
+fresh CheckCPA [0.99669 0.99413 0.90041 0.68343 0.00124 0.00124] bad 0 reject 0.0 29.48
+fresh CheckResH1 [0.99659 0.99337 0.84761 0.79355 0.00109 0.00108] bad 0 reject 0.0 29.33
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/root/workspaces/agent2_mh_peira_svreg/repo_sadl/runs/allocation/source/experiments/allocation/run.py", line 406, in <module>
+    run(p.parse_args())
+  File "/root/workspaces/agent2_mh_peira_svreg/repo_sadl/runs/allocation/source/experiments/allocation/run.py", line 327, in run
+    info = train(m, opt, name, x, a, draw, steps, guard, slots, log, grid)
+  File "/root/workspaces/agent2_mh_peira_svreg/repo_sadl/runs/allocation/source/experiments/allocation/run.py", line 85, in train
+    solver = CheckedAdam(m, opt, guard) if checked else None
+  File "/root/workspaces/agent2_mh_peira_svreg/repo_sadl/runs/allocation/source/src/mh_peira_svreg/allocation.py", line 123, in __init__
+    raise ValueError("infeasible initial checkpoint")
+ValueError: infeasible initial checkpoint

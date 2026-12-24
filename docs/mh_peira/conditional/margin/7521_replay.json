@@ -1,0 +1,50 @@
+{
+  "B": {
+    "sha": "afbc8852e19cfb3db5651bbd86e865eab5c1a41eb1c98c1c0fa65e9351083b51",
+    "error": 0.0
+  },
+  "absolute": {
+    "sha": "afbc8852e19cfb3db5651bbd86e865eab5c1a41eb1c98c1c0fa65e9351083b51",
+    "error": 0.0
+  },
+  "ordinary": {
+    "sha": "afbc8852e19cfb3db5651bbd86e865eab5c1a41eb1c98c1c0fa65e9351083b51",
+    "error": 0.0
+  },
+  "direct": {
+    "sha": "afbc8852e19cfb3db5651bbd86e865eab5c1a41eb1c98c1c0fa65e9351083b51",
+    "error": 0.0
+  },
+  "sum": {
+    "sha": "afbc8852e19cfb3db5651bbd86e865eab5c1a41eb1c98c1c0fa65e9351083b51",
+    "error": 0.0
+  },
+  "free": {
+    "sha": "afbc8852e19cfb3db5651bbd86e865eab5c1a41eb1c98c1c0fa65e9351083b51",
+    "error": 0.0
+  },
+  "CPA": {
+    "sha": "afbc8852e19cfb3db5651bbd86e865eab5c1a41eb1c98c1c0fa65e9351083b51",
+    "error": 0.0
+  },
+  "latent": {
+    "sha": "afbc8852e19cfb3db5651bbd86e865eab5c1a41eb1c98c1c0fa65e9351083b51",
+    "error": 0.0
+  },
+  "H": {
+    "sha": "db05d61880f7df49423d4be864afeb58ff5c6a0383e178e6f34e6be00f6c2307",
+    "error": 0.0
+  },
+  "S": {
+    "sha": "09c41dd7f1e0b7f0b351c0d0b9cb3149746bfa328e5cae3bf6bfaaadee265786",
+    "error": 0.0
+  },
+  "RC": {
+    "sha": "df31a1f6771fd34efe0268c20833f8e0427bfffe6a39540508bab6d64e55f1e2",
+    "error": 0.0
+  },
+  "RF": {
+    "sha": "87a619680429aaf0f35e8647d4c43a31adf3b2107b6495ada8f3bd45d22bddc0",
+    "error": 0.0
+  }
+}

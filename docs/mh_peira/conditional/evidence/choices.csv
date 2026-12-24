@@ -1,0 +1,11 @@
+control,direction,changed,better,worse,delta_cm
+SV,lift,22,5,9,-1.167003289
+SV,lower,22,12,10,-0.3593176437
+H1,lift,0,0,0,0
+H1,lower,4,0,4,0.5599962035
+HistoryShuffle,lift,0,0,0,0
+HistoryShuffle,lower,1,0,1,0.3098594829
+Slow,lift,35,16,6,-3.131248941
+Slow,lower,33,25,8,-3.576101758
+PairShuffle,lift,1,0,0,0
+PairShuffle,lower,6,2,4,0.4668199281

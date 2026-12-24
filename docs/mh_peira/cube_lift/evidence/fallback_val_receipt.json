@@ -1,0 +1,9 @@
+{
+  "exact_commands": true,
+  "exact_success_and_timing": true,
+  "fallback": 49,
+  "independently_rerun": 96,
+  "key": "4300_L",
+  "maximum_coordinate_delta_m": 9.679063106560193e-13,
+  "phase": "val"
+}

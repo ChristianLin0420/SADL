@@ -1,0 +1,57 @@
+{
+  "source": "archived CPA vs H1",
+  "seed": 0.00010859204793028313,
+  "task": 0.000574278322440086,
+  "residual": 0.1282768246187364,
+  "scenarios": [
+    {
+      "active": 1,
+      "disagreement": 0.12890625,
+      "se": 0.00608563139287051,
+      "unadjusted": 0.9984,
+      "family": 0.97194,
+      "mde80_all_active": 0.023520738176980614
+    },
+    {
+      "active": 1,
+      "disagreement": 0.3,
+      "se": 0.009283874984064923,
+      "unadjusted": 0.89607,
+      "family": 0.5801,
+      "mde80_all_active": 0.035881830277106536
+    },
+    {
+      "active": 0.8,
+      "disagreement": 0.12890625,
+      "se": 0.00608563139287051,
+      "unadjusted": 0.95131,
+      "family": 0.78229,
+      "mde80_all_active": 0.023520738176980614
+    },
+    {
+      "active": 0.8,
+      "disagreement": 0.3,
+      "se": 0.009283874984064923,
+      "unadjusted": 0.71885,
+      "family": 0.34323,
+      "mde80_all_active": 0.035881830277106536
+    },
+    {
+      "active": 0.5,
+      "disagreement": 0.12890625,
+      "se": 0.00608563139287051,
+      "unadjusted": 0.65245,
+      "family": 0.32925,
+      "mde80_all_active": 0.023520738176980614
+    },
+    {
+      "active": 0.5,
+      "disagreement": 0.3,
+      "se": 0.009283874984064923,
+      "unadjusted": 0.3802,
+      "family": 0.10536,
+      "mde80_all_active": 0.035881830277106536
+    }
+  ],
+  "design": "estimation only"
+}

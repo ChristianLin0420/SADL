@@ -1,0 +1,17 @@
+arm,n,maxdiff,old_mismatch,replay,suffix,renew
+100,128,0,3,81,2,74
+101,128,0,0,80,6,69
+A,128,0,2,75,3,67
+H,128,0,2,74,4,66
+base_off,128,0,2,78,4,72
+direct_off,128,0,1,77,3,73
+directlearn_off,128,0,3,80,8,77
+distill_off,128,0,2,79,9,79
+fixed_off,128,0,0,81,10,75
+grid_off,128,0,2,80,9,71
+learn_off,128,0,1,75,8,71
+random_off,128,0,4,82,4,76
+replay_off,128,0,1,76,6,76
+shuffle_off,128,0,2,80,6,80
+unproj_off,128,0,1,75,7,75
+weak_off,128,0,3,78,10,74

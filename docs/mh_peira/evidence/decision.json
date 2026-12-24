@@ -1,0 +1,19 @@
+{
+  "core_runs": 400,
+  "expected_core_runs": 400,
+  "matched_initialization_runs": 80,
+  "frequency_runs": 384,
+  "expected_frequency_runs": 384,
+  "baseline_initialization_susceptibility_supported": false,
+  "stationary_joint_contact_saddles": 0,
+  "high_frequency_deltas": [
+    0.012457442029657262,
+    0.012303223972926158,
+    0.01109513422623376,
+    0.012435291848612806
+  ],
+  "frequency_preservation_supported": true,
+  "recommendation": "NO-GO for the full hypothesis; review failure modes before visual training",
+  "improvement_in_confirmed_initialization_setting": false,
+  "object_readout_improvement_supported": true
+}

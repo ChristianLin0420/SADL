@@ -1,0 +1,292 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.87in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,graphicx,hyperref}
+\definecolor{ink}{HTML}{122E48}\definecolor{teal}{HTML}{006F68}
+\hypersetup{colorlinks,urlcolor=teal,pdftitle={Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\small\color{teal}CONDITIONAL PREDICTIVE ALIGNMENT}\rhead{\sffamily\small SYNTHETIC STUDY \quad / \quad FOR REVIEW}
+\lfoot{\sffamily\small\color{teal}Theory and synthetic evidence}\rfoot{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sub}[1]{\par{\large\bfseries\sffamily\color{teal}#1\par}}
+\newcommand{\hd}[1]{\clearpage{\LARGE\bfseries\sffamily\color{ink}#1\par}\medskip}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\pr}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\op}{\mathrm{op}}\newcommand{\norm}[1]{\lVert#1\rVert}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+\sub{When does lost object information change a decision?}
+An encoder can retain the robot arm while losing the state needed to decide when the arm moves an object. Can an observable conditional prediction signal turn that locked solution into an unstable one and reduce the minimum cost achievable from the code? We link identification, curvature, subspace recovery and decision risk. Each link has a counterexample or a measurable failure condition.
+
+\textbf{Decision. Hold visual training.} With two available slots, we prove a strict but inferior local minimum, a calculable loss of stability and a decision gap. The joint predictor escapes in 578 updates at $1.5\lambda_c$. In 224 simulator fits, ordinary H1 already acquires the object. The added term weakens arm retention in four seeds and has no resolved CPA-specific advantage. Pages 6--8 give additional proofs. Pages 9--13 separate controlled evidence from transfer.
+
+\sub{1 \quad A contact mechanism invisible to first-order moments}
+Let $X\sim\mathcal N(0,I_m)$ contain independent standardized two-dimensional arm $U$, object $V$, and nuisance coordinates, up to an unknown orthogonal mixing. Denote their physical subspace projectors by $P_A,P_O$. Write $R=Q^\top X=(U-V)/\sqrt2$ and $P_R=QQ^\top$. Let $C=\mathbf1\{\norm R\le\tau\}$ and $p=\pr(C=1)$ for $0<\tau<\infty$. A randomized command $a$ is independent of $X$, has mean zero and covariance $I$. A fixed observable next-view feature satisfies
+\[
+Y=f(X)+(D+C K)a+\xi,\qquad \E[\xi a^\top|X]=0,\qquad K\ne0 .
+\]
+$D$ contains ordinary arm actuation. The moment estimator sees $X,a,Y$ only. It uses a frozen observation map for $Y$ to prevent an encoder that drops the object from also erasing its own learning target.
+
+Let $Z=\operatorname{vec}(Ya^\top-\E[Ya^\top])$ and $k=\operatorname{vec}(K)$. Then $\E[Z|X]=(C-p)k$. By sign symmetry $\E[XZ^\top]=0$. Thus a linear cross-moment test cannot detect this switch. A nonlinear predictor, including the earlier quadratic critic, can still respond to it.
+
+\sub{2 \quad Exact localization by a second-order operator}
+Define observable matrices
+\[
+T_j=\E[Z_j(XX^\top-I)],\qquad H=\sum_j T_j^2 .
+\]
+Gaussian independence gives $X=QR+X_\perp$, with $X_\perp$ independent of $R$. All transverse and cross terms vanish. Rotational symmetry within the contact plane gives
+\[
+T_j=-k_j\kappa P_R,\qquad
+\kappa=p-\tfrac12\E[C\norm R^2]=s e^{-s},\qquad s=\tau^2/2 .
+\]
+Indeed $\norm R^2/2$ is exponential with mean one and $\int_0^s u e^{-u}du=1-(1+s)e^{-s}$. Hence $H=hP_R$ with $h=\kappa^2\norm{k}^2$. The contact plane is identified as a subspace. Arbitrary rotations within the plane are unidentifiable. The argument uses randomized commands and a single modulated channel. It requires no fitted contact labels.
+
+\hd{From identification to a change in stability}
+\sub{3 \quad The missing object subspace}
+Assume the retained arm span is known for analysis. It could be estimated from a separate constant-actuation environment if available. The dominant unconditional action span alone can be biased by $pK$. This assumption must be tested, including teacher error. The geometry of the difference coordinates implies
+\[
+(I-P_A)H(I-P_A)=\tfrac{h}{2}P_O .
+\]
+Thus the only nonzero eigenvalues off the incumbent span are $h/2$ on the missing object dimensions. For an incumbent-preserving orthogonal projector $P$ define
+\[
+\mathcal E(P)=\tr[(I-P)H]=h\,\E\norm{R-Q^\top PX}^2
+=\tfrac h2\,\tr[(I-P)P_O] .
+\]
+The middle equality uses whitening. The last uses $PP_A=P_A$. Retaining the arm and both independent object directions requires rank at least four. A rank-three code retaining the full arm has $\mathcal E(P)\ge h/2$. Never demand full recovery there.
+
+\sub{4 \quad Encoder loss and a falsifiable curvature threshold}
+Let $L_0$ be the actual population baseline objective restricted to a fixed-rank, arm-preserving manifold. It can include prediction, scalar CPA alignment and regularization wherever twice differentiable. Introduce a direct encoder term
+\[
+L_\lambda(P)=L_0(P)+\lambda\mathcal E(P).
+\]
+For a full-row-rank linear encoder $W$, $P=W^\top(WW^\top)^{-1}W$. This formulation is invariant to invertible changes of code coordinates. Its additional gradient acts before any downstream predictor is fitted.
+
+Suppose $P_0$ is stationary for $L_0$, contains the arm and otherwise spans nuisance directions orthogonal to the object. Rotate one unit nuisance direction $u$ into one unit object direction $v$ along $u_\theta=u\cos\theta+v\sin\theta$. This preserves the arm and rank. The restricted interaction penalty is stationary at $P_0$ and
+\[
+\mathcal E(P_\theta)-\mathcal E(P_0)=-\tfrac h2\sin^2\theta,\quad
+L_\lambda''(0)=b-\lambda h,\qquad b=L_0''(0).
+\]
+Therefore $\lambda h>b$ gives strict negative curvature on this path. If $b>0$, crossing $b/h$ reverses its sign. A strict local minimum requires checking all feasible directions for the baseline. Exact deterministic descent can remain at a stationary point even with negative curvature.
+
+\textbf{Scope.} Pages 3 and 6 derive $b$ and the optimized predictor response for a tied model with direct H1. Page 11 studies a simulator restriction. Frozen auxiliary moments give first derivatives only. If the baseline is moving, call this a directional curvature diagnostic. The scalar threshold alone does not prove convergence of joint nonlinear training.
+
+\hd{A strict lock-in example with spare capacity}
+\sub{A population model where the threshold is calculable}
+Write $X=(U,V,F)$ with three independent two-dimensional standard Gaussian blocks. $F$ is a competing directly actuated factor. For independent standardized commands $a=(a_1,a_2)$ with two two-dimensional blocks, consider a single training transition
+\[
+Y_U=.5U+.35a_1+\xi_U,\quad Y_V=.8V+C a_2+\xi_V,\quad
+Y_F=.5F+\sqrt{.35}a_1+\xi_F .
+\]
+Choose $p=.05$ and independent-of-input centered Gaussian noise with covariance $I-\operatorname{Cov}(Y-\xi)$, positive definite with minimum eigenvalue .2775. Thus both views have identity covariance. This specifies a one-step pair law. Iterating it need not preserve Gaussianity. Work up to common orthogonal mixing and constrain the code to contain $U$ plus any two orthonormal directions in the $F,V$ space. It has room for all of $U,V$.
+
+\textbf{Baseline.} Minimize population squared error from a tied encoder $W$ with $WW^\top=I_4$ and a fully optimized additive linear predictor from $(WX,a)$ to $WY$. Add weight $\omega=.1$ times direct H1 energy with ridge $\rho=.1$. The population standard-deviation floor at one is constant. This controlled baseline uses the trace energy implemented in the research code. Code scale, the predictor family and the complete arm constraint are explicit restrictions.
+
+\textbf{Derivation.} Put $A=\E[YX^\top]$ and $\bar D=\E[Ya^\top]$. The prediction loss is $4-\norm{WAW^\top}_F^2-\norm{W\bar D}_F^2$ by orthogonal regression. With $S=2WAW^\top,N=2I$, H1 energy is $-\tr(WAW^\top)/(2+\rho)+4\rho$. Write $x_i=\sin^2\theta_i$ for the object fractions of the two free axes in principal-angle coordinates relative to $F$. The free eigenvalues of $WAW^\top$ are $.5+.3x_i$. Per free axis, additive action energy is $.35(1-x_i)+p^2x_i$. Here $\|K\|_F^2=2$. Page 2 gives the loss difference from retaining only $U,F$:
+\[
+L_\lambda-L_\lambda(0)=\sum_{i=1}^2[(d-\lambda h/2)x_i-.09 x_i^2],
+\quad d=.35-p^2-.30-\frac{.30\omega}{2+\rho}=.0332143 .
+\]
+Since $0<d<.09$, at $\lambda=0$ the incumbent is a strict local minimum on subspaces, yet the object solution is better by .113571. The object code is globally optimal because each concave quadratic has its smaller endpoint at $x=1$. The barrier disappears at $\lambda_c=2d/h$. Above it the loss is strictly decreasing in both object fractions. The example is stable to scalar parameter changes that preserve the strict inequalities within this family.
+
+\textbf{Escape time.} For Euclidean angle gradient flow on the two principal rotations, $m=\lambda h/2-d>0$ gives $\dot x_i=4x_i(1-x_i)(m+.18x_i)$. Integrating the log odds gives time to $x_i\ge1-\epsilon$ at most
+\[
+ \frac{1}{4m}\left[\log\frac{(1-\epsilon)(1-x_i(0))}{\epsilon x_i(0)}\right]_+ .
+\]
+Both initial overlaps must be nonzero for full recovery. At equality the quadratic curvature vanishes but the negative fourth-order term remains. Above threshold the incumbent is a strict local maximum on these free subspaces. The finite-step extension on page 6 treats a jointly fitted population head.
+
+\hd{A prediction we can test before tuning}
+\sub{Population calculations only}
+\includegraphics[width=\linewidth]{figures/landscape.pdf}
+The right panel magnifies the local barrier by restricting the vertical range. The loss changes as one axis moves toward an object direction, holding the second axis at the incumbent. The full angle computation uses the matrix objective. The horizontal zero level marks the original code for each weight.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Weight relative to $\lambda_c$ & Analytic curvature & Finite difference & Full two-axis gain\\\midrule
+0 & .066429 & .066429 & .113571\\
+.5 & .033214 & .033214 & .146786\\
+1 & .000000 & .000000 & .180000\\
+1.5 & $-.033214$ & $-.033214$ & .213214\\
+2 & $-.066429$ & $-.066429$ & .246429\\\bottomrule
+\end{tabular}
+\end{center}
+At $p=.05$, $h=.00474896$ and $\lambda_c=13.98803$ in these units. This weight is specific to the stated normalization. It is not a recommendation for the archived simulation. The barrier at zero auxiliary weight peaks at $x=d/.18$ or about $25.4$ degrees along either axis. Initial overlap below that value decays under baseline angle flow. Above threshold every interior overlap grows.
+
+\textbf{Checks.} For 303 angle pairs per weight across five weights, the maximum discrepancy between the matrix loss difference and the polynomial was below $1.1\,10^{-15}$. Central differences used step $10^{-4}$ radians. These are arithmetic checks of the derived equations. The same assumed moments enter both computations. The independent sample and simulator tests appear later.
+
+\textbf{What would refute transfer?} The archived simulator uses a common command for arm and object, temporal dependence, additive observation noise and partially observed contact. Those changes can destroy stationarity, introduce mixed derivatives, or rotate the identified span. We isolate the common command analytically. The numerical threshold above was fixed in the preceding proposal. We assign no such value to the simulator.
+
+\hd{Recovery, decision risk and failure conditions}
+\sub{5 \quad Finite estimation error and representation recovery}
+Estimate each $T_j$ independently on two episode folds, using an unbiased sample covariance of $(Ya^\top)_j$ and $XX^\top$ with independent sampling units. Form
+\[
+\widehat H=\tfrac12\sum_j(\widehat T_{j,1}\widehat T_{j,2}+\widehat T_{j,2}\widehat T_{j,1}).
+\]
+With unbiased independent folds its expectation is $H$. It need not be positive semidefinite. Clipping eigenvalues changes this statement. If both fold errors have operator norm at most $\epsilon_j$, expansion and submultiplicativity give
+\[
+\|\widehat H-H\|_{\op}\le e=\sum_j(2\|T_j\|_{\op}\epsilon_j+\epsilon_j^2).
+\]
+Let $\widehat P$ be an $\eta$-approximate maximizer of $\tr(P\widehat H)$ over rank-$r$ arm-preserving codes, $r\ge4$. Comparing it with a feasible projector containing both arm and object gives
+\[
+\mathcal E(\widehat P)\le2re+\eta,\qquad
+\tr[(I-\widehat P)P_O]\le(4re+2\eta)/h .
+\]
+For joint-loss training, an optimization gap $\eta_L$ and a baseline advantage of at most $B$ over that comparator give $\mathcal E(\widehat P)\le 2re+(B+\eta_L)/\lambda$ by the same comparison. This is an oracle inequality. Obtain a useful data-dependent bound on $B$, estimation error and training gap before claiming algorithmic recovery.
+
+\sub{6 \quad A selective decision problem with an explicit link}
+For a controlled one-step task let abstaining cost zero and intervening cost $c-gC$, with $0<c<g$. A fixed direction is beneficial on contact. The full-state rule intervenes exactly on contact. With only arm and independent nuisance, the Bayes excess cost is
+\[
+\E\min\{(g-c)q(U),\ c[1-q(U)]\}>0,\qquad q(U)=\pr(C=1|U).
+\]
+Both alternatives have positive conditional error since the Gaussian object has full support. This lower bound holds for every arm-only decision rule, even with an ideal downstream head.
+
+A code retaining an estimate $\widehat R=Q^\top PX$ can intervene when $\norm{\widehat R}\le\tau$. The cost gap to the full-state rule is at most
+\[
+\max(c,g-c)\left[\pr(|\norm R-\tau|\le t)+\frac{\mathcal E(P)}{h t^2}\right]\qquad (t>0).
+\]
+Outside the boundary band an error requires displacement at least $t$. Apply Markov's inequality. The Rayleigh density is bounded by $e^{-1/2}$, giving an optimized $O((\mathcal E/h)^{1/3})$ upper bound. Exact recovery gives zero excess cost. The norm test is invariant to contact-plane rotation. Its implementation still needs a fitted plane and threshold. This is an existence result for the code, not a guarantee for multistep physical regret.
+
+\makeatletter\let\ExpandableInput\@@input\makeatother
+\hd{Proof of stability with a learned predictor}
+\sub{Theorem 1 \quad The population barrier survives joint fitting}
+For a fixed code, concatenate the cross-moments into $T(W)=[WAW^\top,W\bar D]$. The input covariance is identity. Expanding the squared loss for head $B$ and completing the square adds exactly $\|B-T(W)\|_F^2$ to the profile. The baseline local minimum is strict on the Grassmannian. Indeed, any nearby two-plane has principal angles to $F$ by singular value decomposition of its projection onto $F$. In those coordinates the complementary projection has squared singular values $x_i$ and the diagonal block covariances on page 3 follow. Any nonzero nearby displacement has positive loss difference when $d-\lambda h/2>0$. In a local graph chart with displacement $J:F\to V$, $\sum x_i=\|J\|_F^2+O(\|J\|^4)$. Every free tangent has the same curvature per unit norm.
+
+At a fitted stationary point the second variation adds $2\|\delta B-DT[\delta W]\|_F^2$. Eliminating $\delta B$ gives the profile Hessian exactly. The joint Hessian is positive definite below the crossing in a fixed local gauge, and has a negative eigenvalue above it. The linearized gradient step has multipliers $1-\eta\mu$ for Hessian eigenvalues $\mu$. Thus for $0<\eta<2/\mu_{\max}$ a positive definite point attracts locally by continuity and contraction. A negative eigenvalue gives an expanding direction. At equality the profile has a descending fourth-order term. Free code rotations give equivalent representatives.
+
+\sub{Finite-step result on the aligned two-rotation family}
+Each axis separates. Write $x=\sin^2\theta$, $m=\lambda h/2-d$, $f=-mx-.09x^2$ and
+\[
+ t=(.5+.3x,\sqrt{.35}\cos\theta,p\sin\theta),\qquad
+ F=f+\|b-t\|^2.
+\]
+Inactive head entries stay optimal. Start with $b=t(\theta_0)$, $0<x_0<1$. For the five weights on page 4 and the history variants on page 7, $|m|<.068$. Simultaneous gradient descent at $\eta=.2$ keeps $b$ in the convex hull of the curve since $b^+=.6b+.4t$. We have $\|t'\|\le.67$, $\|t''\|\le.85$, diameter $\le1.23$, and $|f''|\le2(|m|+.18)+.18$. The Hessian norm along each step is bounded by
+\[
+ 2(1+.67^2)+2(1.23)(.85)+2(.068+.18)+.18<6 .
+\]
+Taylor's formula gives $F^+\le F-.08\|\nabla F\|^2$, including monotone decrease along the interpolating step from its start. For $m\ge0$, $f$ decreases in $x$, hence $x\ge x_0$. Also $f'=F_\theta+t'^\top F_b$, so $\|\nabla F\|^2\ge 4x(1-x)(m+.18x)^2/(1+.67^2)$. Until $x\ge1-\epsilon$, the step count is at most
+\[
+ \left\lceil\frac{(f(x_0)-f(1))(1+.67^2)}
+ {.32 x_0\epsilon(m+.18x_0)^2}\right\rceil+1.
+\]
+Summability forces $x\to1$. For $m<0$ and $x_0<-m/.18<1$, the interpolated descent cannot cross the higher barrier, so $x\le x_0$ and the same vanishing-gradient argument gives $x\to0$. Setting $b=t$ afresh gives the same proof for profiled descent. An exactly missing axis remains missing. These statements use deterministic population updates with separate angle coordinates.
+
+\hd{When conditioning helps and when it hurts}
+\sub{Corollary \quad A CPA-specific interval under informative history}
+\textbf{Supplementary construction after the primary test.} Generate a previous randomized command $B_0$ and put $F=\sqrt{.9}B_0+\sqrt{.1}\epsilon$ for independent standard Gaussian vectors. Keep the other inputs independent. The marginal law on page 3 is unchanged. For a negative control let the previous command be independent of all state. For a failure example generate $V$ in place of $F$ this way. The command precedes the current independent action. The moment operator is unchanged in all three cases.
+
+Let $R_B=\operatorname{Cov}(Y,B_0)\operatorname{Cov}(B_0,X)$ for standardized history. Removing fraction $\alpha$ of the history-predicted symmetrized cross moment while preserving the original noise moment adds $\alpha\omega\tr(WR_BW^\top)/(2+\rho)$ to the objective. This follows by substituting the cross-moment difference into the trace with $N=2I$. If $R_B$ has scalar competing and object blocks $r_F,r_V$ and no cross block, the slope and threshold become
+\[
+ d_\alpha=d+\alpha\omega(r_V-r_F)/(2+\rho),\qquad
+ \lambda_c(\alpha)=2d_\alpha/h.
+\]
+In the three examples $(r_F,r_V)$ are $(.45,0),(0,0),(0,.72)$, since the command-driven increment has conditional mean zero given the past. Full CPA and H1 with the same interaction term have opposite local stability precisely between their positive thresholds when $r_F>r_V$ and $d_1>0$. When $r_V>r_F$ the ordering reverses. Mixed blocks can destroy stationarity.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Past explains & H1 & Scalar $\alpha=.19$ & Full CPA\\\midrule
+Competing factor &13.988&12.273&4.963\\
+Independent &13.988&13.988&13.988\\
+Object &13.988&16.731&28.427\\\bottomrule
+\end{tabular}
+\end{center}
+At weight $6.994$, with history predicting the competing factor, full CPA reached .99 object fraction at update 1,534. H1 and scalar CPA both converged toward zero. On 262,144 fresh controlled draws the fixed norm rule had zero observed excess for full CPA and .05290 for H1. The latter exceeds the optimal arm-only gap because the fixed rule sometimes acts on insufficient evidence. With independent history there is no differential effect. With object history full CPA still failed at $1.5$ times the H1 threshold. These examples establish possibility and a failure mechanism. They do not identify which history a robot supplies.
+
+\sub{Two changes that break the argument}
+With the same command on both channels, the captured action energy gains $2\sqrt{.35}p\cos\theta\sin\theta$. Thus the profiled derivative at zero is $-2\sqrt{.35}p=-.059161$, even with the added penalty. For stop-gradient prediction the source alone differentiates the dynamic cross term, giving field $-.3(.5+.3x)\sin2\theta$ at the optimum, slope $-.3$ at zero. The action term enters through the detached target alone. This is a field calculation, not a Hessian.
+
+\hd{Identification, estimation and decision error}
+\sub{Proposition 2 \quad What the operator identifies}
+For any centrally symmetric $X$ and even switch, conditioning gives $T_j=k_j M$ where $M=\operatorname{Cov}(C,XX^\top)$ entrywise. Odd integrands cancel but $H=\|k\|^2M^2$ recovers exactly the range of $M$, which can include background. For example let an extra sign-symmetric coordinate be $S(1+C)$ with independent random sign $S$. Even after rescaling it has nonzero conditional variance contrast. With two independent Gaussian planes, equal switch probabilities and orthogonal response channels of equal norm, $H=h(P_1+P_2)$. Exchanging the hidden object designation leaves all observables unchanged, so no learner can always name the physical object without another cue.
+
+Independent centered additive observation errors on $X,Y$, independent also of each other, preserve the raw covariance $T$ by conditioning and centering. Input re-scaling $L$ instead sends $T_j$ to $LT_jL^\top$. Its range transforms by $L$ for invertible $L$ and pulling linear forms back uses $L^\top$. This need not restore the original plane. A fixed drift subtraction $BX+Da$ preserves the population covariance because $\E[Xa^\top|X]=0$ and $\E[aa^\top|X]=I$. If the estimated arm projector has error $\delta$ in operator norm, sandwiching $\widehat H$ by its complement changes the ideal sandwich by at most $e+2h\delta$ by telescoping. Call this $b$. Each leading unit vector $v$ has eigenvalue at least $h/2-b$ by the variational principle. Project its eigen-equation off the true object. The signal vanishes, giving $\|(I-P_O)v\|\le b/(h/2-b)$ for $b<h/2$. Summing squares gives the two-axis bound in finite.csv when $\delta=0$, capped at two. It is an oracle diagnostic.
+
+\sub{A sufficient sample requirement}
+Stack the $T_j$. Let $Z=\operatorname{vec}(Ya^\top)$ and $G=\operatorname{vec}(XX^\top)$. For independent copies define $V_*=\E\| (Z-Z')(G-G')^\top/2-T\|_F^2$. It is finite by Gaussian moments and a bounded switch. The usual unbiased sample covariance equals the average over random disjoint pairings of the mean of these pair kernels by counting pairs. Jensen and independence yield mean squared error at most $V_*/\lfloor n/2\rfloor$. Markov and a union bound give stacked error at most $u=\sqrt{2V_*/(\gamma\lfloor n/2\rfloor)}$ on both folds with probability $1-\gamma$. Cauchy--Schwarz on page 5 gives $e\le2\sqrt h\,u+u^2$. For $u\le.05\sqrt h$, $e\le.1025h$, sufficient for mean squared overlap above .93. Thus $\lfloor n/2\rfloor\ge800 V_*/(\gamma h)$ suffices. At fixed dimension, gain and confidence this scales as $O(p^{-2})$ for small $p$. This conservative sufficient bound supplies neither a necessary rate nor a certificate for correlated simulator windows.
+
+\sub{Cost with an estimated plane}
+Replace the error term on page 5 by $\E\|P_RX-\widehat P_R P X\|^2/t^2$, bounded in its numerator by $2\mathcal E(P)/h+2\|\widehat P_R-P_R\|_F^2$ by expansion and whitening. Minimizing $2e^{-1/2}t+D/t^2$ gives $t=(D e^{1/2})^{1/3}$. The fitted-rule risk is measured separately on independent queries.
+\hd{The threshold predicts population escape}
+\includegraphics[width=\linewidth]{figures/escape.pdf}
+
+\textbf{Left.} Exact population operator and optimized versus jointly learned additive head. Both angles start at .01 radians. The yellow trajectory remains near zero on this time scale. \textbf{Right.} Replace only $H$ by the raw two-fold estimate, allow all free rotations and keep the population baseline. Bars give one standard error over 16 random mixes. Normalization and initialization remain fixed across weights.
+
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+$\lambda/\lambda_c$ & Profile Hessian & Fixed head & Joint minimum$^\ast$ & Profile steps & Joint steps\\\midrule
+0 & .06643 & .07143 & .06626 & -- & --\\
+.5 & .03321 & .03821 & .03313 & -- & --\\
+1 & .00000 & .00500 & .00000 & -- & --\\
+1.5 & $-.03321$ & $-.02821$ & $-.03313$ & 555 & 578\\
+2 & $-.06643$ & $-.06143$ & $-.06627$ & 317 & 335\\\bottomrule
+\end{tabular}
+\end{center}
+$^\ast$Minimum eigenvalue in the two-angle plus 32-head-parameter chart. Steps count the first crossing of .99. A dash means no crossing by update 2,200. The exactly zero start stayed at zero for every setting. At equality, the perturbed joint fraction moved from .0001000 to .0001033. An arbitrarily slow departure is consistent with vanishing quadratic curvature. Float64 differentiation of the direct solve and block elimination agreed within $10^{-12}$. The frozen-head curvature is positive at the true crossing.
+
+\sub{A noisy intervention can move a stationary point}
+In the right panel each update projects the exact profiled negative gradient onto directions orthogonal to the retained plane, then re-orthonormalizes the two free rows. At 131,072 pairs per fold the final object fractions at ratios $.5,1,1.5$ were .168, .875 and .999. At 4,096 pairs they were .695, .635 and .617. In particular a below-threshold movement with an estimated operator does not falsify the exact population calculation. A perturbation $\Delta H$ contributes $-2\lambda v^\top\Delta H u$ to the first derivative at the incumbent, bounded by $2\lambda\|\Delta H\|_{\op}$. Its curvature contribution is bounded by $4\lambda\|\Delta H\|_{\op}$ by differentiating the rotation twice. A nonzero slope removes the stationary point used by the theorem.
+
+\hd{Decision value depends on sample size}
+\includegraphics[width=\linewidth]{figures/finite.pdf}
+
+Solid curves use clean views. Dashed curves add independent Gaussian noise with standard deviation .3 to both views and the test input. The denominator is the clean arm-only Bayes gap. Each of 16 orthogonal mixes uses two independent folds, nested sample sizes, a known arm constraint and 32,768 separate test queries. With $c=.25,g=1$, $q(U)$ is the CDF of a noncentral $\chi^2_2(\|U\|^2)$ at $2\tau^2$ by conditioning on the Gaussian object. Integrating page 5 over $\|U\|^2\sim\chi^2_2$ gives the Bayes column. The fitted test uses $\|\widehat P_R P X\|\le\tau$ with known radius. There is no fitted contact label or goal-dependent policy.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrr}\toprule
+Contact & Arm Bayes & MC check & Plane overlap & Object overlap & Clean risk & Noisy risk\\\midrule
+1\% & .00750 & .00749 & .439 & .528 & .00993 & .0097\\
+5\% & .03750 & .03753 & .992 & .990 & .01120 & .0328\\
+20\% & .12946 & .12940 & 1.000 & 1.000 & .00406 & .0645\\\bottomrule
+\end{tabular}
+\end{center}
+All overlap columns use 131,072 clean pairs per fold. Conditional on the fitted maps, individual clean or noisy excesses lie in $[0,.75]$. For each of 24 cross-fit cells, Hoeffding on $16\times32768$ independent queries and a union bound give a simultaneous 95\% upper endpoint equal to the mean plus $.75\sqrt{\log(24/.05)/(2\cdot16\cdot32768)}=.00182$. This certifies the conditional average for these fits under the specified law. It excludes training-seed uncertainty and does not apply to adaptive simulator choices.
+
+At 5\%, mean trace was .00950 for cross-fit, .01934 for same-fold, .01434 for pooling, against truth .00950. Cross-fit trace SD was .00068. Mean eigengap was .00389. The pooled plane had lower cost (.00988) despite bias. Linear and same-fold costs were .04565 and .01305. At 1\% the oracle subspace bound saturates at two. At 5\% and 20\% its mean is .978 and .029 missed dimensions. The conservative sufficient $n$ on page 8 is not claimed to hold here.
+
+An independent 4,096-pair arm-only pilot observed $.35aU_{\rm basis}+\xi$ in mixed coordinates with unit Gaussian noise. Using its cross-covariance span at 5\% gave .998 arm, .984 object overlap and .01143 cost. Using the mixed unconditional response gave .581, .565 and .01033. A random retained plane gave .745, .732 and .01024. A good relative-coordinate rule can coexist with poor absolute state retention.
+
+\hd{Transfer to the shared-command simulator}
+\includegraphics[width=\linewidth]{figures/transfer.pdf}
+
+The archive uses $\rho_U=.92$, $\rho_V=.995$, a common .35 command gain, sparse contact and four .2-persistent distractors with noise scale 1.5. A fixed orthonormal mixing embeds the eight states in 32 sensor channels with .05 noise. Across 16 previously used development seeds, mean contact was 5.34\%. At rank four we initialize two arm directions plus two distractors with 1\% object power each. This controlled start uses known mixing. It permits acquisition from weak initial content. No previously readable object was erased for this experiment.
+
+\sub{A necessary premise fails}
+On 128 fresh trajectories per seed, we profiled an additive least-squares head at the pure arm and two-distractor restriction, included H1 or residual H1 and a 4,096-direction variance floor. We differentiated through the head fit. Mean H1 gradient norm was .00342 and mean minimum two-angle curvature was $-.9821$. All 16 curvatures were negative, the largest $-.9533$. Replacing distractors by objects lowered loss by 1.1994 on average. These are empirical derivatives of a restriction. The nonlinear Adam trajectory with moving moments has no certified stationary point here.
+
+\sub{What the measured operator sees}
+Fit eight uncentered principal components, whiten inputs and regress next components on inputs and actions on fold 401. On folds 402 and 403 form moments of the residual response times the action, then pull the operator back to sensor coordinates. Mean overlap with the physical difference plane was .571, compared with .368 after action shuffling, .438 for a linear moment and .766 for same-fold squares. Under an extra arm gain switch it fell to .311 and with a slow competing actuator to .372. Absent and universal contact gave .449 and .308 even though the population switch signal vanishes. Unit-norm scaling can amplify such sampling noise.
+
+\textbf{Failure localization.} Four CPA+H encoders had condition numbers above 20 and arm $R^2$ below .70. All others had condition numbers below 2.1. This association does not establish causation. The exact projector is scale invariant, but its gradient involves the inverse row Gram matrix. The simulator optimizer does not enforce the arm-preserving manifold.
+
+\hd{A fixed planner gives an inconclusive contrast}
+\includegraphics[width=\linewidth]{figures/decision.pdf}
+
+For each seed and panel use 96 starts and 32 five-command proposals. Restrict the primary comparison to the two indices chosen by the archived C10 whole-code and paired heads. Keep duplicates and use each new model's whole-code Euclidean goal distance under its own rollout. The opposite goal uses its own archived pair. The method never sees counterfactual outcomes. We reproduced all 6,144 archived primary regrets to $10^{-10}$. Regret subtracts the minimum realized final object distance over all 32 choices, hits require distance at most .20, and travel is net arm displacement. The expected column below instead averages distance across 128 shared futures before subtracting the best expected distance.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Balanced pair & Object $R^2$ & Arm $R^2$ & Regret & Expected & Hit \% & Travel\\\midrule
+\ExpandableInput{table.tex}
+\bottomrule\end{tabular}
+\end{center}
+Intervals use 30,000 paired seed resamples and the 95th percentile of the maximum absolute centered deviation scaled by the original standard errors across 130 contrasts. These are approximate development intervals. Zero observed variation gives no distribution-free guarantee. The dashed line marks the .02 travel margin. CPA+H minus CPA gave $-.00187$ regret $[-.00764,.00390]$, $-.03159$ object $R^2$ $[-.08498,.02179]$ and $+.01173$ travel $[-.00601,.02947]$. Against H1+H, regret changed by $-.000015$ $[-.00378,.00375]$. Neither required improvement cleared zero.
+
+\hd{What the evidence supports}
+\sub{Decompose the downstream failure}
+The balanced pair contains a hit on 5.66\% of tasks versus 34.90\% for all candidates. The two archived choices coincide on 3.45\%. CPA and CPA+H both hit 42 of 1,536 balanced starts. Relative to CPA, 21 realized distances improved and 22 worsened. On starts where both CPA and H1 incurred positive regret, the seed-average gain and harm frequencies were 1.96\% and 1.87\%. Mean excess regret over the worst five changes per seed was .0659. The first-step contact subset had mean regret .4756 for CPA and .4704 with the operator.
+
+\begin{center}
+\begin{tabular}{llrrrr}\toprule
+Candidates & Panel & CPA regret & CPA+H regret & CPA travel & CPA+H travel\\\midrule
+Two & Balanced & .25168 & .24981 & .29930 & .31103\\
+Two & Natural & .09050 & .09150 & .32389 & .33829\\
+All 32 & Balanced & .27152 & .29362 & .28009 & .39527\\
+All 32 & Natural & .09650 & .09446 & .29022 & .38906\\\bottomrule
+\end{tabular}
+\end{center}
+The natural-pair regret difference was $+.00100$ $[-.00165,.00364]$ and clears the .005 margin versus CPA. The upper travel endpoint exceeded .02 on both panels. With all choices exposed, balanced regret and travel both worsened. The decision threshold proved for the one-step Gaussian model has no authority over this planning problem.
+
+\sub{What was matched}
+The 14 methods shared initialization, 800 updates, windows, projection draws and a tanh head with 32 hidden units. SV uses prediction and the variance floor. SG detaches the future and omits the floor. H1 adds alignment, scalar removes .19 of the history-predicted cross term, and CPA removes the full term. $+H$ adds the missed-trace loss at weight .1 after Frobenius normalization. The oracle uses the true physical difference plane for diagnosis only. Inverse, bilinear and quadratic are H1 controls with a linear inverse head, an action--code product predictor, or a quadratic residual-response regressor. They test mechanisms and differ in head capacity. They are not reproductions of entire published systems.
+
+\sub{Claim boundary and recommendation}
+The candidate contribution is the connection between an observable even interaction, a change in local stability, and a necessary decision gap in one specified model. The moment has precedent in \href{https://escholarship.org/content/qt38m3m5pq/qt38m3m5pq.pdf}{principal Hessian directions}. \href{https://arxiv.org/abs/2605.17671}{PEIRA} motivates the alignment energy. \href{https://arxiv.org/abs/2611.35007}{The Content-Geometry Tradeoff} motivates measuring lost content separately from geometry. \href{https://arxiv.org/abs/2609.31161}{I Act Therefore I Am} and \href{https://arxiv.org/abs/2610.07540}{Preserving Unstable Modes} motivate the action and inverse controls. We make no priority claim.
+
+\textbf{Hold visual training.} The existing width-four simulator provides no evidence that H1 remains locked. The interaction term alone can break the controlled barrier. The incremental role of conditioning depends on which factor history predicts. A stronger empirical claim would require independently measured history asymmetry, a stable baseline at sufficient capacity and reliable arm preservation before downstream testing. No new task or planner was selected after seeing the result.
+\end{document}

@@ -1,0 +1,13 @@
+panel,controller,arm,host_wins,wins,losses,net_pp,win_all_3,lose_all_3,hindsight_max_gain_pp
+development,direct,J,261,22,30,-2.66667,2,1,7.33333
+development,direct,forward,261,21,31,-3.33333,0,2,7
+development,direct,S,261,14,29,-5,0,1,4.66667
+development,cem,J,238,21,78,-19,0,3,7
+development,cem,forward,238,25,64,-13,0,2,8.33333
+development,cem,S,238,20,87,-22.3333,0,5,6.66667
+official,direct,J,257,16,33,-5.66667,0,1,5.33333
+official,direct,forward,257,17,22,-1.66667,0,1,5.66667
+official,direct,S,257,14,31,-5.66667,0,2,4.66667
+official,cem,J,241,17,88,-23.6667,0,4,5.66667
+official,cem,forward,241,19,86,-22.3333,1,2,6.33333
+official,cem,S,241,28,77,-16.3333,1,1,9.33333

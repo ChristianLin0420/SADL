@@ -1,0 +1,17 @@
+domain,actor,success
+paired,ref,0.25976562
+paired,continue,0.27148438
+paired,actor,0.26953125
+paired,bc,0.23828125
+paired,cpa,0.28320312
+paired,fork,0.27539062
+paired,weighted,0.28125
+paired,replay,0.27148438
+native,ref,0.86523438
+native,continue,0.85742188
+native,actor,0.85546875
+native,bc,0.80664062
+native,cpa,0.84179688
+native,fork,0.85546875
+native,weighted,0.84765625
+native,replay,0.86132812

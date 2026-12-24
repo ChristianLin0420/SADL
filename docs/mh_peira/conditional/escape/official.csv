@@ -1,0 +1,13 @@
+seed,menu,arm,model,seconds,reference,wins,gained,lost,changed
+3072,transform,primary,cpa_0.25,0.07414865494,82,87,7,2,78
+3072,transform,best,setloss,0.0807967186,82,78,5,9,74
+3072,actors,primary,cpa_3,0.7574951649,82,83,3,2,52
+3072,actors,best,rank,1.203906536,82,83,4,3,58
+3073,transform,primary,cpa_0.25,0.07836031914,82,81,6,7,76
+3073,transform,best,setloss,0.06971526146,82,85,7,4,68
+3073,actors,primary,cpa_3,0.8035724163,82,84,3,1,52
+3073,actors,best,rank,1.275568485,82,84,4,2,45
+3074,transform,primary,cpa_0.25,0.1440913677,82,87,8,3,77
+3074,transform,best,setloss,0.146337986,82,83,7,6,72
+3074,actors,primary,cpa_3,1.38962698,82,84,4,2,60
+3074,actors,best,rank,1.229382992,82,84,5,3,54

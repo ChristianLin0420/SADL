@@ -1,0 +1,325 @@
+{
+  "eps": 0.015,
+  "gap": 0.013992145115020102,
+  "n": 128,
+  "sd": {
+    "all": 0.05725187076049653,
+    "residual": 0.025576368178477527,
+    "H1": 0.0193037293129463,
+    "protected": 0.014665015855437027,
+    "light": 0.020285012036785136,
+    "dual": 0.01084994057225659,
+    "resCPA": 0.0228827306542168
+  },
+  "allowed": 2,
+  "power": 0.8625219144233731,
+  "detectable": 0.017871964183311804,
+  "weights": {
+    "0.94": {
+      "candidate": {
+        "CPA": 0.031044576850140716,
+        "CheckCPA": 0.9689554231498593
+      },
+      "all": {
+        "CPA": 0.035793499952160295,
+        "All": 0.9642065000478397
+      },
+      "residual": {
+        "CPA": 0.09478366076549945,
+        "CheckResH1": 0.9052163392345005
+      },
+      "H1": {
+        "CPA": 0.0629685811878503,
+        "H1": 0.9370314188121497
+      },
+      "protected": {
+        "CPA": 0.07112807674499445,
+        "CheckH1": 0.9288719232550056
+      },
+      "light": {
+        "Light03": 0.31499100330917185,
+        "H1": 0.6850089966908282
+      },
+      "dual": {
+        "DualCPA": 0.9907394390755526,
+        "CheckResH1": 0.00926056092444738
+      },
+      "resCPA": {
+        "CPA": 0.09418609723862778,
+        "CheckResCPA": 0.9058139027613722
+      }
+    },
+    "0.95": {
+      "candidate": {
+        "CPA": 0.008592519226778486,
+        "CheckCPA": 0.9914074807732215
+      },
+      "all": {
+        "CPA": 0.01345148154483223,
+        "All": 0.9865485184551678
+      },
+      "residual": {
+        "CPA": 0.0738085272097851,
+        "CheckResH1": 0.9261914727902149
+      },
+      "H1": {
+        "CPA": 0.04125624756812562,
+        "H1": 0.9587437524318744
+      },
+      "protected": {
+        "CPA": 0.04960481009372847,
+        "CheckH1": 0.9503951899062715
+      },
+      "light": {
+        "Light03": 0.2063782694338824,
+        "H1": 0.7936217305661176
+      },
+      "dual": {
+        "DualCPA": 0.7714939289771777,
+        "CheckResH1": 0.22850607102282228
+      },
+      "resCPA": {
+        "CPA": 0.07319711729698235,
+        "CheckResCPA": 0.9268028827030177
+      }
+    },
+    "0.96": {
+      "candidate": {
+        "CheckCPA": 0.803168168725242,
+        "CheckResH1": 0.196831831274758
+      },
+      "all": {
+        "All": 0.86357285483653,
+        "CheckResH1": 0.13642714516347
+      },
+      "residual": {
+        "CPA": 0.05283339365407074,
+        "CheckResH1": 0.9471666063459293
+      },
+      "H1": {
+        "CPA": 0.019543913948400934,
+        "H1": 0.9804560860515991
+      },
+      "protected": {
+        "CPA": 0.02808154344246249,
+        "CheckH1": 0.9719184565575375
+      },
+      "light": {
+        "Light03": 0.09776553555859298,
+        "H1": 0.902234464441407
+      },
+      "dual": {
+        "DualCPA": 0.5522484188788029,
+        "CheckResH1": 0.44775158112119706
+      },
+      "resCPA": {
+        "CPA": 0.05220813735533692,
+        "CheckResCPA": 0.9477918626446631
+      }
+    },
+    "0.965": {
+      "candidate": {
+        "CheckCPA": 0.6437371872799259,
+        "CheckResH1": 0.3562628127200741
+      },
+      "all": {
+        "All": 0.6921513852647934,
+        "CheckResH1": 0.30784861473520664
+      },
+      "residual": {
+        "CPA": 0.04234582687621356,
+        "CheckResH1": 0.9576541731237864
+      },
+      "H1": {
+        "CPA": 0.008687747138538591,
+        "H1": 0.9913122528614614
+      },
+      "protected": {
+        "CPA": 0.017319910116829502,
+        "CheckH1": 0.9826800898831705
+      },
+      "light": {
+        "Light03": 0.043459168620948264,
+        "H1": 0.9565408313790518
+      },
+      "dual": {
+        "DualCPA": 0.4426256638296156,
+        "CheckResH1": 0.5573743361703845
+      },
+      "resCPA": {
+        "CPA": 0.041713647384514205,
+        "CheckResCPA": 0.9582863526154858
+      }
+    },
+    "0.97": {
+      "candidate": {
+        "CheckCPA": 0.4843062058346097,
+        "CheckResH1": 0.5156937941653903
+      },
+      "all": {
+        "All": 0.5207299156930567,
+        "CheckResH1": 0.4792700843069433
+      },
+      "residual": {
+        "CPA": 0.031858260098356385,
+        "CheckResH1": 0.9681417399016436
+      },
+      "H1": null,
+      "protected": {
+        "CPA": 0.006558276791196511,
+        "CheckH1": 0.9934417232088035
+      },
+      "light": null,
+      "dual": {
+        "DualCPA": 0.3330029087804282,
+        "CheckResH1": 0.6669970912195717
+      },
+      "resCPA": {
+        "CPA": 0.031219157413691488,
+        "CheckResCPA": 0.9687808425863085
+      }
+    },
+    "0.975": {
+      "candidate": {
+        "CheckCPA": 0.32487522438929356,
+        "CheckResH1": 0.6751247756107064
+      },
+      "all": {
+        "All": 0.34930844612132006,
+        "CheckResH1": 0.6506915538786799
+      },
+      "residual": {
+        "CPA": 0.02137069332049921,
+        "CheckResH1": 0.9786293066795008
+      },
+      "H1": null,
+      "protected": null,
+      "light": null,
+      "dual": {
+        "DualCPA": 0.2233801537312408,
+        "CheckResH1": 0.7766198462687592
+      },
+      "resCPA": {
+        "CPA": 0.02072466744286877,
+        "CheckResCPA": 0.9792753325571313
+      }
+    },
+    "0.98": {
+      "candidate": {
+        "CheckCPA": 0.16544424294397742,
+        "CheckResH1": 0.8345557570560226
+      },
+      "all": {
+        "All": 0.17788697654958344,
+        "CheckResH1": 0.8221130234504166
+      },
+      "residual": {
+        "CPA": 0.010883126542642032,
+        "CheckResH1": 0.989116873457358
+      },
+      "H1": null,
+      "protected": null,
+      "light": null,
+      "dual": {
+        "DualCPA": 0.1137573986820534,
+        "CheckResH1": 0.8862426013179466
+      },
+      "resCPA": {
+        "CPA": 0.010230177472046057,
+        "CheckResCPA": 0.989769822527954
+      }
+    },
+    "0.99": {
+      "candidate": null,
+      "all": null,
+      "residual": null,
+      "H1": null,
+      "protected": null,
+      "light": null,
+      "dual": null,
+      "resCPA": null
+    }
+  },
+  "discrete": {
+    "0.94": {
+      "candidate": "CheckCPA",
+      "all": "All",
+      "residual": "CheckResH1",
+      "H1": "H1",
+      "protected": "CheckH1",
+      "light": "H1",
+      "dual": "CheckResH1",
+      "resCPA": "CheckResCPA"
+    },
+    "0.95": {
+      "candidate": "CheckCPA",
+      "all": "All",
+      "residual": "CheckResH1",
+      "H1": "H1",
+      "protected": "CheckH1",
+      "light": "H1",
+      "dual": "CheckResH1",
+      "resCPA": "CheckResCPA"
+    },
+    "0.96": {
+      "candidate": "CheckResH1",
+      "all": "CheckResH1",
+      "residual": "CheckResH1",
+      "H1": "H1",
+      "protected": "CheckH1",
+      "light": "H1",
+      "dual": "CheckResH1",
+      "resCPA": "CheckResCPA"
+    },
+    "0.965": {
+      "candidate": "CheckResH1",
+      "all": "CheckResH1",
+      "residual": "CheckResH1",
+      "H1": "H1",
+      "protected": "CheckH1",
+      "light": "H1",
+      "dual": "CheckResH1",
+      "resCPA": "CheckResCPA"
+    },
+    "0.97": {
+      "candidate": "CheckResH1",
+      "all": "CheckResH1",
+      "residual": "CheckResH1",
+      "H1": null,
+      "protected": "CheckH1",
+      "light": null,
+      "dual": "CheckResH1",
+      "resCPA": "CheckResCPA"
+    },
+    "0.975": {
+      "candidate": "CheckResH1",
+      "all": "CheckResH1",
+      "residual": "CheckResH1",
+      "H1": null,
+      "protected": null,
+      "light": null,
+      "dual": "CheckResH1",
+      "resCPA": "CheckResCPA"
+    },
+    "0.98": {
+      "candidate": "CheckResH1",
+      "all": "CheckResH1",
+      "residual": "CheckResH1",
+      "H1": null,
+      "protected": null,
+      "light": null,
+      "dual": "CheckResH1",
+      "resCPA": "CheckResCPA"
+    },
+    "0.99": {
+      "candidate": null,
+      "all": null,
+      "residual": null,
+      "H1": null,
+      "protected": null,
+      "light": null,
+      "dual": null,
+      "resCPA": null
+    }
+  }
+}

@@ -1,0 +1,143 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.78in,top=.76in,bottom=.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{17324D}
+\definecolor{jade}{HTML}{007B71}
+\definecolor{rust}{HTML}{AC3D20}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\sffamily\small\color{ink}CPA \quad / \quad Encoder dynamics}
+\fancyhead[R]{\sffamily\small\color{ink}PushT \quad / \quad Development study}
+\fancyfoot[L]{\sffamily\small\color{ink}Research review \quad $\cdot$ \quad Synthetic and visual evidence}
+\fancyfoot[R]{\sffamily\small\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{6pt}{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\topline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\captext}[1]{{\small\color{ink}#1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+{\sffamily\Large\bfseries\color{ink}Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+\vspace{5pt}
+{\sffamily\bfseries\color{rust}Recommendation \quad Hold Cube and confirmatory training.}\par
+Does prioritizing the pusher suppress an already learned object feature? Can a fixed conditional target restore that feature and improve the action chosen from the same commands? We separated these questions with a factorial experiment and a matched continuation. One development seed met the loss rule. Ordinary H1 recovered most of the apparent deficit once pressure stopped. The evidence supports reversible interference and a downstream tradeoff. It does not establish persistent visual lock-in or a CPA-specific rescue.
+\sect{What changed the interpretation}
+\textbf{The training distribution mattered most.} Heavy clips increased rotation error by .0611 across conditions. With heavy clips and no object cues, the strong-minus-weak pressure effect was .0082 on the qualification paths. Only seed 7540 passed all four criteria. Independent paths also showed higher error under pressure, but readout and path choice mattered.
+
+\textbf{A smaller loss can hide a weaker signal.} All 384 projected one-step tests lowered held-out loss. At the same step length a zero-target update won 348 comparisons. The loss decomposition on page 3 shows why.
+
+\textbf{The strongest positive observation was narrow.} On unfiltered matched pairs, fixed CPA raised individual success from 16.99\% to 21.29\%. Both methods solved both poses in 19/512 pairs. On natural starts CPA won 35 cases and lost 41 against H1. No continuation met the proposed three-point improvement over H1.
+\fig{pressure}
+\captext{A shows four seeds. The reference H1 uses ordinary clips. B shows factorial contrasts with paired, crossed seed--path percentile intervals. Positive means higher error. C uses a separate path panel for the one qualifying seed. Three overlapping lines originate at the same high-pressure checkpoint.}
+\sect{Scope and evidence}
+Four acquisition runs, 36 branches, 12 continuations with the auxiliary switched off halfway, and eight deterministic trajectory replays give 20,480 completed visual optimizer steps. The 3,600 synthetic cells and the scalar verification are separate. The 40 decision evaluations use prior development panels. All results are exploratory. No confirmatory or Cube starts were opened.
+\newpage
+\topline{1 \quad What can a conditional target identify?}
+For two visible starts sharing incumbent context $c$, sample commands from the same law given $c$, independent of the changing object pose and evaluation goal. Write $\phi_c=\phi-\E[\phi\mid c]$. With bounded measurements and finite second moments define
+\[
+ T(x)=\E[y(x,a)\phi_c(a)^\top\mid x],\qquad
+ t=B\,\mathrm{vec}(T(x_1)-T(x_0)),\quad p_\theta=Q(z_\theta(x_1)-z_\theta(x_0)).
+\]
+\textbf{Identification.} If $y=u(x)+v(c,a)+w(x,a)$, action centering removes $u$ and differencing cancels the common $v$. Linearity leaves the projected interaction of $w$ with the supported command basis. For $m$ independent commands, set $Y_i=y(x_1,a_i)-y(x_0,a_i)$. Expanding the sample covariance numerator gives
+$\sum_i Y_i\phi_i^\top-m\bar Y\bar\phi^\top$. The expected second term is $\E[Y\phi^\top]+(m-1)\E[Y]\E[\phi]^\top$, so division by $m-1$ is unbiased. Two independent banks permit cross-products even when labels are noisy. Basis support, matched resets and independent design data are essential.
+
+\textbf{Limits.} Two object states can have the same projected response. For example, with $y(o,a)=o+c(o)a$ and a common action law, any two distinct $o$ with $c(o)=0$ have identical response. If the controller sees only the recovered response and the same goal, two equiprobable states with disjoint successful actions have average success at most $1/2$. Indeed, the two success probabilities sum to at most one under a common policy. This counterexample applies even at zero conditional regression error. Additional encoder coordinates could still carry the missing state.
+\sect{When a learned head can suppress recovery}
+For a scalar feature $u$, decoder $v$, target $\beta>0$ and local restoring curvatures $\alpha,\gamma>0$, let
+\[
+ L=\tfrac12(uv-\beta)^2+\tfrac12\alpha u^2+\tfrac12\gamma v^2.
+ \quad \nabla L=\binom{(uv-\beta)v+\alpha u}{(uv-\beta)u+\gamma v},
+ \quad H(0)=\begin{pmatrix}\alpha&-\beta\\-\beta&\gamma\end{pmatrix}.
+\]
+The origin is stationary. The trace is positive and determinant is $\alpha\gamma-\beta^2$, giving a strict minimum for positive determinant and a saddle for negative determinant. At equality the excess is $[(\sqrt\alpha u-\sqrt\gamma v)^2+u^2v^2]/2$, strictly positive away from the origin. For $\gamma=0$ and $\beta>0$ the saddle remains. An already useful decoder gives a nonzero derivative at $u=0$.
+
+Fix $q>0$ instead and use $\lambda(qu-\beta)^2/2+\alpha u^2/2$. Setting $r=\alpha+\lambda q^2$ gives $\dot u+r u=\lambda q\beta$. Integrating from zero yields $u(t)=u_\infty(1-e^{-rt})$, $u_\infty=\lambda q\beta/r$. A positive threshold $\tau$ is crossed in finite time iff $\lambda q(\beta-q\tau)>\alpha\tau$. Subtracting the fixed point in gradient descent replaces $e^{-rt}$ by $(1-\eta r)^k$. For $0<\eta r\leq1$ the iterates are monotone. These are conditional scalar statements. We did not establish these restoring curvatures or stationarity in the transformer.
+
+\textbf{Verification.} We swept $\beta/\sqrt{\alpha\gamma}$ over .5, .9, 1, 1.1 and 2. Across 120 settings, gradient and Hessian discrepancies were at most $7.24\,10^{-11}$ and $2.23\,10^{-16}$. The 108 fixed-gain recurrences differed from the formula by at most $8.66\,10^{-15}$. Finite perturbations and 20 additional random starts per strength and head condition are archived.
+\newpage
+\topline{2 \quad Why a reliable gradient can mislead}
+Let $J$ be the Jacobian of protected outputs at the checkpoint. For $P=I-J^\top(JJ^\top)^\dagger J$, an SVD shows $P=P^\top=P^2$ and $JP=0$. Fix the anchors, $Q$, preprocessing and checkpoint before sampling. For $L=\E\|p-t\|^2/2$, exact aliasing gives $g=-\E[J_D^\top Q^\top t]$ for $D=z_1-z_0$. Missing input evidence, cancellation or overlap with the protected span can make $Pg=0$.
+
+For two independent unbiased gradient estimates,
+$\E\langle Pg_1,Pg_2\rangle=\langle P\E g_1,P\E g_2\rangle=\|Pg\|^2$.
+A squared norm adds $\mathrm{tr}(P\,\mathrm{Cov}(g_1)P)$. Sharing starts estimates $\E\|P\E[g_1\mid\text{starts}]\|^2$ under conditional independence, which includes across-start variance. Disjoint batches sampled without replacement from a fixed finite panel are a diagnostic approximation. The equality concerns independent draws.
+
+For a loss with $L_s$-Lipschitz gradient, integrating the gradient along $d=d_0-\eta Pg_1$ bounds the remainder by $L_s\|d\|^2/2$. Taking expectations for fixed independent $d_0$ gives
+\[
+ \E\Delta L\leq g^\top d_0-\eta\|Pg\|^2+(L_s/2)\E\|d\|^2.
+\]
+For a protected map with $M$-Lipschitz Jacobian at the post-H1 point, the extra correction $e$ has residual at most $\|Je\|+M\|e\|^2/2$ by the same integral argument. This covers truncation error and makes no claim about cumulative H1 drift. The implementation clips and checks finite steps, so the unbiased constant-step formula alone cannot certify it.
+\sect{The decisive control}
+For before and after predictions $p,p'$ on the same held-out pairs, expanding the squares gives exactly
+\[
+ L(p)-L(p')=\underbrace{\tfrac12\E(\|p\|^2-\|p'\|^2)}_{\text{shrinkage}}
+ +\underbrace{\E\langle p'-p,t\rangle}_{\text{target alignment}}.
+\]
+\fig{null}
+\captext{Exploratory controls use the same length .002 and the same protected space. Each point is one of 4 seeds $\times$ 3 checkpoints $\times$ 2 measurements $\times$ 16 disjoint-batch trials. Reuse across methods and checkpoints precludes treating 384 as independent replications.}
+Visual-moment loss fell .009622, consisting of .009648 shrinkage and $-.000025$ alignment. Grid loss fell .009218 with $-.000673$ alignment. Zero targets achieved .010643 and .009906. Mean matched decrease trailed the zero control in every seed. A decrease alone cannot diagnose recovery of object-dependent variation.
+\newpage
+\topline{3 \quad From synthetic modes to visual pressure}
+\fig{mechanism}
+\captext{A fixes $\alpha=\gamma=1$, $u_0=.001$ and $v_0=0$. Lines join sampled iterations. B compares independent-batch predictions with actual held-out changes. C shows paired effects relative to H1 after full loss. The response metric and the decision metric can move in opposite directions.}
+\sect{Controlled world model}
+Twenty paired seeds cross two radii (.35 and .9), three capacities (3, 4, 6), three evidence levels and ten methods. Contact rates were 8.16\% and 18.42\%. The controlled readout uses the known orthonormal mixing inverse and a radial feature after noisy 32-dimensional observation. This gives every method access to a contact feature. It tests last-layer allocation. We make no claim of end-to-end discovery. Swap the object across episodes within each split while holding arm, distractors and sensor noise fixed. The one-step action interaction is proportional to the difference in contact indicators. A separate noisy command bank estimates this scalar. Removing all object evidence yields zero pair differences and hence zero projected signal.
+
+For the fully lost initial feature, projected CPA cut response MSE by .0873 relative to H1 (paired seed interval .0785 to .0963). The object $R^2$ difference was $-.00058$ [$-.00225,.00098$]. Regret increased .00177 [.00037,.00317]. Replay improved object $R^2$ by .7093 and cut regret .01790. The nine-action readout uses separately fitted position and contact probes. Regret is excess squared terminal object distance. This is a case where a valid conditional target omits information required for the goal.
+\sect{Visual acquisition and competition}
+Train a 192-dimensional visual H1 encoder with weak color-moment cues for 768 updates. Each fork restores the optimizer, random state and moments. The bits in each branch key signify heavy sampling, object cue retained and strong pusher coefficient (1 versus .25). A ninth branch uses ordinary clips without auxiliary cues. At 1,024 steps, normalized rotation error compares predicted and true sine/cosine increments along 24 paths of 41 frames. Each readout is fit on separate images.
+\begin{center}\small
+\begin{tabular}{lrrrrl}\toprule
+Seed & Acquired & Strong growth & Pusher growth & Strong minus weak & Eligible\\\midrule
+7540 & .2975 & .1445 & $-.1651$ & .0590 & Yes\\
+7541 & .3294 & .0263 & $-.1422$ & $-.0054$ & No\\
+7542 & .3225 & .0191 & $-.1115$ & .0040 & No\\
+7543 & .3245 & .0511 & $-.2139$ & $-.0247$ & No\\\bottomrule
+\end{tabular}\end{center}
+Eligibility requires acquired error $\leq .90$, growth $\geq .10$, pusher growth $\leq .05$ and positive excess. Heavy sampling increased error .0611 [.0419,.0806]. Keeping object cues changed it by $-.0229$ [$-.0441,-.0012$]. The primary pressure contrast was .0082 [$-.0239,.0442$]. Four training seeds provide limited resolution. Cue-free continuation from the supervised acquisition yielded .2927 versus .3185 at acquisition.
+\newpage
+\topline{4 \quad Does the representation recover?}
+\textbf{Separate measurement panel.} In seed 7540 rotation error was .4422 at acquisition, .4551 at low pressure and .5236 at high pressure. The high-pressure growth of .0814 falls short of .10 on these paths. The original selection rule remains unchanged. Across all four seeds the high-minus-low differences here were .0685, .0667, .0106 and .0210. These paths support pressure sensitivity, with weaker evidence for a thresholded collapse.
+
+\textbf{Localization.} Under a second ridge convention, high pressure raised deployed-feature error from .4354 to .4869 in 7540. A random ReLU expansion gave .4106 to .4711. The preprojection readout moved from .3578 to .3424. The upstream features can therefore contain useful information despite interference in the deployed code. The nonlinear probe is a sensitivity check, not an information-theoretic upper bound.
+\sect{Intervention and attribution}
+Two independent banks of 16 commands each used identical actions for both poses. We sampled 25-step robot-relative paths for 1,024 training pairs, 256 design pairs and 256 development pairs. The eight-dimensional basis uses four temporally aggregated 2D commands. The leading eight uncentered response directions retained 84.34\% of design energy for visual moments and 46.65\% for the fixed spatial grid. We whitened these coordinates only and used the polar factor of the design cross-moment with acquisition differences, excluding the first 16 incumbent coordinates. The resulting $Q$ has orthonormal rows. It excludes designated cue coordinates, which need not span the full incumbent readout.
+
+Bank one supplied training targets. The second provided independent checks. Auxiliary updates followed H1, affected the last transformer block and projector, and were clipped at .002. The projection used eight pusher means across four fixed anchors. All 256 primary updates passed the .001 RMS guard, with maximum residual $.0000156$. The unprojected control reached .00332. These are per-correction measurements. Neither guard nor clipping constrains the full H1 trajectory.
+
+\fig{trajectory}
+\captext{A and B use 256 fit and 64 development pairs, with means and ranges over four seeds. Replaying eight primary branches reproduced every endpoint weight exactly. C uses 128 natural starts from seed 7540. The suffix test changes the horizon. Fresh proposals at step ten use the original generator with a longer rollout.}
+For an independent noisy pair of labels $t_1,t_2$ with conditional mean $t$, expanding $\E\langle p-t_1,p-t_2\rangle$ gives $\E\|p-t\|^2$ when $p$ is independent of both noises given the scene. On 256 development pairs, the fitted cue readout improved over zero by .0508 after fixed CPA and .0464 after H1. The frozen map was worse than zero by .5399 and .4120. This gap cautions against treating a fixed projection as a direct measure of available information.
+\newpage
+\topline{5 \quad Does the action choice improve?}
+All arms start from high pressure except the weak continuation. All use the same 256-update budget followed by 256 unassisted H1 updates. We report the latter checkpoint. The 32-action system uses the same decoder design and training examples, refitted per encoder. Freezing acquisition weights separately yielded 37.89\% natural success for fixed CPA and 37.70\% for H1. Holding the interface fixed and holding its parameters fixed answer different questions.
+\fig{performance}
+\captext{The H1 line shows spontaneous recovery. Each marker is a single training seed. Wins and losses count physical outcomes on paired natural starts. Selection among these rows would require independent replication.}
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+& Rotation $\downarrow$ & Pusher $\downarrow$ & Natural & Small & Large & Both poses\\\midrule
+H1 & .3597 & .1786 & 305/512 & 135/208 & 170/304 & 19/512\\
+Fixed CPA & .3560 & .1718 & 299/512 & 142/208 & 157/304 & 19/512\\
+Learned CPA & .3414 & .2063 & 301/512 & 143/208 & 158/304 & 18/512\\
+Acquisition replay & .3322 & .1910 & 295/512 & 139/208 & 156/304 & 17/512\\\bottomrule
+\end{tabular}\end{center}
+\textbf{Fixed versus H1.} The difference in natural success was $-1.17$ points [$-5.08,+2.54$]. It combined seven additional small-target successes with thirteen fewer large-target successes. The per-start winner changed 308 times. Per-candidate Brier score improved from .1504 to .1464, but top-score overconfidence increased from .1659 to .1717. With reachable success 87.70\%, binary oracle regret was 29.30 points versus 28.13.
+
+\textbf{Recovery test.} At +256, fixed CPA had higher rotation error than H1 (.4190 versus .4117). At +512 the gain was .00365 [$-.0174,.0253$], while replay beat fixed CPA by .02387 [.0086,.0384]. Removing pressure alone closed the strong--weak gap to $-.0048$. The full gain from B therefore overstates CPA attribution. Relative to H1, the pusher error reduction interval [$-.0177,.0313$] permits deterioration beyond .01. Small-target success changed by $+3.37$ points [$-2.88,+9.62$]. These intervals adjust for two comparators per endpoint, conditional on seed 7540. They cannot quantify between-training-seed uncertainty.
+\newpage
+\topline{6 \quad What the paper can claim}
+\sect{Where the apparent gain stops}
+On 512 unfiltered matched pairs, fixed CPA solved 218 of 1,024 individual poses and H1 solved 174. Reset-level bootstrap intervals for this exploratory $+4.30$ point contrast were $[+2.15,+6.54]$ versus H1 and $[-.39,+3.91]$ for the $+1.76$ point contrast versus acquisition replay. Relative to shuffled targets the difference was $+4.59$ points. Low-pressure continuation separately achieved 22.36\%. These are descriptive comparisons within one trained seed. Both-pose performance was unchanged versus H1, with ten wins and ten losses. On 128 screened conflicts fixed CPA solved both poses once, H1 twice and replay twice. Only one case was robust for each method. Counts this small provide little precision.
+
+For scores $q(a)$, robust success under independent perturbations bounded by $\epsilon$ requires the highest successful score to exceed the highest failing score by more than $2\epsilon$. This is sufficient by the triangle inequality and necessary under adversarial tie breaking by moving successes down and failures up. We used $\epsilon=.01$ on raw probabilities. Robust natural success was 50.00\% versus 49.41\% for H1. A sufficient condition for preserving an optimal action is a uniform value error below half the optimality gap, by the same argument. Conditional feature loss supplies no such bound by itself.
+\sect{Feedback audit and limitations}
+The original state setter advances physics. Feeding the post-reset state back into it introduced 29 replay-label discrepancies across 2,048 panel entries. We reconstructed each pre-reset source from the episode offset and ten historical commands. The corrected 16 panels reproduce every selected action and all seven terminal state coordinates exactly. Only corrected feedback files enter the reported counts.
+
+Executing ten commands, rescoring 15-step suffixes with zero padding and continuing to step 25 gave 10/128 successes for fixed CPA, 4 for H1 and 6 for replay. The severe drop shows the danger of applying a 25-step scorer to truncated plans. An exploratory second decision with 32 fresh full-length proposals and a total of 35 steps gave 75, 72 and 76 successes respectively. Within each protocol budgets match. The two protocols have different horizons. This is a two-decision stress test, not a full closed-loop benchmark.
+
+\sect{Research decision}
+The strongest conclusion is a failure mode for a proposed certificate. A reliably decreasing squared response error is compatible with shrinkage and no gain in object-dependent choices. The present evidence cannot support a causal claim that CPA breaks persistent visual lock-in. Preserve the title as the research question. Keep confirmation and Cube closed.
+
+The next specific test should require a gain in held-out target alignment at fixed prediction energy, and joint preservation of absolute object state. Equal prediction energies cancel the shrinkage term exactly. A separate source of state information is needed whenever the conditional response identifies only an equivalence class. Compare against H1, matched replay and permuted commands, then require a joint decision improvement on independent seeds. This is a proposed test, not a demonstrated solution.
+\end{document}

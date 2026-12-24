@@ -1,0 +1,4 @@
+split,roots,strict_conflicts,multiple_winners_in_conflicts,preference_reversals,reversals_with_common_winner,swap_helps,swap_hurts,swap_ties,helpful_swap_in_conflicts,original,always_swap,assignment_oracle,oracle_gain,gain_lo,gain_hi
+fit,512,40,35,97,57,69,70,373,6,0.330078125,0.3291015625,0.400390625,0.0703125,0.0546875,0.0869140625
+pilot,256,26,26,62,36,37,38,181,8,0.3125,0.310546875,0.38671875,0.07421875,0.052734375,0.09765625
+fresh,256,19,16,45,26,36,32,188,2,0.326171875,0.33203125,0.3984375,0.072265625,0.05078125,0.095703125

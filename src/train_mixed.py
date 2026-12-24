@@ -371,3 +371,26 @@ if __name__ == '__main__':
     p.add_argument('--resume', action='store_true')
     p.add_argument('--restart-unstarted', action='store_true')
     run(p.parse_args())
+
+
+def pilot_model(c, action_dim):
+    """Construct the release SharedJEPA with ordinary one-population batch norm."""
+    import hydra
+    from omegaconf import OmegaConf, open_dict
+    with hydra.initialize_config_dir(version_base=None, config_dir=str(RUNTIME / 'config/train')):
+        cfg = hydra.compose(config_name='intact_goal', overrides=['data=cotrain_pusht'])
+    with open_dict(cfg):
+        cfg.model._target_ = 'shared_model.SharedJEPA'
+        cfg.model.action_encoder.input_dim = action_dim
+        cfg.model.intent_actor.action_dim = action_dim
+        cfg.model.task_action_dim = action_dim
+        cfg.model.actor_warmstart = False
+        cfg.model.pred_proj.norm_fn = {'_target_':'torch.nn.BatchNorm1d', '_partial_':True}
+        for key in ('downstream','core_depth','core_heads','actor_hidden','actor_experts'):
+            cfg.model[key] = c[key]
+    config = OmegaConf.to_container(cfg.model, resolve=True)
+    model = hydra.utils.instantiate(config)
+    model.intent_actor.requires_grad_(False)
+    if c['checkpoint_encoder']:
+        model.encoder.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant':False})
+    return model, config

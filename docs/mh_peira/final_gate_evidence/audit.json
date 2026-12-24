@@ -1,0 +1,11 @@
+{
+  "candidates": 400,
+  "eligible": 68,
+  "audited_interventions": 204,
+  "all_starts_and_adam_steps_matched": true,
+  "all_final_streams_matched": true,
+  "initial_validation_max_abs_difference": 3.939228433447184e-07,
+  "bank_sha256": "5264b33523cd796db900fe68f8e33776a19e3506156af5b709c9bbccf0fb8118",
+  "statistics_recomputed": true,
+  "source_digest": "f040c3357e881319526e5b3dc0bb3501bff4b7b48a57eeaac43ed1d0608546e3"
+}

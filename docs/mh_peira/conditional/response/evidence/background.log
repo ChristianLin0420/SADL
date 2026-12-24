@@ -1,0 +1,6 @@
+background ready 128 7.166
+background H1 [ 0.90332 -0.12278 -0.14998  0.64278  0.06928] bad 99 stall 0 7.71
+background KeepH [ 0.89003 -0.13013 -0.15546  0.63497  0.01466] bad 0 stall 0 22.3
+background KeepC [ 0.79392 -0.13216 -0.16929  0.56814  0.01802] bad 1 stall 52 68.82
+background RH [0.86722 0.81317 0.70517 0.6279  0.01776] bad 2 stall 44 34.15
+background RC [0.81066 0.65635 0.53646 0.60823 0.0186 ] bad 4 stall 82 33.85

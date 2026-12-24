@@ -1,0 +1,36 @@
+{
+  "arms": "LC",
+  "bootstrap": [
+    24681,
+    10000
+  ],
+  "files": {
+    "docs/mh_peira/correspondence/PROTOCOL.md": "8b3122f2bf60269d50d1e125349a869ccfbbd2fcd17e29bcadb28a2f6ca02fd1",
+    "experiments/correspondence/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/correspondence/freeze.py": "69307c4ecc92cc9a72274caa620130ff599dd5a01815fae89420833653973240",
+    "experiments/correspondence/match.py": "462ec4d3e4eff839f84162a01022558c82a04cf76f5eaa75f177400661adc826",
+    "experiments/correspondence/measure.py": "30c38b5db9dc4075dfe7ab94cd6e018d4a5f0815f86617617cb8ac5352f6a59b",
+    "experiments/correspondence/run.py": "c6d978e99a14ab6081fa047d491374d77b20f44b847564f526d65f2d57e4f3a8",
+    "experiments/correspondence/run.sh": "790b750e38b57cb0a7d81955c01d5e1f4c8d601238c0df093c3dea8cbe2c417f",
+    "experiments/correspondence/smoke.py": "8dfb3662c516aa4f27171dfcf39b33296316cc1762a0f3cdf68691f0e08f1169",
+    "runs/correspondence/smoke.json": "eaebb91af52be45fae150f860733af1ff04520887d1e6931f67a347694be1255",
+    "runs/correspondence/support.json": "45c365e15c0e7ddca574cb58c7333c0c9ede0d54a3322451a6dafd7b56a55c49",
+    "runs/cube/finals.json": "c5aab9653698bcc1b032ba61f3d27b1c05285b8914ee3e72a5bf48b7265a46ea",
+    "runs/cube/freeze.json": "c5a4e50b8b8f98312fecd6e4fc27fd77384ef20152480f88e855ff1a217e1c52"
+  },
+  "k": 2531,
+  "seeds": [
+    4300,
+    4301,
+    4302,
+    4303,
+    4304,
+    4305,
+    4306,
+    4307,
+    4308,
+    4309,
+    4310,
+    4311
+  ]
+}

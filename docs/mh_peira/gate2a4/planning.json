@@ -1,0 +1,1202 @@
+{
+  "4200_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1901291,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "744118, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n744117, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 284.525013923645,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21780000,
+      "candidate_sequences": 4356000,
+      "get_cost_calls": 14520,
+      "installed": true
+    }
+  },
+  "4200_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1901540,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "744118, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n748818, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n744117, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n748817, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 296.26454973220825,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 20655000,
+      "candidate_sequences": 4131000,
+      "get_cost_calls": 13770,
+      "installed": true
+    }
+  },
+  "4200_L": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1902373,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "748818, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n763023, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n765158, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n748817, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n763113, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n765321, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 387.94291377067566,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21870000,
+      "candidate_sequences": 4374000,
+      "get_cost_calls": 14580,
+      "installed": true
+    }
+  },
+  "4200_M": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1902254,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "744118, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n748818, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n763023, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n744117, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n748817, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n763113, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 379.0541648864746,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21420000,
+      "candidate_sequences": 4284000,
+      "get_cost_calls": 14280,
+      "installed": true
+    }
+  },
+  "4201_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1902774,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "748818, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n763023, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n765158, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n763113, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n765321, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n771072, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 372.0851581096649,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21150000,
+      "candidate_sequences": 4230000,
+      "get_cost_calls": 14100,
+      "installed": true
+    }
+  },
+  "4201_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1903889,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "765158, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n772472, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n791541, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n765321, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n771072, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n792059, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 377.3930525779724,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21240000,
+      "candidate_sequences": 4248000,
+      "get_cost_calls": 14160,
+      "installed": true
+    }
+  },
+  "4201_L": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1904188,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "772472, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n791541, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n793428, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n792059, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n794318, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n798658, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 377.9483892917633,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21420000,
+      "candidate_sequences": 4284000,
+      "get_cost_calls": 14280,
+      "installed": true
+    }
+  },
+  "4201_M": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1903994,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "772472, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n791541, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n793428, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n771072, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n792059, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n794318, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 382.4490478038788,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21555000,
+      "candidate_sequences": 4311000,
+      "get_cost_calls": 14370,
+      "installed": true
+    }
+  },
+  "4202_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1905000,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "793428, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n800957, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n819698, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n794318, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n798658, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n819971, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 390.5418825149536,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22140000,
+      "candidate_sequences": 4428000,
+      "get_cost_calls": 14760,
+      "installed": true
+    }
+  },
+  "4202_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1905112,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "800957, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n819698, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n820915, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n798658, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n819971, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n822326, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 377.30991196632385,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21555000,
+      "candidate_sequences": 4311000,
+      "get_cost_calls": 14370,
+      "installed": true
+    }
+  },
+  "4202_L": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1906132,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "828506, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n846784, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n848722, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n822326, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n826168, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n848709, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 380.5113937854767,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21465000,
+      "candidate_sequences": 4293000,
+      "get_cost_calls": 14310,
+      "installed": true
+    }
+  },
+  "4202_M": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1905257,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "800957, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n819698, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n820915, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n819971, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n822326, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n826168, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 372.6944558620453,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21240000,
+      "candidate_sequences": 4248000,
+      "get_cost_calls": 14160,
+      "installed": true
+    }
+  },
+  "4203_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1906192,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "828506, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n846784, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n848722, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n826168, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n848709, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n849819, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 391.7866880893707,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22230000,
+      "candidate_sequences": 4446000,
+      "get_cost_calls": 14820,
+      "installed": true
+    }
+  },
+  "4203_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1906345,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "828506, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n846784, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n848722, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n848709, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n849819, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n853429, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 393.19496178627014,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22140000,
+      "candidate_sequences": 4428000,
+      "get_cost_calls": 14760,
+      "installed": true
+    }
+  },
+  "4203_L": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1907323,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "855665, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n874495, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n877275, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n853429, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n876870, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n878326, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 384.20700764656067,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22095000,
+      "candidate_sequences": 4419000,
+      "get_cost_calls": 14730,
+      "installed": true
+    }
+  },
+  "4203_M": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1907253,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "848722, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n855665, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n874495, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n849819, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n853429, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n876870, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 375.06285405158997,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21240000,
+      "candidate_sequences": 4248000,
+      "get_cost_calls": 14160,
+      "installed": true
+    }
+  },
+  "4204_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1907479,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "855665, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n874495, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n877275, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n876870, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n878326, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n882190, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 370.4700872898102,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22140000,
+      "candidate_sequences": 4428000,
+      "get_cost_calls": 14760,
+      "installed": true
+    }
+  },
+  "4204_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1908396,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "883369, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n904791, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n882190, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n906303, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 280.9610068798065,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21330000,
+      "candidate_sequences": 4266000,
+      "get_cost_calls": 14220,
+      "installed": true
+    }
+  },
+  "4204_L": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1909236,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "909602, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n925021, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n909070, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n927021, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 253.70463585853577,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21915000,
+      "candidate_sequences": 4383000,
+      "get_cost_calls": 14610,
+      "installed": true
+    }
+  },
+  "4204_M": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1908514,
+      "cuda_uuid": "GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8",
+      "physical_gpu": 1,
+      "process_listing": "883369, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n904791, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n906303, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n909070, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 275.29885387420654,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21015000,
+      "candidate_sequences": 4203000,
+      "get_cost_calls": 14010,
+      "installed": true
+    }
+  },
+  "4205_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1901292,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "744118, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n744117, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 281.3445448875427,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21690000,
+      "candidate_sequences": 4338000,
+      "get_cost_calls": 14460,
+      "installed": true
+    }
+  },
+  "4205_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1901541,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "744118, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n748818, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n744117, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n748817, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 316.1197679042816,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21690000,
+      "candidate_sequences": 4338000,
+      "get_cost_calls": 14460,
+      "installed": true
+    }
+  },
+  "4205_L": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1902361,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "748818, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n763023, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n765158, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n748817, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n763113, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 380.01151609420776,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21555000,
+      "candidate_sequences": 4311000,
+      "get_cost_calls": 14370,
+      "installed": true
+    }
+  },
+  "4205_M": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1902236,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "744118, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n748818, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n763023, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n744117, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n748817, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 376.1499457359314,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21240000,
+      "candidate_sequences": 4248000,
+      "get_cost_calls": 14160,
+      "installed": true
+    }
+  },
+  "4206_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1902847,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "763023, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n765158, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n772472, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n763113, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n765321, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n771072, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 384.8051142692566,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21780000,
+      "candidate_sequences": 4356000,
+      "get_cost_calls": 14520,
+      "installed": true
+    }
+  },
+  "4206_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1903862,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "765158, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n772472, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n791541, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n765321, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n771072, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 379.8517014980316,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21510000,
+      "candidate_sequences": 4302000,
+      "get_cost_calls": 14340,
+      "installed": true
+    }
+  },
+  "4206_L": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1904268,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "791541, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n793428, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n800957, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n792059, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n794318, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n798658, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 377.7748112678528,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21465000,
+      "candidate_sequences": 4293000,
+      "get_cost_calls": 14310,
+      "installed": true
+    }
+  },
+  "4206_M": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1903949,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "772472, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n791541, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n793428, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n765321, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n771072, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n792059, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 375.9757459163666,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21375000,
+      "candidate_sequences": 4275000,
+      "get_cost_calls": 14250,
+      "installed": true
+    }
+  },
+  "4207_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1904985,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "793428, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n800957, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n819698, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n794318, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n798658, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 366.7047781944275,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 20970000,
+      "candidate_sequences": 4194000,
+      "get_cost_calls": 13980,
+      "installed": true
+    }
+  },
+  "4207_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1905056,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "800957, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n819698, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n820915, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n794318, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n798658, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n819971, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 381.441926240921,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21870000,
+      "candidate_sequences": 4374000,
+      "get_cost_calls": 14580,
+      "installed": true
+    }
+  },
+  "4207_L": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1906056,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "820915, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n828506, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n846784, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n819971, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n822326, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n826168, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 374.7942535877228,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21330000,
+      "candidate_sequences": 4266000,
+      "get_cost_calls": 14220,
+      "installed": true
+    }
+  },
+  "4207_M": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1905349,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "819698, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n820915, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n828506, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n819971, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n822326, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n826168, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 371.39833188056946,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21285000,
+      "candidate_sequences": 4257000,
+      "get_cost_calls": 14190,
+      "installed": true
+    }
+  },
+  "4208_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1906133,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "828506, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n846784, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n848722, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n822326, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n826168, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n848709, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 390.10923647880554,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 22230000,
+      "candidate_sequences": 4446000,
+      "get_cost_calls": 14820,
+      "installed": true
+    }
+  },
+  "4208_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1906434,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "846784, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n848722, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n855665, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n848709, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n849819, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n853429, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 379.35975646972656,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21555000,
+      "candidate_sequences": 4311000,
+      "get_cost_calls": 14370,
+      "installed": true
+    }
+  },
+  "4208_L": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1907270,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "855665, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n874495, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n877275, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n849819, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n853429, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n876870, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 378.0306260585785,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21555000,
+      "candidate_sequences": 4311000,
+      "get_cost_calls": 14370,
+      "installed": true
+    }
+  },
+  "4208_M": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1907153,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "848722, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n855665, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n874495, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n848709, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n849819, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n853429, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 386.8912672996521,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21915000,
+      "candidate_sequences": 4383000,
+      "get_cost_calls": 14610,
+      "installed": true
+    }
+  },
+  "4209_A": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1907531,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "874495, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n877275, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n883369, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n876870, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n878326, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n882190, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 358.52403354644775,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21915000,
+      "candidate_sequences": 4383000,
+      "get_cost_calls": 14610,
+      "installed": true
+    }
+  },
+  "4209_E": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1908336,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "883369, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n904791, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n878326, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n882190, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 273.3595471382141,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 20880000,
+      "candidate_sequences": 4176000,
+      "get_cost_calls": 13920,
+      "installed": true
+    }
+  },
+  "4209_L": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1909161,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "909602, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n925021, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n906303, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n909070, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 259.9560241699219,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21915000,
+      "candidate_sequences": 4383000,
+      "get_cost_calls": 14610,
+      "installed": true
+    }
+  },
+  "4209_M": {
+    "config": {
+      "action_block": 5,
+      "actor_warmstart": false,
+      "episode_split": "test",
+      "eval_budget": 50,
+      "goal_offset_steps": 25,
+      "horizon": 5,
+      "n_steps": 30,
+      "num_samples": 300,
+      "receding_horizon": 1,
+      "seed": 42,
+      "solver_batch_size": 1,
+      "topk": 30
+    },
+    "gpu": {
+      "container_pid": 1908550,
+      "cuda_uuid": "GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d",
+      "physical_gpu": 0,
+      "process_listing": "904791, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n909602, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d\n727419, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n906303, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8\n909070, GPU-4f8bb35c-ac71-b8a7-65fb-9814090084c8"
+    },
+    "seconds": 281.9202308654785,
+    "solves": 10,
+    "trace": {
+      "candidate_action_steps": 21465000,
+      "candidate_sequences": 4293000,
+      "get_cost_calls": 14310,
+      "installed": true
+    }
+  }
+}

@@ -1,0 +1,45 @@
+group,treatment,reference,metric,choices,changed,conditional_wins,covered,goals,delta,lo,hi
+bank_lift,CPA,H1,disagreement,36,0,0,5,12,,,
+bank_lift,CPA,H1,mean regret cm,,,,,,0,0,0
+bank_lower,CPA,H1,disagreement,36,4,0,9,12,,,
+bank_lower,CPA,H1,mean regret cm,,,,,,0.5599962034,0,2.103116607
+base,CPA,H1,lift,,,,,,0,0,0
+base,CPA,H1,lower,,,,,,6.25,-20.83333333,31.25
+base,CPA,H1,balanced,,,,,,3.125,-10.41666667,15.625
+matched,CPA,H1,lift,,,,,,12.5,0,31.25
+matched,CPA,H1,lower,,,,,,6.25,-20.83333333,31.25
+matched,CPA,H1,balanced,,,,,,9.375,-6.25,27.08333333
+routing interaction,CPA,H1,balanced,,,,,,6.25,0,15.625
+bank_lift,CPA,HistoryShuffle,disagreement,36,0,0,5,12,,,
+bank_lift,CPA,HistoryShuffle,mean regret cm,,,,,,0,0,0
+bank_lower,CPA,HistoryShuffle,disagreement,36,1,0,9,12,,,
+bank_lower,CPA,HistoryShuffle,mean regret cm,,,,,,0.3098594829,0,1.557043902
+base,CPA,HistoryShuffle,lift,,,,,,-2.083333333,-12.5,6.25
+base,CPA,HistoryShuffle,lower,,,,,,8.333333333,-12.5,33.33333333
+base,CPA,HistoryShuffle,balanced,,,,,,3.125,-10.41666667,16.66666667
+matched,CPA,HistoryShuffle,lift,,,,,,8.333333333,-6.25,25
+matched,CPA,HistoryShuffle,lower,,,,,,8.333333333,-12.5,33.33333333
+matched,CPA,HistoryShuffle,balanced,,,,,,8.333333333,-4.166666667,21.875
+routing interaction,CPA,HistoryShuffle,balanced,,,,,,5.208333333,-2.083333333,15.625
+bank_lift,CPA,PairShuffle,disagreement,36,1,0,5,12,,,
+bank_lift,CPA,PairShuffle,mean regret cm,,,,,,0,0,0
+bank_lower,CPA,PairShuffle,disagreement,36,6,2,9,12,,,
+bank_lower,CPA,PairShuffle,mean regret cm,,,,,,0.4668199279,-0.8084151907,2.045650969
+base,CPA,PairShuffle,lift,,,,,,0,-8.333333333,8.333333333
+base,CPA,PairShuffle,lower,,,,,,8.333333333,-12.5,29.16666667
+base,CPA,PairShuffle,balanced,,,,,,4.166666667,-6.25,15.625
+matched,CPA,PairShuffle,lift,,,,,,2.083333333,-18.75,18.75
+matched,CPA,PairShuffle,lower,,,,,,8.333333333,-12.5,29.16666667
+matched,CPA,PairShuffle,balanced,,,,,,5.208333333,-7.291666667,17.70833333
+routing interaction,CPA,PairShuffle,balanced,,,,,,1.041666667,-9.375,9.375
+bank_lift,CPA,SV,disagreement,36,22,5,5,12,,,
+bank_lift,CPA,SV,mean regret cm,,,,,,-1.16700329,-4.180466636,0.4944239287
+bank_lower,CPA,SV,disagreement,36,22,12,9,12,,,
+bank_lower,CPA,SV,mean regret cm,,,,,,-0.3593176438,-2.697324111,2.038341811
+base,CPA,SV,lift,,,,,,-4.166666667,-12.5,0
+base,CPA,SV,lower,,,,,,6.25,-14.58333333,27.08333333
+base,CPA,SV,balanced,,,,,,1.041666667,-11.45833333,12.5
+matched,CPA,SV,lift,,,,,,2.083333333,-16.66666667,25
+matched,CPA,SV,lower,,,,,,6.25,-14.58333333,27.08333333
+matched,CPA,SV,balanced,,,,,,4.166666667,-11.45833333,20.83333333
+routing interaction,CPA,SV,balanced,,,,,,3.125,-5.234375,12.5

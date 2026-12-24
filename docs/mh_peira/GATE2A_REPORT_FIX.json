@@ -1,0 +1,7 @@
+{
+  "frozen_commit": "c03854c863643e9f78ae6a8babc3febd8054d8ac",
+  "file": "experiments/pusht/report.py",
+  "original": "1c42904228018484d3973045654444b6c836e22ee49b23be54251e5f06bb34ea",
+  "corrected": "e0d1997a4df847996ea63295e580f1a6dd833bbdf1fc966362caa8836ca818dc",
+  "reason": "After the frozen models were evaluated, the original script aborted on a constant pusher-route representation. Preserve the frozen route, require every input image to be distinct and verify exact feature equality before recording zero path length. Record undefined jaggedness as null and fail the aggregate route screen. Do not impute or drop the seed. All other frozen file hashes remain mandatory."
+}

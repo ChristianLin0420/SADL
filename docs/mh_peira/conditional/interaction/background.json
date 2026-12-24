@@ -1,0 +1,56 @@
+{
+  "train": {
+    "indices": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "sha": "22568c822fc51aa883709d85d8f6a8f22421e244d20728e67e7bf4a0139b4027",
+    "contexts": 256,
+    "endpoint_cues_identical": true,
+    "goal_cue_max_diff": [
+      0.0,
+      0.0,
+      0.08221920171604324,
+      0.037952514381061064,
+      0.0041252721142225335
+    ]
+  },
+  "rotation": {
+    "indices": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "sha": "e483b2765702e5753deffab9c4be99d13233eb7f506465ecb518fad81cf69a58",
+    "contexts": 128,
+    "endpoint_cues_identical": true,
+    "goal_cue_max_diff": [
+      0.0,
+      0.0,
+      0.08089387191483866,
+      0.03772024326931955,
+      0.002255985957375639
+    ]
+  },
+  "translation": {
+    "indices": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "sha": "b91a38a4ac733b67d5ab2aa5d611d263b79555547f8ee8d81e1e897fa997742c",
+    "contexts": 128,
+    "endpoint_cues_identical": true,
+    "goal_cue_max_diff": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

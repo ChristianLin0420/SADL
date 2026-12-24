@@ -1,0 +1,62 @@
+\hd{Proofs \quad / \quad What the intervention optimizes}
+\sub{1 \quad Crossed differences isolate nonadditive responses}
+For one scene stack $d$ channels within each of $n$ poses as rows, with $k$ command columns. Let $Q=I_k-\mathbf 1\mathbf 1^\top/k$, $P=(I_n-\mathbf 1\mathbf 1^\top/n)\otimes I_d$, $E=\hat Y-Y$, $t=1+\lambda$ and $D=I+(\sqrt t-1)P$. Both centering maps are symmetric projectors. Multiplication gives $D^2=I+\lambda P$. Then
+\[
+ L=\norm{DEQ}_F^2=\norm{(I-P)EQ}_F^2+t\norm{PEQ}_F^2,
+ \quad \nabla_{\hat Y}L=2(I+\lambda P)EQ .
+\]
+Indeed the two summands are orthogonal and $Q^2=Q$. Taking the differential and cycling the trace gives the gradient. The code divides by $nkd(1+\lambda/2)$ per pair and averages contexts. Positive constant scaling preserves minimizers of this term. Normalizing its feature gradient at each step and adding the other training terms change the optimization dynamics.
+
+For independent uniform draws $i,j$ of pose and $a,b$ of action, put $R=PEQ$. Additive terms in $E$ cancel in $\delta=E_{ia}-E_{ib}-E_{ja}+E_{jb}$, so $\delta$ is unchanged on replacing $E$ with $R$. Every cross product of distinct terms has mean zero by conditioning on any common index and using the zero row or column mean. Thus $\mathbb E\norm{\delta}^2=4\norm R_F^2/(nk)$. For two fixed distinct poses the factor is eight, since sampling identical poses contributes zero with probability one half. With both pairs fixed and distinct in a two-by-two block the factor is sixteen. These facts hold channel by channel. Any nonadditive nuisance survives. The physical interpretation needs an independent check on the target.
+
+\sub{2 \quad Finite capacity can change the preferred directions}
+For $\operatorname{rank}(\hat Y)\le r$, minimize $L$ over a single free response matrix. Write $A=DYQ$. The optimal centered prediction is $D^{-1}A_r$, with $A_r$ a truncated SVD. To prove it, $D$ is invertible and the candidate $D\hat YQ$ has rank at most $r$. In any fixed column space with orthoprojector $H$, the nearest matrix is $HA$, by Pythagoras. For left singular vectors $u_j$, captured energy is $\sum_j \sigma_j^2\norm{Hu_j}^2$. The coefficients lie in $[0,1]$ and sum to at most $r$, so their weighted sum is at most the sum of the largest $r$ squared singular values. The leading space attains it. Nonzero right singular vectors already lie in the range of $Q$, so the optimizer is feasible. Ties permit multiple optima. Row offsets are arbitrary.
+
+For $YQ=\alpha u b^\top+\beta o c^\top$ with orthonormal pairs, $Pu=0$, $Po=o$, $\alpha>\beta>0$, the two singular values after weighting are $\alpha,\sqrt t\,\beta$. Rank one switches to $o$ precisely for $t\beta^2>\alpha^2$. If the object mode has amplitude proportional to $\sqrt p$ on a fraction $p$ of orthogonal contexts, replace $\beta^2$ by $p\beta^2$. Dependence on contact probability alone requires that specific energy model. Two slots suffice for both ideal modes.
+
+\hd{Proofs \quad / \quad Limits of the rank argument}
+\sub{3 \quad Curvature, perturbations and joint losses}
+For a fixed left direction $w=u\cos\theta+o\sin\theta$, the nearest weighted matrix projects $A$ onto $Dw$. Subtracting captured energy gives
+\[
+ f(\theta)=\alpha^2+t\beta^2-
+ \frac{\alpha^2\cos^2\theta+t^2\beta^2\sin^2\theta}
+ {\cos^2\theta+t\sin^2\theta}.
+\]
+Using $\sin^2\theta=\theta^2+O(\theta^4)$ gives $f'(0)=0$ and $f''(0)=2t(\alpha^2-t\beta^2)$. For right-vector correlation $\rho$, the numerator gains $2t\alpha\beta\rho\sin\theta\cos\theta$. The derivative is then $-2t\alpha\beta\rho$ at zero. Negative curvature without stationarity cannot establish a saddle. Adding a differentiable term $h$ to $c f$, for constant $c>0$, requires $h'(0)=0$ and $h''(0)<2ct(t\beta^2-\alpha^2)$ for a stationary point with strictly negative curvature along this path. This is a directional result.
+
+For a perturbation $N$ let $e=\norm{DNQ}_2\le\sqrt{t}\norm N_2$. For every unit vector $v$, $|\norm{(A+DNQ)v}-\norm{Av}|\le e$. Taking minima on subspaces and maxima over subspaces of fixed dimension gives the same bound on every singular value. Hence a gap exceeding $2e$ remains open. More specifically write $s_1>s_2$ for the top two singular values. The leading perturbed left direction $v$ gives $\norm{A^\top v}\ge(s_1-2e)_+$ by the triangle inequality and optimality. Expanding in the original singular basis gives
+\[
+ 1-|\langle u_1,v\rangle|^2 \le
+ \frac{s_1^2-(s_1-2e)_+^2}{s_1^2-s_2^2}.
+\]
+This can be vacuous. Both signal and noise in the pose-dependent component are amplified.
+
+\sub{4 \quad Exact decomposition for the implemented head}
+For learned command matrix $X$ with centered columns across commands and rank at most eight, let $\Pi=XX^\dagger$. The centered prediction $B$ is in the command span, $B=B\Pi$. Write $M=PYQ$. Then
+\[
+ \norm{PB-M}_F^2=\underbrace{\norm{M(I-\Pi)}_F^2}_{\text{outside command span}}+
+ \underbrace{\norm{PB-M\Pi}_F^2}_{\text{error inside command span}} .
+\]
+The cross term vanishes because $\Pi(I-\Pi)=0$. The lower bound is attained for independent per-scene coefficients by projecting each row onto the span. The common visual head must learn coefficients across scenes. The second term combines encoder, head and optimization errors. Since $D$ is invertible and acts on the left, the unrestricted fit at a fixed $X$ is $YQ\Pi$ for \emph{every} $t$. Weighting can matter through the learned span or constrained coefficients. The free SVD optimum is an optimistic diagnostic computed with validation targets, never a deployable score.
+
+\hd{Proofs \quad / \quad From pose to physical utility}
+\sub{5 \quad Separation and preservation}
+Let $d_i$ be the independently observed difference between two command responses at pose $i$. Suppose a common head $h$ predicting this difference is $L$-Lipschitz, with $L>0$, errors $e_i=\norm{d_i-h(z_i)}$ and all its other inputs fixed. The triangle inequality through $h(z_0),h(z_1)$ gives
+\[
+ \norm{z_1-z_0}\ge(\norm{d_1-d_0}-e_0-e_1)_+/L .
+\]
+If the latents coincide, completing the square at the midpoint gives average squared error $\norm{h(z_0)-(d_0+d_1)/2}^2+\norm{d_1-d_0}^2/4$. Thus sufficiently accurate prediction excludes exact aliasing on that pair. A positive lower bound requires target sensitivity and a bound on head variation. A nuisance cue correlated with the row invalidates a pose-specific interpretation. No global angle decoder follows.
+
+With an orthogonal projector $B$, define $z'=Bz_0+(I-B)r_\theta$. From $B^2=B$, $Bz'=Bz_0$. All readouts depending only on that projection are unchanged at identical input and precision. The first 16 projected features implement this restriction using a frozen parent. The full probe, predictor and calibrated decision head use other coordinates. A reduction in their pusher error is an empirical question. The extra encoder has a computational cost even though output width stays constant.
+
+\sub{6 \quad Necessary information and a sufficient regret certificate}
+Let $U$ contain the actual utilities and let poses have equal weight. A pose-blind distribution $\pi$ obtains $\sum_a\pi_a\bar U_a\le\max_a\bar U_a$. Equality is attainable. Thus the exact advantage available from knowing pose under optimal action choice is
+\[
+ G=\tfrac1n\sum_i\max_a U_{ia}-\max_a\bar U_a.
+\]
+Equality to zero requires a common maximizing action since the row deficits are nonnegative and their mean must vanish. With two binary rows the gap is one half exactly when both are reachable and the success sets are disjoint. If one row is unreachable, all its actions maximize utility. For scores $S$ with selected action $b$ and true optimum $a$, $S_b\ge S_a$ gives row regret at most $(U-S)(e_a-e_b)$. Since $Q(e_a-e_b)=e_a-e_b$, Cauchy--Schwarz twice yields
+\[
+ \overline{\mathrm{regret}}\ \le\ \frac{\sqrt2}{n}\sum_i \norm{(S-U)_{i,:}Q}_2
+ \ \le\ \sqrt{2/n}\norm{(S-U)Q}_F .
+\]
+A bound strictly below $G$ certifies superiority over every shared selector on that scene. This uses deployed scores and physical outcomes. For example, take $U=I_2$ and add the same row $(2,0)$ to both rows. Interaction error stays zero but both poses now choose the first action, losing one half on average. Separating pose, predicting interaction and improving decisions are different claims.

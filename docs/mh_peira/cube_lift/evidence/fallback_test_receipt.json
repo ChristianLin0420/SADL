@@ -1,0 +1,48 @@
+{
+  "command_differences": [
+    {
+      "direction": "lower",
+      "fallback": true,
+      "task": 145
+    },
+    {
+      "direction": "lower",
+      "fallback": true,
+      "task": 147
+    },
+    {
+      "direction": "lower",
+      "fallback": true,
+      "task": 177
+    },
+    {
+      "direction": "lower",
+      "fallback": true,
+      "task": 213
+    },
+    {
+      "direction": "lower",
+      "fallback": true,
+      "task": 223
+    },
+    {
+      "direction": "lower",
+      "fallback": true,
+      "task": 253
+    },
+    {
+      "direction": "lift",
+      "fallback": false,
+      "task": 382
+    }
+  ],
+  "exact_commands": false,
+  "exact_contact_counts": true,
+  "exact_success_and_timing": true,
+  "fallback": 170,
+  "independently_rerun": 320,
+  "key": "4300_L",
+  "maximum_command_delta": 0.06360824406147003,
+  "maximum_coordinate_delta_m": 1.3596261985715508e-06,
+  "phase": "test"
+}

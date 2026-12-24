@@ -1,0 +1,6 @@
+tolerance 0.01   best v 0.01   loss change -0.0000422
+tolerance 0.05   best v 0.05   loss change -0.0002156
+tolerance 0.10   best v 0.10   loss change -0.0004425
+tolerance 0.20   best v 0.20   loss change -0.0009305
+tolerance 0.50   best v 0.50   loss change -0.0026673
+tolerance 0.95   best v 0.95   loss change -0.0060396

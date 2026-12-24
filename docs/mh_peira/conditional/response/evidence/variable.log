@@ -1,0 +1,6 @@
+variable ready 128 7.034
+variable H1 [0.98489 0.37645 0.31539 0.80296 0.00727] bad 4 stall 0 7.6
+variable KeepH [0.98496 0.37635 0.31533 0.80307 0.00573] bad 1 stall 0 20.82
+variable KeepC [0.96118 0.40901 0.33316 0.77642 0.0138 ] bad 0 stall 0 24.61
+variable RH [0.96465 0.40568 0.33158 0.78543 0.01299] bad 0 stall 0 21.94
+variable RC [0.96186 0.41342 0.33675 0.77616 0.0137 ] bad 0 stall 0 22.76

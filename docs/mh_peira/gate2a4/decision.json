@@ -1,0 +1,39 @@
+{
+  "flags": [
+    {
+      "drop": 0.23497600909021454,
+      "seed": 4205,
+      "site": "H",
+      "target": "agent"
+    },
+    {
+      "drop": 0.3316026395329011,
+      "seed": 4200,
+      "site": "H",
+      "target": "orientation"
+    },
+    {
+      "drop": 0.16504952775172166,
+      "seed": 4205,
+      "site": "Z",
+      "target": "agent"
+    },
+    {
+      "drop": 0.48786281774810925,
+      "seed": 4200,
+      "site": "Z",
+      "target": "block"
+    }
+  ],
+  "locality": true,
+  "matched": true,
+  "screens": {
+    "assignment": true,
+    "block": true,
+    "orientation": true,
+    "planning": true,
+    "position": true,
+    "pusher": false
+  },
+  "transfer": false
+}

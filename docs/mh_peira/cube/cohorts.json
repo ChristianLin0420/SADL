@@ -1,0 +1,482 @@
+{
+  "4300_A": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4300_E": {
+    "acquired": 15,
+    "initial": false,
+    "lost": 65,
+    "mid": "retained",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4300_L": {
+    "acquired": 80,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": 80,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4300_S": {
+    "acquired": 45,
+    "initial": false,
+    "lost": null,
+    "mid": "indeterminate",
+    "post": 60,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4301_A": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4301_E": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4301_L": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4301_S": {
+    "acquired": 40,
+    "initial": false,
+    "lost": null,
+    "mid": "retained",
+    "post": 60,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4302_A": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4302_E": {
+    "acquired": 15,
+    "initial": false,
+    "lost": null,
+    "mid": "retained",
+    "post": 60,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4302_L": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4302_S": {
+    "acquired": 55,
+    "initial": false,
+    "lost": null,
+    "mid": "indeterminate",
+    "post": 60,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4303_A": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4303_E": {
+    "acquired": 15,
+    "initial": false,
+    "lost": 25,
+    "mid": "lost",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4303_L": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4303_S": {
+    "acquired": 80,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": 80,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4304_A": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4304_E": {
+    "acquired": 15,
+    "initial": false,
+    "lost": null,
+    "mid": "retained",
+    "post": 60,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4304_L": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4304_S": {
+    "acquired": 50,
+    "initial": false,
+    "lost": null,
+    "mid": "retained",
+    "post": 60,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4305_A": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4305_E": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4305_L": {
+    "acquired": 85,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": 85,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4305_S": {
+    "acquired": 40,
+    "initial": false,
+    "lost": null,
+    "mid": "retained",
+    "post": 60,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4306_A": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4306_E": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4306_L": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4306_S": {
+    "acquired": 35,
+    "initial": false,
+    "lost": null,
+    "mid": "retained",
+    "post": 60,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4307_A": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4307_E": {
+    "acquired": 15,
+    "initial": false,
+    "lost": null,
+    "mid": "retained",
+    "post": 60,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4307_L": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4307_S": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4308_A": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4308_E": {
+    "acquired": 20,
+    "initial": false,
+    "lost": null,
+    "mid": "retained",
+    "post": 60,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4308_L": {
+    "acquired": 60,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": 60,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4308_S": {
+    "acquired": 40,
+    "initial": false,
+    "lost": null,
+    "mid": "retained",
+    "post": 60,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4309_A": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4309_E": {
+    "acquired": 10,
+    "initial": false,
+    "lost": 25,
+    "mid": "lost",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4309_L": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4309_S": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4310_A": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4310_E": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4310_L": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4310_S": {
+    "acquired": 75,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": 75,
+    "post_sustained": true,
+    "recovered": null,
+    "retained": true
+  },
+  "4311_A": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4311_E": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4311_L": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  },
+  "4311_S": {
+    "acquired": null,
+    "initial": false,
+    "lost": null,
+    "mid": "missed",
+    "post": null,
+    "post_sustained": false,
+    "recovered": null,
+    "retained": false
+  }
+}

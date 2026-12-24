@@ -1,0 +1,20 @@
+{
+  "base_command_diff_tasks": [
+    147,
+    213,
+    223,
+    248,
+    253
+  ],
+  "identified_tasks": [
+    145,
+    147,
+    177,
+    213,
+    223,
+    253
+  ],
+  "max_position_difference_m": 1.1881366684951544e-06,
+  "same_hit_timing": true,
+  "tasks": 40
+}

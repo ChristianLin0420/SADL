@@ -1,0 +1,11 @@
+{
+  "specificity": true,
+  "practical": false,
+  "arm": true,
+  "joint": true,
+  "high_capacity": true,
+  "prediction": true,
+  "synthetic_pass": false,
+  "fresh_speed_supported": false,
+  "visual_training_authorized": false
+}

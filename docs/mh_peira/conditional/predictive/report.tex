@@ -1,0 +1,151 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.81in,top=.8in,bottom=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,fancyhdr,microtype}
+\definecolor{navy}{HTML}{153452}\definecolor{teal}{HTML}{00786E}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\sffamily\small\color{navy}CPA \quad / \quad Conditional prediction and fixed-width exchange}
+\fancyhead[R]{\sffamily\small\color{navy}Development evidence}\fancyfoot[R]{\sffamily\small\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{{\sffamily\bfseries\LARGE\color{navy}#1\par}\vspace{3pt}}
+\newcommand{\se}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{navy}#1\par}}
+\newcommand{\EE}{\mathbb E}\newcommand{\tr}{\operatorname{tr}}\newcommand{\spn}{\operatorname{span}}
+\begin{document}
+\hd{Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}
+\se{Decision \quad Keep the existing encoder}
+A dominant arm representation can make temporal prediction easy while leaving little room for object dynamics. We tested whether a single replaceable feature can add information about action effects while retaining the rest of a 192-dimensional visual code. The fitted optimizer found an apparent solution in all four high-pressure checkpoints. \textbf{Zero of four} transferred at the required magnitude. We therefore declined all four exchanges and withheld the 32-run visual continuation and Cube.
+
+\includegraphics[width=\linewidth]{forecast.pdf}
+
+{\small The gray statistic repeats the selection calculation using independent blocks of fresh roots, with frozen geometry. The teal statistic measures the actual reduction in held-out prediction risk using train-fitted coefficients. Their units coincide under ideal whitening and optimal projection. They need not coincide here. Intervals in B resample paired roots 10,000 times.}
+\se{The frozen decision, by seed}
+\begin{center}\small
+\begin{tabular}{rrrrrrr}\toprule
+Seed & Donor & Forecast & Fresh gain & State gain & vs shuffle & Adjusted lower\\\midrule
+7540 & 184 & .021482 & .001284 & .000710 & .002046 & .000741\\
+7541 & 185 & .025621 & .000662 & .001187 & .000647 & $-$.000854\\
+7542 & 189 & .025142 & $-$.000900 & $-$.000182 & $-$.000607 & $-$.001800\\
+7543 & 190 & .022906 & .001063 & .000759 & .001325 & $-$.000059\\\bottomrule
+\end{tabular}\end{center}
+\textbf{Rule.} At least three seeds must satisfy a nonnegative estimated feasibility margin, fresh interaction gain $\ge .02$ over unchanged, state gain $\ge -.01$ and a strictly positive lower bound over shuffle. Use the .0125 bootstrap quantile for four one-sided comparisons at family level .05. These are empirical intervals. Normalized risk reductions are dimensionless, separate from percentage points of decision success. The mean forecast was .023788 and the mean fresh gain was .000527. Only 7540 cleared the comparison with shuffled supervision.
+
+\textbf{Interpretation.} The preservation budget was slack for every chosen direction. Joint and interaction-only selected the same direction. This experiment supplies no evidence for a distinct benefit of the joint constraint in PushT. All replacements below are forced diagnostics. The policy that follows the rule retains the original scores exactly.
+\newpage
+\hd{1 \quad Which improvement is guaranteed?}
+\se{Conditional targets and their limits}
+Let $H$ be observed history, $C=C(H)$ the incumbent context and $J$ a randomized common command index. Integrate execution noise into the conditional mean $m(H,J)$ of future sensor features. Define $b=\mathbb E[m\mid H]$, $u=\mathbb E[m-b\mid C,J]$ and $i=m-b-u$. For $J$ independent of $H$ given $C$, $\mathbb E[u\mid H]=\mathbb E[u\mid C]=0$. Consequently $\mathbb E[i\mid H]=0$ and $\mathbb E[i\mid C,J]=0$. Conditioning inner products on $H$ or $(C,J)$ proves pairwise orthogonality of $b,u,i$. Preserve the current feature and $b$ as state tests $S$. Use centered command responses after context removal as interaction tests $I$. Our context regression approximates the projection linearly. In PushT the randomization is over template indices, with controller inputs depending on the start.
+
+For independent noisy copies $Y_1,Y_2$ conditional on history with common mean $m$, and an independently fitted predictor $f$, expand around $m$ to obtain $\mathbb E[(Y_1-f)^\top(Y_2-f)\mid H,f]=\|m-f\|^2$. Noise correlation adds its trace covariance. If the two moment estimates $C_1,C_2$ on separate root sets are independent with common mean $C_*$ conditional on the design, the same expansion gives $\mathbb E[\operatorname{sym}(C_1 C_2^\top)]=C_*C_*^\top$. A selected maximum can be optimistic even when every fixed quadratic is unbiased.
+\se{A constructive one-coordinate test}
+Let $U$ contain the kept features and an intercept. Let $F$ be centered, whitened and orthogonal to $U$. For either target $T$, set $C_T=\EE[F(T-\Pi_U T)^\top]$ and $Q_T=C_TC_T^\top/d_T$ for a fixed $d_T>0$. A unit $v$ has residual variance one. Minimizing $\EE\|T-\Pi_U T-\beta v^\top F\|^2$ gives $\beta=C_T^\top v$ by completing the square, hence normalized gain $q_T(v)=v^\top Q_Tv$. Scaling the coordinate by any nonzero constant divides its optimal coefficient by that constant. Zero loses rank. A penalized fit can break this invariance.
+
+For donor $v_0$ write $A=Q_S-(q_S(v_0)-\epsilon)\mathrm{Id}$ and $B=Q_I-(q_I(v_0)+\delta)\mathrm{Id}$. Then
+\[
+ \max_{\|v\|=1}\min\{v^\top Av,v^\top Bv\}
+ =\min_{0\le p\le1}\lambda_{\max}(B+p(A-B)).
+\]
+\textbf{Proof.} Each mixture upper bounds the minimum. Let $D=A-B$ and $E$ be the top eigenspace at a minimizing $p$. The right derivative is the maximum of $v^\top Dv$ over unit $v$ in $E$. Testing those vectors bounds the derivative below. Taking any convergent subsequence of maximizing vectors at $p+h$ as $h\downarrow0$ gives the reverse bound by continuity and compactness. The left derivative is the minimum by the same argument with negative increments. In the interior the slopes straddle zero. Combining orthogonal extreme eigenvectors of $D$ restricted to $E$ with squared weights that average the slopes to zero equalizes both quadratics at the upper bound. At zero take a nonnegative slope, at one a nonpositive slope. In each case the smaller quadratic attains the bound. This also covers ties and indefinite empirical matrices.
+
+Each operator error $\eta_T$ changes the two Rayleigh quotients in a gain difference by at most $2\eta_T$ in total. Taking minima and maxima preserves a uniform bound. Thus the margin error is at most $2\max_T\eta_T$ in a common fixed geometry. We have no such population error certificate here.
+\newpage
+\hd{2 \quad Where the predicted gain went}
+\se{The one-slot capacity boundary}
+Let state and response have rank-one unit directions $s,r$ and $c=|s^\top r|$. Set $x_0=\sqrt{\max(0,(s^\top v_0)^2-\epsilon)}$. Write a trial vector as a signed component of magnitude $x$ on $s$ and an orthogonal component of length $\sqrt{1-x^2}$. Cauchy--Schwarz gives the attainable maximum overlap $cx+\sqrt{1-c^2}\sqrt{1-x^2}$ by aligning both components with $r$. This peaks at $x=c$ and is decreasing above $c$, so square this expression at $x=\max(c,x_0)$ for maximum response energy. For $v_0=s$ and $c=0$ it equals $\epsilon$ for $0\le\epsilon\le1$.
+
+At an exact alias $C_I^\top v_0=0$, the gradient of $q_I$ vanishes. For unit $w\perp v_0$ the response gain at $v_0\cos t+w\sin t$ is $q_I(w)\sin^2 t$ by expansion. A finite move can escape if the state budget permits it and the dictionary contains signal. When $C_I=0$, every positive requirement is impossible.
+
+\includegraphics[width=\linewidth]{mechanism.pdf}
+
+{\small A uses $v_0$ orthogonal to $r$. Dots show numerical solutions. Across 1,440 comparisons including 1,200 evaluation cases, largest energy error was $2.0\,10^{-15}$. The largest bound gap across 400 additional random and tied cases was $3.14\,10^{-13}$. Twelve deterministic controls cover insufficient capacity, absent signal, rescaling, nuisance, rank, missing support and equal-mean modes. B uses held-out data and fixed fitted coefficients.}
+\se{Exact accounting on the fresh data}
+Residualize each donor against the 191 retained coordinates on the full fit split. On fresh rows let $r$ be this scalar residual, $t_j$ the residual target in bank $j$ after the retained predictor, $m=\overline{r^2}$, $c_j=\overline{rt_j}$ and $\beta$ the fitted donor coefficient. Expanding the cross-product risk gives the exact gain over retained features
+\[
+ G=\{\beta^\top(c_1+c_2)-m\|\beta\|^2\}/d_I.
+\]
+The replacement had .003200 alignment and .002904 cost. The original had .000678 and .000910. Subtracting net gains gives .000527 up to rounding. The residual second moment rose by a mean factor 1.32 for the replacement and 1.36 for the original from full fit to test. Before full refitting the new coordinate had fresh second moment 2.60--3.34 against design value one.
+
+The cross-bank estimate $c_1^\top c_2/(md_I)$ for the conditional best coefficient with the base fixed was .001973 for joint and .001194 for original. The difference of .000779 is small even before coefficient transfer costs. This noisy statistic is neither an upper confidence bound nor a causal attribution. Changing the scalar scale alone leaves exact refitted predictions invariant.
+\newpage
+\hd{3 \quad Better readouts can still cost actions}
+\se{Controlled systems \quad 4,320 method evaluations}
+Each system uses 20 paired seeds, widths 3, 4 and 6, and three starting cases. The initial alias has zero direct object loading, the partial case mixes in 12\% of a reference map, and the erased case removes the directly observed object before mixing. The H1 trunk can drift during 160 updates. The analytic alias result describes an exact point. We make no assumption that every learned H1 checkpoint remains at that point.
+
+Use 32 fit episodes, 16 independent probe episodes and 16 test episodes of 64 observations. In the original dynamics compare contact radii .35 and .90. The oscillator has opposing rotations, damping and smooth distance-dependent forcing. We supply a known inverse of the 32-dimensional mixing, one radial basis feature, analytical means and a noisy estimate of the response coefficient from 16 Gaussian draws. These are controlled, privileged tests. The reference replay target is constructed. Four optimized arms and four single exchanges from common H1 yield eight measurements per cell.
+
+\includegraphics[width=\linewidth]{synthetic.pdf}
+
+{\small Bars are pointwise 95\% bootstrap intervals over seeds after averaging widths within seed. Each chart shows the initially aliased case. Response measures the readout of the action coupling. Regret is excess true squared distance over the best of nine common actions for a random goal.}
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{2}{c}{Object $R^2$}&\multicolumn{4}{c}{Regret, lower is better}\\
+System & H1 & Joint & H1 & Joint & State only & Replay\\\midrule
+Rare contact & $-$.201 & .173 & .01332 & .02527 & .00845 & .00891\\
+Frequent contact & $-$.106 & .246 & .05407 & .05972 & .03112 & .02194\\
+Oscillator & $-$.005 & .406 & .01730 & .01380 & .00929 & .01416\\\bottomrule
+\end{tabular}\end{center}
+Joint minus H1 regret was +.01195 [.00728, .01681], +.00565 [$-$.00158, .01275] and $-$.00350 [$-$.00471, $-$.00212]. The state-only comparison favored state in all three systems. Compared with shuffled supervision, the joint response advantage cleared zero only in frequent contact (+.144 [.053, .236]). Normalized training achieved the largest response $R^2$ in these cells but sacrificed absolute information.
+
+\textbf{Refusals.} The predicted margin accepted every alias and partial cell. For erased inputs it refused 59/60 rare and 55/60 frequent cases, yet accepted all oscillator cases. Correlated proxies can survive erasure. This is no guarantee of object identification. The synthetic shuffle permutes observations while the visual shuffle preserves whole roots within design blocks.
+\newpage
+\hd{4 \quad PushT measurement and selection}
+\se{What was fitted}
+We reused acquisition A, lower pressure 100, higher pressure 101 and ordinary H1 continuation H at seeds 7540--7543. The primary evaluation covers all four 101 checkpoints, including the three that did not meet the earlier pressure qualification. Prior acquisition involved visual cues. The comparison tests intervention after exposure. Spontaneous persistent object loss remains unproven.
+
+Eight simulator workers generated 1,024 fit pairs, 256 development pairs and 512 fresh evaluation pairs with two independent jitter draws for each of 16 templates, two poses and 25 steps. This gives 114,688 executions, or 2,867,200 steps. Old starts were restored for fit and development. Each paired pose shares commands. The fresh starts use identifiers 92000--92511. Images at reset agree exactly. The fitting rule sees generic pixel features. The simulator uses state for resets and pusher-relative command construction.
+
+Each state target combines the current $8\times8$ RGB grid and both command means at steps 12 and 25. The interaction target uses all centered command outcomes minus a frozen linear context prediction from the first eight principal components. The 16 centered entries span at most 15 contrasts. This target can include background and arm motion. No object labels, reward, goal or hand-selected color detector define the visual fit.
+
+Use 384 pairs for whitening, scales, reference regressions and context, then 320 and 320 for independent cross-moments. Keep the first 184 principal coordinates. For each of eight donors, retain all 191 others and search over that donor plus 64 residual random projections of the last 2,048 hidden units. Select the highest lower bound. The matched shuffle uses the same donor and shuffles interaction supervision within blocks. It does not rerun donor selection. Refit least squares on all fit pairs and score both independent banks on fresh pairs. Scales remain fixed on design. All five settings for all 16 models are saved.
+
+\se{Sensitivity of fresh gains}
+\begin{center}\small
+\begin{tabular}{lrr@{\qquad}lrr}\toprule
+Comparison & State & Interaction & Comparison & State & Interaction\\\midrule
+Joint & .000619 & .000527 & State only & .001191 & .000500\\
+Eight contrasts & .000656 & .000457 & Pooled & .001063 & .000705\\
+Empty context & .000619 & .000434 & Shuffle & .000097 & $-$.000325\\
+Rich context & .000619 & .000702 & Random & .000208 & .000014\\
+Gray grid & .000366 & .000063 & Hidden PCA & .000148 & .000144\\
+Expanded code & .008381 & $-$.008981 & Interaction only & .000619 & .000527\\\bottomrule
+\end{tabular}\end{center}
+Each contrast uses unchanged 101 evaluated on the same target. Target scales differ across settings. Scoring the 192-dimensional preprojector CLS directly lost .185 interaction units on average. Its finite-sample linear fit gives a diagnostic, with no population ceiling implied. Allowing one leading coordinate to be removed violated the state budget in three seeds. Changing the starting checkpoint yielded mean gains of .001043 (A), .000686 (100) and .000580 (H). No comparison supports a selective high-pressure advantage.
+
+\textbf{Independent reconstruction.} CPU regression reproduced the primary per-root differences within $10^{-7}$. Splitting commands by median training path length, the longer half contributed .000101 at step 12 and .000266 at 25. The shorter half contributed .000030 and .000131. This additive accounting is exploratory. It supplies no basis to change the command distribution.
+\newpage
+\hd{5 \quad Did the chosen actions improve?}
+\se{Same starts, same proposals, refitted decision model}
+Use the saved 32 candidate trajectories per start and the same 16-epoch decoder, 576 training roots and 192 calibration roots. Each comparison uses the same seed. In all 16 unmodified models all previous scores matched exactly after reproducing the original batching. For each of the seven 101 diagnostic exchanges per seed, we compiled the change into the actual last affine layer, re-encoded the panels, and refitted the head. These full-precision scores are primary. A score tie can move even after a numerically tiny change.
+
+\begin{center}\small
+\begin{tabular}{lrrrll}\toprule
+Development endpoint & Original & Joint & State only & Change (pp) & 95\% interval (pp)\\\midrule
+Natural, 512 & 58.25\% & 58.59\% & 58.64\% & +.34 & [$-$.59, +1.27]\\
+Paired per pose & 17.60\% & 17.48\% & 17.43\% & $-$.12 & [$-$.61, +.37]\\
+Both poses, 512 & 3.91\% & 3.76\% & 3.76\% & $-$.15 & [$-$.73, +.34]\\
+Conflict both, 128 & .78\% & .78\% & 1.17\% & .00 & [$-$.98, +.98]\\\bottomrule
+\end{tabular}\end{center}
+\includegraphics[width=\linewidth]{decisions.pdf}
+
+{\small Panel A uses 10,000 crossed resamples of the four seeds and common roots with both poses kept together. Intervals are pointwise and exploratory. B counts paired switches across seeds. Repeated starts across seeds do not multiply the number of independent scenes.}
+
+Natural candidate coverage was 87.70\%. Binary oracle regret moved from .29443 to .29102. Paired per-pose coverage was 72.17\% and regret moved from .54565 to .54688. Natural small and large targets changed from 66.23 to 66.47\% and 52.80 to 53.21\%. Natural Brier score changed from .15183 to .15184. Requiring robustness to $\pm .01$ raw-score perturbations means the best successful proposal must exceed every unsuccessful score by more than .02. Natural robust success moved from 50.29 to 50.34\%, both-pose robust success from 1.76 to 1.90\%.
+
+\textbf{Frozen head checks.} With the original 101 decoder, the cached replacement scored 58.40\% natural and 3.91\% both. Reversing the swap scored 58.50\% and 3.76\%. Cached rotation error moved from .4707 to .4693 and pusher error from .2029 to .2021. For context, rotation error was .4250 at A, .4290 at 100 and .4192 at H. The .0014 change at 101 closes only a small fraction of the descriptive gap to A. These secondary calculations use compressed hidden inputs. Across the joint runs the compiled and cached choices differed once on natural starts and once on the paired panel. We cannot attribute the small natural difference to representation recovery.
+\newpage
+\hd{6 \quad What can still be learned from the run?}
+\includegraphics[width=\linewidth]{switches.pdf}
+
+{\small First paired loss and gain in seed and root order. Both comparisons reuse the same physical starts and candidates. Rings mark the selected proposal. Ticks show candidates that succeed. Right panels show the cumulative command inputs, independent of object position. The full table includes a hash of each start and command bank.}
+\se{A decision guarantee needs a stronger premise}
+Let $a^*$ maximize true utility $u$ on a common finite bank and $\hat a$ maximize its prediction. Writing $e=\hat u-u$ gives
+\[
+  u(a^*)-u(\hat a)\le e(\hat a)-e(a^*)\le \max_a e(a)-\min_a e(a)\le2\|e\|_\infty.
+\]
+The first inequality follows by subtracting $\hat u(a^*)-\hat u(\hat a)\le0$. A best-action gap larger than the error range protects the action. Constant score offsets cancel. Small average sensor error allows large error on a decisive proposal. Moreover, two different states can both have zero response yet require disjoint successful actions. Under equal prior probability an aliased policy can then succeed at most half the time, since its probability masses on the two disjoint sets sum to at most one. State information matters even for a contrast-based controller.
+
+\textbf{Scope of preservation.} In whitened output coordinates write the last affine update as a scalar change times row $j$ of the inverse output transform. Multiplication by each retained column gives zero by the inverse identity. Thus the change has rank at most one in the augmented affine matrix and leaves the other 191 linear coordinates invariant in real arithmetic. The maximum measured full-precision protected error was $6.78\,10^{-5}$. This does not protect arbitrary nonlinear heads or later shared updates.
+
+\textbf{Recommendation.} Close this comparison. Keep state-only and replay as required competitors. The next defensible prediction would require held-out improvement in control-relevant contrasts over those baselines and evidence that an acquired object deficit persists after pressure is removed. Test a fixed candidate on unused roots with its actual fitted coefficient and measured residual variance. Keep these roots closed to tuning. Existing results do not support a general downstream improvement, a specific mechanism for natural visual recovery, or a Cube transfer claim.
+
+{\small\color{navy}We did not launch visual continuation, closed-loop training, camera or logged-policy transfer, or a confirmatory cohort. The oscillator is a privileged controlled example. Analysis tables, input hashes, device receipts, code, the frozen rule and CPU checks accompany this report.}
+\end{document}

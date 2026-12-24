@@ -1,0 +1,37 @@
+{
+  "seeds": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "dimensions": [
+    4,
+    6
+  ],
+  "steps": 2000,
+  "donor_lr": 0.01,
+  "intervention_lr": 0.003,
+  "alpha": 0.1,
+  "svreg_weight": 1.0,
+  "batch_size": 64,
+  "log_every": 100,
+  "source_digest": "d942aa27c22337357e42c19212f671983e51e1140d5362fad2a6aa0cb094b17d",
+  "criterion": "initial validation readable, object<.7 and arm>=.7 at final two donor logs"
+}

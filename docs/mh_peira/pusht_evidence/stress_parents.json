@@ -1,0 +1,20 @@
+{
+  "3072": {
+    "curve": "a7929bf20046b257d6f7bd4355dcda7a1ae6af346daa0132d996fe7312ba45a7",
+    "reversed": "retained",
+    "sha": "fb1af382cc12aa81e04c4028edb870b92605731083d397e278a0b950d00bc227",
+    "status": "retained"
+  },
+  "3073": {
+    "curve": "ca603572d2bb2d1bdc7751209008b8bdc6a04bb74bdd270d609a4fd3bbb35d5c",
+    "reversed": "no_acquisition",
+    "sha": "a18e8b1a1c02f662de849140663f470687248e14a8f376730fe32b3214af21cc",
+    "status": "retained"
+  },
+  "3074": {
+    "curve": "e8a5cbaebff2b7b48320970ce30991c15af671b9a6c7a59f2e5d7da0a880a16c",
+    "reversed": "retained",
+    "sha": "caf16c49db2b9d5587b37fe2b5317c9bb1c6c898b6394e55a273600e0e2975fe",
+    "status": "retained"
+  }
+}

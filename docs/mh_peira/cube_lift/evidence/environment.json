@@ -1,0 +1,9 @@
+{
+  "cuda_build": "12.4",
+  "gpu0": "NVIDIA L20Y, GPU-3a4cdf66-9523-d76b-aa55-817e4655cc7d, 550.127.08",
+  "h5py": "3.16.0",
+  "mujoco": "3.8.1",
+  "numpy": "2.2.6",
+  "python": "3.10.12",
+  "torch": "2.6.0+cu124"
+}

@@ -1,0 +1,159 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.78in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,graphicx,hyperref}
+\definecolor{ink}{HTML}{16324A}\definecolor{teal}{HTML}{00776B}
+\hypersetup{colorlinks,urlcolor=teal,pdftitle={Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\small\color{teal}CONDITIONAL PREDICTIVE ALIGNMENT}\rhead{\sffamily\small PUSHT \quad / \quad DEVELOPMENT}
+\lfoot{\sffamily\small\color{teal}Two paired seeds \quad / \quad 22 December 2026 \quad / \quad Cube on hold}\rfoot{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sub}[1]{\par{\large\bfseries\sffamily\color{teal}#1\par}}
+\newcommand{\hd}[1]{\clearpage{\LARGE\bfseries\sffamily\color{ink}#1\par}\medskip}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\panel}[1]{\par\includegraphics[width=\linewidth]{#1.pdf}\par}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Breaking Incumbent Lock-in in Latent World Models through Conditional Predictive Alignment\par}
+\sub{Decision \quad / \quad Stop before the main study and Cube}
+Dynamic CPA failed its prespecified feasibility test. None of four proposed updates qualified. Both retained trajectories used H1 throughout. Their 55.86\% validation success is therefore entirely achievable without conditional subtraction. The 140-endpoint comparison was conditional on a distinct accepted intervention in both seeds. No confirmatory test starts were evaluated.
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Switched decision, final block & 7510 & 7511 & Mean \\\midrule
+Uninterrupted H1 & 65/128 & 74/128 & 54.30\%\\
+Refreshed legacy CPA & 62/128 & 74/128 & 53.12\%\\
+H1 with supervision from CPA's parent & 71/128 & 70/128 & 55.08\%\\
+Rejected CPA proposal & 61/128 & 78/128 & 54.30\%\\
+Retained matched H1 policy & 67/128 & 72/128 & 54.30\%\\
+Retained CPA and spectral policies, both H1 & 67/128 & 76/128 & 55.86\%\\\bottomrule
+\end{tabular}
+\end{center}
+Each column uses the same 128 validation starts. Training seeds are the only independent model replicates. We refit the same decision architecture per encoder using the same archived training and calibration sources. The validation bank is independent of update selection. The matched proposal in the third row controls the exact parent, EMA restart, exposure to branch images and optimizer budget.
+
+\sub{What the experiment resolves}
+\textbf{The lock-in premise is unobserved.} At the fixed earlier visit both seeds already exceeded the rotation error threshold. This study cannot show recovery of a previously known orientation. Position, movement and orientation behave differently.
+
+\textbf{Three intervention opportunities admit a stronger negative result.} Exact arithmetic on stored moment matrices excludes every mask satisfying the common margin on fit and check for three of the four opportunities. For the fourth, a positive fitting result failed to transfer. Its upper bound remains inconclusive.
+
+\textbf{The conditional contribution is unproven.} The final rejected proposals averaged $-0.78$ percentage points versus matched H1, with effects of $-7.81$ and $+6.25$ points. The descriptive 95\% interval is $[-12.50,+10.94]$ points. These runs cannot exclude a useful effect elsewhere.
+
+\sub{Recommendation for the paper}
+Keep the question of losing object information to a dominant predictable factor. The evidence supports separating acquisition, retention and action use. It also supplies a checkable obstruction for this particular shared linear mask. A claim that the method breaks visual lock-in or improves control would exceed the evidence. Any future method would need to change the attainable conditional representation or the identifying assumptions. Repeating this mask search at a preferred checkpoint would not resolve either problem.
+
+\hd{1 \quad Did the model lose a learned object direction?}
+\panel{timeline}
+\sub{The prespecified event did not occur}
+We require prior rotation error $\le .90$, an increase $\ge .10$ and a pusher error increase $\le .05$. Error is the norm of the change in ridge readout error divided by the norm of true displacement, averaged over 24 paths. A constant readout gives one. Orientation uses sine and cosine. A value above one is possible.
+
+\begin{center}\small
+\begin{tabular}{lrrrl}\toprule
+Original scenes & Start & End & Pusher change & Rotation change and 95\% interval\\\midrule
+7510, 1280--2304 & 1.016 & .994 & +.094 & $-.022\ [-.095,+.045]$\\
+7511, 1280--2304 & 1.028 & 1.083 & $-.106$ & $+.056\ [-.027,+.139]$\\
+7510, 2304--2560 & .994 & .970 & $-.018$ & $-.024\ [-.062,+.012]$\\
+7511, 2304--2560 & 1.083 & 1.062 & +.055 & $-.022\ [-.066,+.022]$\\\bottomrule
+\end{tabular}
+\end{center}
+Columns two and three give projected rotation error. Intervals resample paired paths within one seed. The final rows cover only the development horizon. The second scene bank also produced zero qualifying projected events across the two windows. A favorable intermediate visit cannot replace a fixed starting point.
+
+\sub{The failure is heterogeneous}
+Projected effective rank fell from 7.36 to 1.65 to 1.07 for seed 7510. It rose from 8.84 to 15.76 then ended at 13.68 for 7511. The corresponding validation readout retained substantial position information even when orientation was poor. A low effective rank alone cannot identify an incumbent. In shifted scenes 7510's block translation error spiked to 7.96 at 2,432 and ended at 1.63. Training anchors cannot guarantee performance on that shift. The two seeds supply no basis for a population prevalence estimate.
+
+\hd{2 \quad Can a shared mask meet the directional constraints?}
+\panel{margins}
+\sub{The intervention boundary matters}
+We require a positive margin above $10^{-6}$ and leakage at most .100001 on both folds. A second condition requires support for the fitted subspaces. A small trace can make leakage tiny even if the mask achieves nothing. The strict population track abstained throughout.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Seed / block & Fit margin & Check margin & Check leak & Trace & Joint upper bound\\\midrule
+7510 / 1 & $-1.0\,10^{-8}$ & $-7.81\,10^{-5}$ & .000370 & .001157 & $3.29\,10^{-8}$\\
+7510 / 2 & $-1.6\,10^{-8}$ & $-2.77\,10^{-6}$ & .000060 & .001274 & $5.16\,10^{-8}$\\
+7511 / 1 & .02579 & $-.001191$ & .1850 & .40114 & .14633\\
+7511 / 2 & $-1.8\,10^{-8}$ & $-3.98\,10^{-7}$ & .0000015 & .0000058 & $6.86\,10^{-8}$\\\bottomrule
+\end{tabular}
+\end{center}
+The joint upper bound is rounded upward and includes numerical slack. It uses both sets of stored moments after the fact for a proof, never to change a proposal. For three rows the exact PSD bound is zero. For 7511 block 1 another feasible solution has not been excluded. Seed 7510 block 1 also failed the support test.
+
+\sub{Sensitivity and limits}
+Changing only the whitening map to each actual training minibatch produced zero passes out of 512 checks on the combined moments. This sensitivity calculation holds raw moments fixed. The relative difference between masked and H1 signal EMAs on the same latent stream ranged from $8.59\,10^{-8}$ to .00360. Noise EMAs matched exactly. These are separate from the full parameter dynamics.
+
+\hd{3 \quad What did preservation prevent?}
+\panel{preservation}
+\sub{Empirical checks on the actual optimizer transition}
+Compare weak RGB readouts of object and pusher state to uninterrupted H1. Reject an excess above .05 on either. Require a strict decrease in held-out action error relative to plain H1 from the same parent. Values below are signed changes in the respective risks, with negative indicating improvement.
+
+\begin{center}\small
+\begin{tabular}{lrrrl}\toprule
+CPA proposal & Object & Pusher & Action & State retained\\\midrule
+7510 / 1 & +.02257 & +.07288 & +.000276 & Original H1 trajectory\\
+7510 / 2 & +.01219 & +.00139 & +.000606 & Local H1 restart\\
+7511 / 1 & $-.00367$ & $-.00547$ & $-.000469$ & Local H1 restart\\
+7511 / 2 & +.00405 & $-.01071$ & +.000414 & Local H1 restart\\\bottomrule
+\end{tabular}
+\end{center}
+Three proposals preserved the anchors empirically. Only 7511 block 1 also lowered action error. That proposal violated both directional check conditions. The guard can therefore discard an apparently useful update. A lower visual proxy error alone cannot verify the intended mechanism.
+
+The supervised H1 policy accepted only 7511 block 1. The CPA and spectral policies accepted no conditional blocks. All three alternatives used local H1 if it met the global preservation limits and otherwise restored the reference. Full checkpoint restoration reproduced the next H1 step exactly, including model, AdamW, EMA, logs and RNG. The strict track had no fresh guard stream and provides no population protection claim.
+
+\hd{4 \quad What reached downstream control?}
+\panel{outcomes}
+\sub{A restart can change the result}
+The retained CPA and spectral policies equal their local H1 fallback at the final visit. In 7510 the first fallback restored the reference. In 7511 it restarted H1 immediately. A fresh H1 loss resets its moment schedule. The observed $+1.56$ points over uninterrupted H1 is attributable to the H1 path. The stored reference and local H1 outcomes make the distinction observable.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Final decision & Small & Large & Rank & Centered MSE & Regret\\\midrule
+H1 & 63.10\% & 50.00\% & .795 & .1115 & .3242\\
+Refreshed CPA & 65.48\% & 47.09\% & .786 & .1126 & .3359\\
+Same-parent supervised H1 & 65.48\% & 50.00\% & .809 & .1106 & .3164\\
+Rejected CPA & 61.90\% & 50.58\% & .799 & .1114 & .3242\\
+Retained CPA fallback & 67.86\% & 50.00\% & .804 & .1083 & .3086\\\bottomrule
+\end{tabular}
+\end{center}
+There are 42 smaller and 86 larger block displacements using the 20-pixel threshold. Within-start rank gives half credit for ties between a successful and unsuccessful non-idle choice on eligible starts. Regret is oracle success minus selected success. The same 111 of 128 starts have a successful proposal. Removing idle leaves final CPA and matched proposal success unchanged. The unguarded refresh and the no-supervision CPA diagnostic both score 53.12\%.
+
+\hd{5 \quad How stable is the comparison?}
+\panel{intervals}
+\sub{A different question for each comparison}
+The two final proposals given the same parent disagree on 167 of 256 choices. CPA gains 21 successes and loses 23. The first block comparison had 27 wins and 24 losses. Its $+1.17$ points did not persist. The final spectral solve returned primal infeasibility for 7510 and a numerical error for 7511. Both triggered zero masks. Their proposals coincide with the same-parent supervised H1 control. A solver error alone cannot prove infeasibility. The spectral comparison supplies no independent evidence at this visit.
+
+The retained CPA path gains 12 and loses 8 against retained matched H1, a difference of $+1.56$ points with descriptive interval $[-2.34,+7.81]$. It gains 30 and loses 26 against uninterrupted H1, with interval $[-5.47,+8.59]$. All retained CPA decisions came from H1. The separate supervised H1 proposal on its own path reached 57.42\%, then failed the action guard at both final visits. This illustrates that the training proxy and the downstream task can order updates differently.
+
+\sub{Interpretation}
+These crossed percentile intervals resample seeds and starts in pairs across methods. They are exploratory. Two seeds give little information about training variability. The 256 seed-by-start observations do not constitute 256 independent tasks. The planned simultaneous tests, target-specific margins and 3-point main comparison were never activated. A favorable point estimate on a subgroup is insufficient to advance.
+
+\hd{6 \quad Does the downstream head use the latent change?}
+\panel{regret}
+\sub{Physical outcomes and score calibration}
+The bank offers a successful command sequence for 86.72\% of starts. Candidate-level RGB success differs from physical success on 3.49\% of the 4,096 directed candidates. This low aggregate rate does not ensure correct decisions near the maximum. On the rejected final CPA proposals the mean regret bound is 2.48 for a binary outcome, with only 24 of 256 bounds below one. The deterministic inequality is valid but usually uninformative here.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Encoder & Native & Constant mixture & Switched & H1 head transferred\\\midrule
+Uninterrupted H1 & 19.53\% & 50.00\% & 54.30\% & 54.30\%\\
+Same-parent supervised H1 & 19.14\% & 50.00\% & 55.08\% & 21.48\%\\
+Rejected CPA & 14.45\% & 48.44\% & 54.30\% & 26.17\%\\
+Retained H1 fallback & 22.27\% & 52.34\% & 55.86\% & 27.73\%\\\bottomrule
+\end{tabular}
+\end{center}
+The command-only switched control reaches 47.27\%, and the RGB control reaches 52.73\%. The literal transfer experiment includes the original H1 normalization. Its poor results are consistent with changes in feature coordinates and calibration. They cannot by themselves establish the loss of object information. All switched scores use an identical refitting procedure. No extra simulator branch is queried at deployment.
+
+\hd{Physical checks \quad / \quad Geometry and action paths}
+\panel{traces}
+\panel{cases}
+The examples are the first proposal win and loss in fixed seed and validation order. Their starts, commands and full trajectories were replayed against the archived endpoints. They illustrate action differences in the rejected proposals. Neither is a deployed CPA success claim.
+\input{proofs}
+\hd{Protocol, audit and reproducibility}
+\sub{Training and data}
+Two independent ViT-tiny models used 256 warm-up and 2,048 H1 updates followed by two 128-step blocks. The batch size was 256 windows of 40 raw frames sampled every five frames. The H1 weight was .003. Matched proposals added .03 times the centered image-based prediction loss. Each action-loss step samples 32 training starts with 32 alternatives each. A 255-dimensional bilinear design combines fixed projected visual context and cumulative command features. Differentiable ridge fitting uses 16 starts and scores the other 16. The target residualizes visual goal success, block success and motion against command and pusher features using four folds. The scoring head is discarded.
+
+We generated 16,384 training-only branches at 512 starts, 25 commands each. Of those starts, 256 support supervision, 128 fit the guard readout and 128 assess it. The color extractor used a fallback on 14 of 4,096 state-anchor images. Fitting and checking the directional mask use separate 512 and 256 clips. State reads use another 256 fitting and 256 assessment clips. No physical outcome enters the optimizer or selection. Decision fitting and calibration use the archived 576 and 192 training starts. On 128 validation starts we simulated 32 directed plus 32 generic alternatives. The main test remained closed.
+
+\sub{Limitations and reproducibility}
+The four history coordinates use a common Cholesky map during certification. The plane fits use the leading eight PCA coordinates. Rank, alignment and history conditioning were screened. The eighth-to-ninth relative eigenvalue gaps ranged from .067 to .444 across block folds. These were logged as a sensitivity check. No population eigenspace error bound was available. The support and margin checks cannot identify semantic objects without additional assumptions.
+
+Each GPU ran one full learner and smaller concurrent evaluation jobs. Beyond the shared 4,608 prefix updates, 27 distinct block continuations cost 3,456 training updates. The two seeds consumed 1,009 and 1,163 seconds of measured block training. Peak pilot allocations were 52.8 and 53.1 GiB. Replay and diagnostics are additional. All 29 training states passed hash, finite parameter and optimizer checks. A legacy SLSQP failure in an unused objective interrupted seed 7510. The same legacy CPA solve ran in isolation after recovery from verified states. The rolling checkpoint at 768 had already been overwritten. We reproduced it from the warm checkpoint and compared the entire recorded update sequence and original probe outputs exactly.
+
+The original random simulator reset caused residual motion in the shifted scenes. We used the stationary reset 901 and verified pose, no contact and bounds throughout. Both scene banks have 24 paths per factor and 41 distinct frames per path. The shifted bank varies offsets and background. Model checkpoints remain in the isolated server directory. See the accompanying reproduction guide for commands, raw measurements, exact certificates and source paths.
+\end{document}

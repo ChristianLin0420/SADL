@@ -1,0 +1,21 @@
+.s.s                                                                     [100%]
+=============================== warnings summary ===============================
+tests/test_loss.py::test_compile_gradient_nonzero
+  /root/envs/mh_peira_svreg/lib/python3.10/site-packages/torch/_inductor/lowering.py:1625: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+    check(
+
+tests/test_loss.py::test_compile_gradient_nonzero
+  /usr/lib/python3.10/distutils/command/build_ext.py:13: DeprecationWarning: The distutils.sysconfig module is deprecated, use sysconfig instead
+    from distutils.sysconfig import customize_compiler, get_python_version
+
+tests/test_loss.py::test_compile_gradient_nonzero
+tests/test_loss.py::test_compile_gradient_nonzero
+tests/test_loss.py::test_compile_gradient_nonzero
+tests/test_loss.py::test_compile_gradient_nonzero
+tests/test_loss.py::test_compile_gradient_nonzero
+tests/test_loss.py::test_compile_gradient_nonzero
+  /root/envs/mh_peira_svreg/lib/python3.10/site-packages/torch/_inductor/cpp_builder.py:799: UserWarning: Can't find Python.h in /usr/include/python3.10
+    warnings.warn(f"Can't find Python.h in {str(include_dir)}")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 2 skipped, 8 warnings in 14.48s

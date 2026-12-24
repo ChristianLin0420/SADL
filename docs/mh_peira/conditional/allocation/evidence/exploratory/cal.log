@@ -1,0 +1,3 @@
+cal 32 data ready
+cal rank [ 0  0 32]
+cal CheckCPA [0.9546  0.47114 0.39275 0.76725 0.0294  0.02838] bad 13 reject 0.0 13.38
